@@ -11,12 +11,13 @@ import MiProgreso from '../features/progreso/MiProgreso.jsx'
 import Ligas from '../features/ligas/Ligas.jsx'
 import Gimnasios from '../features/gimnasios/Gimnasios.jsx'
 import SinConfiguracion from './SinConfiguracion.jsx'
+import Cargando from '../components/Cargando.jsx'
 
 export default function App() {
   const { usuario, cargando, recuperando } = useAuth()
 
   if (!supabaseConfigurado) return <SinConfiguracion />
-  if (cargando) return null
+  if (cargando) return <Cargando />
 
   return (
     <Routes>

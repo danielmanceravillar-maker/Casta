@@ -11,10 +11,10 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (!supabase) { setCargando(false); return }
-    supabase.auth.getSession().then(({ data }) => {
-      setSesion(data.session)
-      setCargando(false)
-    })
+    supabase.auth.getSession()
+      .then(({ data }) => setSesion(data.session))
+      .catch(() => setSesion(null))
+      .finally(() => setCargando(false))
     const { data } = supabase.auth.onAuthStateChange((evento, nuevaSesion) => {
       setSesion(nuevaSesion)
       if (evento === 'PASSWORD_RECOVERY') setRecuperando(true)

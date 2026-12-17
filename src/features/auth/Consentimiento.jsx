@@ -3,17 +3,22 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase.js'
 import { useAuth } from './AuthProvider.jsx'
 import Boton from '../../components/Boton.jsx'
+import Cargando from '../../components/Cargando.jsx'
 
 // RGPD: antes de usar la app, el usuario da su consentimiento explícito
 // para tratar datos de salud (peso, altura, sexo). Se guarda la fecha en su perfil.
 export default function Consentimiento({ children }) {
   const { usuario } = useAuth()
   const [estado, setEstado] = useState('cargando') // cargando | pendiente | ok
+  const [error, setError] = useState(null)
   const [marcas, setMarcas] = useState({ terminos: false, salud: false, edad: false })
 
   useEffect(() => {
     supabase.from('perfiles').select('consentimiento_salud_en').eq('id', usuario.id).single()
-      .then(({ data }) => setEstado(data?.consentimiento_salud_en ? 'ok' : 'pendiente'))
+      .then(({ data, error }) => {
+        if (error) setError(`No se pudo leer tu perfil: ${error.message}`)
+        setEstado(data?.consentimiento_salud_en ? 'ok' : 'pendiente')
+      })
   }, [usuario.id])
 
   async function aceptar() {
@@ -21,10 +26,11 @@ export default function Consentimiento({ children }) {
     const { error } = await supabase.from('perfiles')
       .update({ consentimiento_salud_en: ahora, terminos_aceptados_en: ahora })
       .eq('id', usuario.id)
-    if (!error) setEstado('ok')
+    if (error) setError(`No se pudo guardar: ${error.message}`)
+    else setEstado('ok')
   }
 
-  if (estado === 'cargando') return null
+  if (estado === 'cargando') return <Cargando />
   if (estado === 'ok') return children
 
   const todo = marcas.terminos && marcas.salud && marcas.edad
@@ -44,6 +50,7 @@ export default function Consentimiento({ children }) {
         para calcular mi progreso. Puedo retirarlo y borrar mi cuenta cuando quiera.
       </Casilla>
       <Boton disabled={!todo} onClick={aceptar}>Aceptar y continuar</Boton>
+      {error && <p className="text-sm text-baja">{error}</p>}
     </div>
   )
 }
