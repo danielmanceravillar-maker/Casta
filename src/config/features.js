@@ -4,6 +4,7 @@ export const FEATURES = {
   ligas: true,
   gimnasios: true,
   nutricion: true,
+  loginGoogle: false, // activar cuando Google Cloud esté configurado
   videosOpcionales: true,
   premium: false,   // Fase 9: se activará cuando haya usuarios
   anuncios: false,  // Fase 9

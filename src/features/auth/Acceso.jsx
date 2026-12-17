@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase.js'
 import Boton from '../../components/Boton.jsx'
 import Campo from '../../components/Campo.jsx'
 import { traducirError } from './textos.js'
+import { FEATURES } from '../../config/features.js'
 
 // Pantalla de registro e inicio de sesión (email y Google)
 export default function Acceso() {
@@ -55,7 +56,7 @@ export default function Acceso() {
 
       <h1 className="mt-10 font-titulo text-2xl font-semibold">{titulos[modo]}</h1>
 
-      {modo !== 'olvido' && (
+      {modo !== 'olvido' && FEATURES.loginGoogle && (
         <>
           <Boton variante="borde" className="mt-6" onClick={entrarConGoogle} type="button">
             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
@@ -72,7 +73,7 @@ export default function Acceso() {
         </>
       )}
 
-      <form onSubmit={enviar} className={`space-y-4 ${modo === 'olvido' ? 'mt-6' : ''}`}>
+      <form onSubmit={enviar} className={`space-y-4 ${modo === 'olvido' || !FEATURES.loginGoogle ? 'mt-6' : ''}`}>
         <Campo etiqueta="Email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@email.com" />
         {modo !== 'olvido' && (
           <Campo etiqueta="Contraseña" type="password" required minLength={8}
