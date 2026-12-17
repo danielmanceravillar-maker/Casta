@@ -4,7 +4,8 @@ import { createClient } from '@supabase/supabase-js'
 // (en Vercel: Settings > Environment Variables).
 // Se limpian espacios y comillas por si se pegaron sin querer.
 const limpiar = (v) => (v ?? '').trim().replace(/^["']|["']$/g, '').replace(/\/+$/, '')
-const url = limpiar(import.meta.env.VITE_SUPABASE_URL)
+// Si se pegó la dirección con /rest/v1 al final, se quita
+const url = limpiar(import.meta.env.VITE_SUPABASE_URL).replace(/\/rest\/v1$/i, '')
 const key = limpiar(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
 
 let cliente = null
