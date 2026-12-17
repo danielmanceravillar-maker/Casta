@@ -5,8 +5,13 @@ import { createClient } from '@supabase/supabase-js'
 // Se limpian espacios y comillas por si se pegaron sin querer.
 const limpiar = (v) => (v ?? '').trim().replace(/^["']|["']$/g, '').replace(/\/+$/, '')
 // Si se pegó la dirección con /rest/v1 al final, se quita
-const url = limpiar(import.meta.env.VITE_SUPABASE_URL).replace(/\/rest\/v1$/i, '')
-const key = limpiar(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
+// Valores públicos del proyecto (seguros en la web; la protección real es la seguridad por filas).
+// Si existen variables en Vercel, tienen prioridad.
+const URL_PUBLICA = 'https://nzocuxienhhuascaziel.supabase.co'
+const CLAVE_PUBLICA = 'sb_publishable_ctQx7b5G8aVVL433slAQ5g_p04aj10P'
+
+const url = limpiar(import.meta.env.VITE_SUPABASE_URL || URL_PUBLICA).replace(/\/rest\/v1$/i, '')
+const key = limpiar(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || CLAVE_PUBLICA)
 
 let cliente = null
 let problema = null
