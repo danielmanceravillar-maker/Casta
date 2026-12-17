@@ -1,0 +1,42 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import Layout from './Layout.jsx'
+import { FEATURES } from '../config/features.js'
+import { supabaseConfigurado } from '../lib/supabase.js'
+import { useAuth } from '../features/auth/AuthProvider.jsx'
+import Acceso from '../features/auth/Acceso.jsx'
+import NuevaClave from '../features/auth/NuevaClave.jsx'
+import Consentimiento from '../features/auth/Consentimiento.jsx'
+import Legal from '../features/legal/Legal.jsx'
+import MiProgreso from '../features/progreso/MiProgreso.jsx'
+import Ligas from '../features/ligas/Ligas.jsx'
+import Gimnasios from '../features/gimnasios/Gimnasios.jsx'
+import SinConfiguracion from './SinConfiguracion.jsx'
+
+export default function App() {
+  const { usuario, cargando, recuperando } = useAuth()
+
+  if (!supabaseConfigurado) return <SinConfiguracion />
+  if (cargando) return null
+
+  return (
+    <Routes>
+      {/* Páginas legales: visibles siempre */}
+      <Route path="/privacidad" element={<Legal tipo="privacidad" />} />
+      <Route path="/terminos" element={<Legal tipo="terminos" />} />
+
+      {!usuario ? (
+        <Route path="*" element={<Acceso />} />
+      ) : recuperando ? (
+        <Route path="*" element={<NuevaClave />} />
+      ) : (
+        <Route element={<Consentimiento><Layout /></Consentimiento>}>
+          <Route index element={<Navigate to="/progreso" replace />} />
+          {FEATURES.progreso && <Route path="/progreso" element={<MiProgreso />} />}
+          {FEATURES.ligas && <Route path="/ligas" element={<Ligas />} />}
+          {FEATURES.gimnasios && <Route path="/gimnasios" element={<Gimnasios />} />}
+          <Route path="*" element={<Navigate to="/progreso" replace />} />
+        </Route>
+      )}
+    </Routes>
+  )
+}
