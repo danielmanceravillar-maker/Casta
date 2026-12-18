@@ -34,13 +34,13 @@ export function factorDots(pesoCorporalKg, sexo) {
 // equivalente" aunque el usuario no haga los tres básicos. AJUSTABLE.
 // "topeRelativo" = máximo creíble de 1RM respecto al peso corporal (antitrampas).
 export const EJERCICIOS_TEST = [
-  { clave: 'sentadilla', nombre: 'Sentadilla con barra', parte: 0.36, topeRelativo: 3.5 },
-  { clave: 'banca', nombre: 'Press de banca', parte: 0.24, topeRelativo: 2.5 },
-  { clave: 'muerto', nombre: 'Peso muerto', parte: 0.40, topeRelativo: 4.0 },
-  { clave: 'militar', nombre: 'Press militar', parte: 0.16, topeRelativo: 1.7 },
+  { clave: 'sentadilla', ejercicioId: 1, nombre: 'Sentadilla con barra', parte: 0.36, topeRelativo: 3.5 },
+  { clave: 'banca', ejercicioId: 2, nombre: 'Press de banca', parte: 0.24, topeRelativo: 2.5 },
+  { clave: 'muerto', ejercicioId: 3, nombre: 'Peso muerto', parte: 0.40, topeRelativo: 4.0 },
+  { clave: 'militar', ejercicioId: 4, nombre: 'Press militar', parte: 0.16, topeRelativo: 1.7 },
   // Quinto ejercicio: dominadas O remo (el usuario elige uno)
-  { clave: 'dominadas', nombre: 'Dominadas', parte: 0.25, topeRelativo: 2.2, pesoCorporal: true },
-  { clave: 'remo', nombre: 'Remo con barra', parte: 0.19, topeRelativo: 2.2 },
+  { clave: 'dominadas', ejercicioId: 5, nombre: 'Dominadas', parte: 0.25, topeRelativo: 2.2, pesoCorporal: true },
+  { clave: 'remo', ejercicioId: 6, nombre: 'Remo con barra', parte: 0.19, topeRelativo: 2.2 },
 ]
 const TOPE_MUJER = 0.8 // los topes se reducen un 20 % para mujeres
 

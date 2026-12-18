@@ -6,6 +6,8 @@ import { fechaCorta } from '../../components/graficas/GraficaLinea.jsx'
 import MapaCorporal from './MapaCorporal.jsx'
 import Calendario from './Calendario.jsx'
 import Seccion, { Variacion } from './Seccion.jsx'
+import MisPuntos from '../ligas/MisPuntos.jsx'
+import { FEATURES } from '../../config/features.js'
 import ResumenEntrenos from './ResumenEntrenos.jsx'
 
 export default function PestanaResumen({ datos }) {
@@ -46,6 +48,7 @@ export default function PestanaResumen({ datos }) {
 
   return (
     <div className="space-y-4">
+      {FEATURES.ligas && <MisPuntos alias={perfil.alias} />}
       {/* Nivel + racha */}
       <section className="relative overflow-hidden rounded-2xl border border-oro/30 bg-gradient-to-br from-tarjeta to-[#1a1712] p-5">
         <div className="flex items-center gap-4">

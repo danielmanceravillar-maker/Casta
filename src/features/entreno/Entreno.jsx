@@ -10,6 +10,7 @@ import TarjetaEjercicio from './TarjetaEjercicio.jsx'
 import SelectorEjercicio from './SelectorEjercicio.jsx'
 import AvisoRecord from './AvisoRecord.jsx'
 import * as api from './api.js'
+import { publicarEnMisLigas, recalcularPuntos } from '../ligas/api.js'
 import { leerActivo, guardarActivo, borrarActivo } from './activo.js'
 
 // Pantalla de entreno en curso. Diseñada para usarse con una mano en el gimnasio.
@@ -96,6 +97,9 @@ export default function Entreno() {
       const minutos = Math.max(1, Math.round((Date.now() - activo.inicio) / 60000))
       await api.actualizarEntreno(activo.id, { duracion_min: Math.min(minutos, 600), kcal_estimadas: kcalEstimadas(minutos, pesoCorporal) })
       borrarActivo()
+      // Avisa a mis ligas y recalcula los puntos (sin bloquear si falla)
+      publicarEnMisLigas(usuario.id, 'entreno', { series: series.length, minutos, records: series.filter((s) => s.es_record).length, entreno_id: activo.id })
+        .then(recalcularPuntos).catch(() => {})
       navegar(`/entrenos/${activo.id}`, { replace: true })
     } else {
       if (activo.id) await api.borrarEntreno(activo.id).catch(() => {})

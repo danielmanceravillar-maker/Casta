@@ -9,6 +9,8 @@ import Registro from '../features/registro/Registro.jsx'
 import Legal from '../features/legal/Legal.jsx'
 import MiProgreso from '../features/progreso/MiProgreso.jsx'
 import Ligas from '../features/ligas/Ligas.jsx'
+import Liga from '../features/ligas/Liga.jsx'
+import Unirse from '../features/ligas/Unirse.jsx'
 import Gimnasios from '../features/gimnasios/Gimnasios.jsx'
 import Entreno from '../features/entreno/Entreno.jsx'
 import Historial from '../features/entreno/Historial.jsx'
@@ -27,6 +29,8 @@ export default function App() {
       {/* Páginas legales: visibles siempre */}
       <Route path="/privacidad" element={<Legal tipo="privacidad" />} />
       <Route path="/terminos" element={<Legal tipo="terminos" />} />
+      {/* Enlace de invitación: guarda el código aunque aún no tenga cuenta */}
+      <Route path="/unirse/:codigo" element={<Unirse />} />
 
       {!usuario ? (
         <Route path="*" element={<Acceso />} />
@@ -40,6 +44,7 @@ export default function App() {
           <Route path="/entrenos" element={<Historial />} />
           <Route path="/entrenos/:id" element={<DetalleEntreno />} />
           {FEATURES.ligas && <Route path="/ligas" element={<Ligas />} />}
+          {FEATURES.ligas && <Route path="/ligas/:id" element={<Liga />} />}
           {FEATURES.gimnasios && <Route path="/gimnasios" element={<Gimnasios />} />}
           <Route path="*" element={<Navigate to="/progreso" replace />} />
         </Route>
