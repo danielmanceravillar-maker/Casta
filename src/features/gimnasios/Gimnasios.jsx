@@ -192,7 +192,7 @@ function NuevoGimnasio({ provincias, provincia, onCerrar, onHecho }) {
         <Campo etiqueta="Nombre" value={f.nombre} maxLength={60} onChange={(e) => setF({ ...f, nombre: e.target.value })} placeholder="Gimnasio Ejemplo Triana" />
         <Campo etiqueta="Dirección (opcional)" value={f.direccion} maxLength={120} onChange={(e) => setF({ ...f, direccion: e.target.value })} />
         <label className="block"><span className="mb-1 block text-xs font-medium text-suave">Provincia</span>
-          <select value={f.provincia_id} onChange={(e) => setF({ ...f, provincia_id: e.target.value })} className="h-12 w-full rounded-xl border border-borde bg-capa px-4 text-sm outline-none focus:border-oro focus:ring-4 focus:ring-oro/10">
+          <select value={f.provincia_id} onChange={(e) => setF({ ...f, provincia_id: e.target.value })} className="h-12 w-full min-w-0 rounded-xl border border-borde bg-capa px-4 text-base text-texto outline-none focus:border-oro/70 focus:ring-4 focus:ring-oro/10">
             {provincias.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
           </select></label>
         {error && <p className="text-sm text-baja">{error}</p>}

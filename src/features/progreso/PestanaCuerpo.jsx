@@ -46,7 +46,7 @@ export default function PestanaCuerpo({ datos, recargar }) {
             <Num etiqueta="Peso (kg)" value={form.peso_kg} onChange={(v) => setForm({ ...form, peso_kg: v })} />
           </div>
           <div className="grid grid-cols-3 gap-2">
-            {MEDIDAS.map(([k, t]) => <Num key={k} etiqueta={`${t} (cm)`} value={form[k]} placeholder="Opcional" onChange={(v) => setForm({ ...form, [k]: v })} />)}
+            {MEDIDAS.map(([k, t]) => <Num key={k} etiqueta={`${t} (cm)`} value={form[k]} placeholder="—" onChange={(v) => setForm({ ...form, [k]: v })} />)}
           </div>
           <Boton type="submit" disabled={enviando}>{enviando ? 'Guardando…' : 'Guardar'}</Boton>
           {msg && <p className={`text-sm ${msg.error ? 'text-baja' : 'text-progreso'}`}>{msg.t}</p>}
@@ -82,7 +82,7 @@ function Num({ etiqueta, onChange, type = 'number', ...props }) {
     <label className="block">
       <span className="mb-1 block text-[11px] text-suave">{etiqueta}</span>
       <input type={type} inputMode={type === 'number' ? 'decimal' : undefined} step="0.1" {...props} onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-borde bg-capa px-3 py-2.5 outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
+        className="h-12 w-full min-w-0 rounded-xl border border-borde bg-capa px-3 text-base text-texto outline-none focus:border-oro/70 focus:ring-4 focus:ring-oro/10" />
     </label>
   )
 }

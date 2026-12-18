@@ -61,7 +61,7 @@ export default function PestanaActividad({ datos, recargar }) {
             <Campo etiqueta="Horas de sueño (opcional)" value={form.horas_sueno} placeholder="7,5" step="0.5" onChange={(v) => setForm({ ...form, horas_sueno: v })} />
             <div>
               <span className="mb-1 block text-[11px] text-suave">Calidad (opcional)</span>
-              <div className="flex h-[46px] items-center justify-between rounded-xl border border-borde bg-capa px-2">
+              <div className="flex h-12 items-center justify-between rounded-xl border border-borde bg-capa px-2">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button type="button" key={n} onClick={() => setForm({ ...form, calidad_sueno: form.calidad_sueno === n ? null : n })}
                     className={`text-lg ${form.calidad_sueno >= n ? 'text-oro' : 'text-borde'}`} aria-label={`Calidad ${n}`}>★</button>
@@ -128,7 +128,7 @@ function Campo({ etiqueta, onChange, type = 'number', ...props }) {
     <label className="block">
       <span className="mb-1 block text-[11px] text-suave">{etiqueta}</span>
       <input type={type} inputMode={type === 'number' ? 'decimal' : undefined} {...props} onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-borde bg-capa px-3 py-2.5 outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
+        className="h-12 w-full min-w-0 rounded-xl border border-borde bg-capa px-3 text-base text-texto outline-none focus:border-oro/70 focus:ring-4 focus:ring-oro/10" />
     </label>
   )
 }

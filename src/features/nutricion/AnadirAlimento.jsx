@@ -76,7 +76,7 @@ function Buscar({ onElegir }) {
       <div className="relative">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-suave" />
         <input autoFocus value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Pollo, arroz, plátano…"
-          className="w-full rounded-xl border border-borde bg-capa py-3 pl-9 pr-3 text-sm outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
+          className="h-12 w-full rounded-xl border border-borde bg-capa pl-9 pr-3 text-base outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
       </div>
       {lista ? (
         lista.length ? <ul className="mt-2 divide-y divide-borde">{lista.map((a) => <FilaAlimento key={a.id} a={a} onClick={() => onElegir(a)} />)}</ul>

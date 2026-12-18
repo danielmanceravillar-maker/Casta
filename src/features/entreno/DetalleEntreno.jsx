@@ -92,7 +92,7 @@ export default function DetalleEntreno() {
       <label className="mt-6 block">
         <span className="mb-1 block text-xs text-suave">Fecha del entreno</span>
         <input type="date" max={hoy} value={entreno.fecha} onChange={(e) => cambiarFecha(e.target.value)}
-          className="h-12 w-full rounded-xl border border-borde bg-capa px-4 text-sm outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
+          className="h-12 w-full min-w-0 rounded-xl border border-borde bg-capa px-4 text-base text-texto outline-none focus:border-oro/70 focus:ring-4 focus:ring-oro/10" />
       </label>
       <div className="mt-4 space-y-2">
         <Boton variante="borde" onClick={continuar}>Añadir más series</Boton>

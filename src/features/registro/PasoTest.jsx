@@ -106,7 +106,7 @@ function Numero({ etiqueta, valor, onCambio, paso, min = 0, max }) {
       <span className="mb-1 block text-xs text-suave">{etiqueta}</span>
       <input type="number" inputMode="decimal" step={paso} min={min} max={max} value={valor ?? ''}
         onChange={(e) => onCambio(e.target.value)}
-        className="w-full rounded-xl border border-borde bg-capa px-3 py-2.5 text-sm outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
+        className="h-12 w-full min-w-0 rounded-xl border border-borde bg-capa px-3 text-base text-texto outline-none focus:border-oro/70 focus:ring-4 focus:ring-oro/10" />
     </label>
   )
 }
