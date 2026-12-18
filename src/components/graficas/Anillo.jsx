@@ -1,10 +1,12 @@
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
 
 // Anillo de progreso (0 a 1) con trazo dorado metálico
 export default function Anillo({ progreso, tam = 76, grosor = 6, color, children }) {
   const id = useId()
   const r = (tam - grosor) / 2, c = 2 * Math.PI * r
-  const p = Math.min(1, Math.max(0, progreso || 0))
+  const objetivo = Math.min(1, Math.max(0, progreso || 0))
+  const [p, setP] = useState(0)
+  useEffect(() => { const r = requestAnimationFrame(() => setP(objetivo)); return () => cancelAnimationFrame(r) }, [objetivo])
   return (
     <div className="relative shrink-0" style={{ width: tam, height: tam }}>
       <svg width={tam} height={tam} className="-rotate-90">

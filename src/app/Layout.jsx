@@ -1,5 +1,5 @@
-import { Suspense } from 'react'
-import { Link, Outlet } from 'react-router-dom'
+import { Suspense, useEffect, useState } from 'react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import BottomNav from '../components/BottomNav.jsx'
 import Marca from '../components/Marca.jsx'
 import Campana from '../features/notificaciones/Campana.jsx'
@@ -17,9 +17,17 @@ function CargandoPantalla() {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation()
+  const [desplazado, setDesplazado] = useState(false)
+  useEffect(() => {
+    const f = () => setDesplazado(window.scrollY > 8)
+    f(); window.addEventListener('scroll', f, { passive: true })
+    return () => window.removeEventListener('scroll', f)
+  }, [])
+  useEffect(() => { window.scrollTo({ top: 0 }) }, [pathname])
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
-      <header className="sticky top-0 z-20 flex items-center justify-between bg-gradient-to-b from-fondo via-fondo/90 to-transparent px-5 pb-3 pt-[max(0.9rem,env(safe-area-inset-top))]">
+      <header className={`cabecera sticky top-0 z-20 flex items-center justify-between px-5 pb-3 pt-[max(0.9rem,env(safe-area-inset-top))] ${desplazado ? 'cabecera-cristal' : ''}`}>
         <Link to="/progreso" className="flex items-center gap-2.5" aria-label="CASTA, inicio">
           <Marca tam={30} />
           <span className="font-titulo text-[15px] font-extrabold tracking-[0.34em] texto-oro">CASTA</span>
@@ -28,7 +36,7 @@ export default function Layout() {
       </header>
       <main className="flex-1 px-5 pb-36 pt-1">
         <Suspense fallback={<CargandoPantalla />}>
-          <Outlet />
+          <div key={pathname} className="transicion-pantalla"><Outlet /></div>
         </Suspense>
       </main>
       <BottomNav />

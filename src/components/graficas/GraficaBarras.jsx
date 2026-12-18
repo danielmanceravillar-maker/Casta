@@ -16,8 +16,8 @@ export default function GraficaBarras({ datos, unidad = '', alto = 140, inicial,
         {datos.map((d, i) => (
           <button key={i} type="button" onClick={() => setActivo(i)} onMouseEnter={() => setActivo(i)} onMouseLeave={() => setActivo(null)}
             className="flex h-full flex-1 items-end" aria-label={`${etiqueta(d)}: ${formatoValor(d.valor)} ${unidad}`}>
-            <span className={`w-full rounded-t-[4px] transition-all duration-500 ${i === sel ? 'bg-oro' : i === fijo ? 'bg-oro/80' : 'bg-oro/35'}`}
-              style={{ height: `${d.valor > 0 ? Math.max(3, (d.valor / max) * 100) : 0}%` }} />
+            <span className={`barra-crece w-full rounded-t-[4px] transition-all duration-500 ${i === sel ? 'bg-oro' : i === fijo ? 'bg-oro/80' : 'bg-oro/35'}`}
+              style={{ height: `${d.valor > 0 ? Math.max(3, (d.valor / max) * 100) : 0}%`, animationDelay: `${i * 28}ms` }} />
           </button>
         ))}
       </div>

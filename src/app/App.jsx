@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './Layout.jsx'
 import { FEATURES } from '../config/features.js'
@@ -13,7 +13,35 @@ import MiProgreso from '../features/progreso/MiProgreso.jsx'
 import SinConfiguracion from './SinConfiguracion.jsx'
 import Cargando from '../components/Cargando.jsx'
 
-// Las demás pantallas se descargan solo cuando se abren (la app arranca más rápido)
+// Las demás pantallas se descargan aparte (la app arranca más rápido)…
+// …y en cuanto la app está quieta se precargan en segundo plano, así al tocar cualquier pestaña se abre al instante.
+const PRECARGAR = [
+  () => import('../features/auth/NuevaClave.jsx'),
+  () => import('../features/legal/Legal.jsx'),
+  () => import('../features/ligas/Ligas.jsx'),
+  () => import('../features/ligas/Liga.jsx'),
+  () => import('../features/gimnasios/Gimnasios.jsx'),
+  () => import('../features/gimnasios/FichaGimnasio.jsx'),
+  () => import('../features/gimnasios/AdminGimnasio.jsx'),
+  () => import('../features/entreno/Entreno.jsx'),
+  () => import('../features/entreno/Historial.jsx'),
+  () => import('../features/entreno/DetalleEntreno.jsx'),
+  () => import('../features/ajustes/Ajustes.jsx'),
+  () => import('../features/premium/Premium.jsx'),
+  () => import('../features/admin/AdminMonetizacion.jsx'),
+  () => import('../features/admin/AdminRetos.jsx'),
+  () => import('../features/retos/Retos.jsx'),
+  () => import('../features/retos/DetalleReto.jsx'),
+]
+function precargarPantallas() {
+  if (navigator.connection?.saveData) return
+  const cola = [...PRECARGAR]
+  const siguiente = (plazo) => {
+    while (cola.length && (!plazo || plazo.timeRemaining() > 4)) cola.shift()().catch(() => {})
+    if (cola.length) (window.requestIdleCallback ?? ((f) => setTimeout(f, 200)))(siguiente)
+  }
+  ;(window.requestIdleCallback ?? ((f) => setTimeout(f, 1200)))(siguiente)
+}
 const NuevaClave = lazy(() => import('../features/auth/NuevaClave.jsx'))
 const Legal = lazy(() => import('../features/legal/Legal.jsx'))
 const Ligas = lazy(() => import('../features/ligas/Ligas.jsx'))
@@ -42,6 +70,7 @@ function Inicio() {
 
 export default function App() {
   const { usuario, cargando, recuperando } = useAuth()
+  useEffect(() => { if (usuario) precargarPantallas() }, [usuario])
 
   if (!supabaseConfigurado) return <SinConfiguracion />
   if (cargando) return <Cargando />

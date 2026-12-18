@@ -237,3 +237,52 @@ img, svg, video { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* =====================================================================
+   Acabado de precisión (v0.12)
+   ===================================================================== */
+/* Cambio de pantalla: fundido con un leve ascenso, sin saltos */
+@keyframes pantalla { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+.transicion-pantalla { animation: pantalla .42s var(--ease-salida) both; }
+
+/* Cabecera: transparente arriba, cristal esmerilado al desplazar */
+.cabecera { background: linear-gradient(180deg, var(--color-fondo) 0%, color-mix(in srgb, var(--color-fondo) 85%, transparent) 70%, transparent); transition: background .3s, box-shadow .3s, backdrop-filter .3s; }
+.cabecera-cristal {
+  background: color-mix(in srgb, var(--color-fondo) 62%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.05), 0 10px 30px -20px rgba(0,0,0,.9);
+}
+
+/* Las tarjetas reaccionan a la luz del dedo: un reflejo sutil sigue el punto que tocas */
+.card, .bg-tarjeta.border-borde, .bg-tarjeta.border {
+  background:
+    radial-gradient(260px circle at var(--lx, -400px) var(--ly, -400px), rgba(255,255,255,.055), transparent 60%),
+    linear-gradient(180deg, #161618 0%, #111113 100%);
+}
+.card-oro {
+  background:
+    radial-gradient(260px circle at var(--lx, -400px) var(--ly, -400px), color-mix(in srgb, var(--color-oro-claro) 10%, transparent), transparent 60%),
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--color-oro) 14%, transparent), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-oro) 7%, #111113) 0%, #111113 70%);
+}
+
+/* Gráficas que se dibujan solas */
+@keyframes trazar { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+.grafica-trazo { animation: trazar 1.1s var(--ease-salida) both; }
+@keyframes area { from { opacity: 0; } to { opacity: 1; } }
+.grafica-area { animation: area .9s ease-out .35s both; }
+@keyframes punto { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+.grafica-punto { transform-box: fill-box; transform-origin: center; animation: punto .4s var(--ease-muelle) both; }
+@keyframes crecer { from { transform: scaleY(0); } to { transform: none; } }
+.barra-crece { transform-origin: bottom; animation: crecer .7s var(--ease-salida) both; }
+.barra > span { animation: crecer-x .9s var(--ease-salida) both; transform-origin: left; }
+@keyframes crecer-x { from { transform: scaleX(0); } to { transform: none; } }
+
+/* Bordes de un píxel físico en pantallas Retina (más finos y nítidos) */
+@media (min-resolution: 2dppx) {
+  .card, .card-oro { border-width: .5px; }
+}
+
+/* Texto: cortes de línea equilibrados en títulos */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }

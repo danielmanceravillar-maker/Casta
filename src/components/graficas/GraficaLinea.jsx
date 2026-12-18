@@ -51,11 +51,11 @@ export default function GraficaLinea({ puntos, unidad = 'kg', alto = 180, format
           const yy = arriba + t * (alto - arriba - abajo)
           return <line key={t} x1={mx} x2={ancho - mx} y1={yy} y2={yy} stroke="#26262B" strokeDasharray={t === 1 ? '' : '2 4'} />
         })}
-        <path d={g.area} fill="url(#relleno-oro)" />
-        <path d={g.linea} fill="none" stroke="#D9B56A" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <path d={g.area} fill="url(#relleno-oro)" className="grafica-area" />
+        <path d={g.linea} pathLength="1" fill="none" stroke="#D9B56A" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" className="grafica-trazo" style={{ filter: 'drop-shadow(0 0 4px rgba(217,181,106,.35))' }} />
         <line x1={g.xy[sel][0]} x2={g.xy[sel][0]} y1={arriba} y2={alto - abajo} stroke="#8A8A93" strokeOpacity=".4" />
         {g.xy.map(([a, b], i) => (
-          <circle key={i} cx={a} cy={b} r={i === sel ? 5 : 3} fill={i === sel ? '#D9B56A' : '#141417'} stroke="#D9B56A" strokeWidth="2" />
+          <circle key={i} className="grafica-punto" style={{ animationDelay: `${300 + (i / Math.max(1, g.xy.length - 1)) * 700}ms` }} cx={a} cy={b} r={i === sel ? 5 : 3} fill={i === sel ? '#D9B56A' : '#141417'} stroke="#D9B56A" strokeWidth="2" />
         ))}
         <text x={mx} y={alto - 6} fill="#8A8A93" fontSize="10">{formatoX(puntos[0].fecha)}</text>
         <text x={ancho - mx} y={alto - 6} fill="#8A8A93" fontSize="10" textAnchor="end">{formatoX(puntos[puntos.length - 1].fecha)}</text>
