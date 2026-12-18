@@ -19,7 +19,7 @@ export default function NuevaClave() {
   }
 
   return (
-    <form onSubmit={guardar} className="mx-auto flex min-h-full max-w-sm flex-col justify-center gap-4 px-6">
+    <form onSubmit={guardar} className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-4 px-6">
       <h1 className="font-titulo text-2xl font-semibold">Nueva contraseña</h1>
       <Campo etiqueta="Contraseña nueva" type="password" minLength={8} required value={clave} onChange={(e) => setClave(e.target.value)} />
       <Boton type="submit">Guardar</Boton>

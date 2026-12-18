@@ -42,7 +42,7 @@ export default function Registro({ children }) {
 
   const Paso = PASOS[paso]
   return (
-    <div className="mx-auto min-h-full max-w-md px-6 pb-12 pt-[max(1.5rem,env(safe-area-inset-top))]">
+    <div className="mx-auto min-h-dvh w-full max-w-md px-6 pb-12 pt-[max(1.5rem,env(safe-area-inset-top))]">
       <div className="flex items-center justify-between">
         <span className="font-titulo text-lg font-extrabold tracking-[0.3em] text-oro">CASTA</span>
         <span className="text-xs text-suave">Paso {paso + 1} de {PASOS.length}</span>

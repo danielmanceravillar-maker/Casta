@@ -50,7 +50,7 @@ export default function Acceso() {
   const botones = { entrar: 'Entrar', registro: 'Crear cuenta', olvido: 'Enviar enlace' }
 
   return (
-    <div className="mx-auto flex min-h-full max-w-sm flex-col justify-center px-6 py-10 animar-entrada">
+    <div className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center px-6 py-10 animar-entrada">
       <p className="font-titulo text-4xl font-extrabold tracking-[0.3em] text-oro">CASTA</p>
       <p className="mt-2 text-sm text-suave">Aquí cualquiera puede ganar a sus amigos.</p>
 

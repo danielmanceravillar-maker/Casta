@@ -7,7 +7,7 @@ export default class ErrorPantalla extends Component {
   render() {
     if (!this.state.error) return this.props.children
     return (
-      <div className="mx-auto flex min-h-full max-w-sm flex-col justify-center gap-3 px-6">
+      <div className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-3 px-6">
         <p className="font-titulo text-3xl font-extrabold tracking-[0.3em] text-oro">CASTA</p>
         <p className="text-sm text-suave">Algo ha fallado. Haz una captura de este mensaje:</p>
         <p className="rounded-xl border border-baja/40 p-3 font-mono text-xs text-baja break-words">
