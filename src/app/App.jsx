@@ -5,7 +5,7 @@ import { supabaseConfigurado } from '../lib/supabase.js'
 import { useAuth } from '../features/auth/AuthProvider.jsx'
 import Acceso from '../features/auth/Acceso.jsx'
 import NuevaClave from '../features/auth/NuevaClave.jsx'
-import Consentimiento from '../features/auth/Consentimiento.jsx'
+import Registro from '../features/registro/Registro.jsx'
 import Legal from '../features/legal/Legal.jsx'
 import MiProgreso from '../features/progreso/MiProgreso.jsx'
 import Ligas from '../features/ligas/Ligas.jsx'
@@ -30,7 +30,7 @@ export default function App() {
       ) : recuperando ? (
         <Route path="*" element={<NuevaClave />} />
       ) : (
-        <Route element={<Consentimiento><Layout /></Consentimiento>}>
+        <Route element={<Registro><Layout /></Registro>}>
           <Route index element={<Navigate to="/progreso" replace />} />
           {FEATURES.progreso && <Route path="/progreso" element={<MiProgreso />} />}
           {FEATURES.ligas && <Route path="/ligas" element={<Ligas />} />}
