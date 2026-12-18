@@ -47,3 +47,18 @@ body {
 
 @keyframes brillo { 0%,100% { box-shadow: 0 0 0 0 rgba(217,181,106,0); } 50% { box-shadow: 0 0 0 6px rgba(217,181,106,.18); } }
 .fila-record { animation: brillo 1.2s ease-out 2; }
+
+/* ===== Móvil: sin desplazamiento lateral y sin zoom ===== */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+#root { overflow-x: clip; }
+*, *::before, *::after { min-width: 0; }
+/* Evita el zoom por doble toque */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* iPhone hace zoom al escribir si el texto es menor de 16 px */
+input, select, textarea { font-size: 16px !important; }
+img, svg, video { max-width: 100%; }
