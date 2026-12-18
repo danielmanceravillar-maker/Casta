@@ -58,3 +58,16 @@ export async function subirLogo(gymId, archivo) {
 export async function urlVideo(ruta) {
   return ok(await supabase.storage.from('videos').createSignedUrl(ruta, 3600)).signedUrl
 }
+
+// ---- Gimnasio Pro (Fase 10) ----
+export const esPro = async (gymId) => ok(await supabase.rpc('gimnasio_pro', { p_gim: gymId }))
+export const suscripcionGimnasio = async (gymId) =>
+  ok(await supabase.from('suscripciones_gimnasio').select('*').eq('gimnasio_id', gymId).maybeSingle())
+export const ligaInterna = async (gymId, desde) => ok(await supabase.rpc('liga_interna_gimnasio', { p_gim: gymId, p_desde: desde }))
+export const estadisticasPro = async (gymId) => ok(await supabase.rpc('estadisticas_pro_gimnasio', { p_gim: gymId }))
+export const regalarPro = async (gymId, dias) => ok(await supabase.rpc('regalar_pro_gimnasio', { p_gim: gymId, p_dias: dias }))
+export async function editarMarca(gymId, cambios) {
+  const { data, error } = await supabase.from('gimnasios').update(cambios).eq('id', gymId).select().single()
+  if (error) throw new Error(error.message.includes('Gimnasio Pro') ? 'La marca personalizada es del plan Gimnasio Pro.' : error.message)
+  return data
+}

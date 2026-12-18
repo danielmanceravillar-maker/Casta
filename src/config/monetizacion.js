@@ -35,6 +35,15 @@ export const ADSENSE = { cliente: '', bloque: '' }
 export const AJUSTES_POR_DEFECTO = {
   premium_activo: false, pagos_activos: false, anuncios_activos: false, anuncios_red: false, recompensados_activos: false,
   precio_mensual_cent: 499, precio_anual_cent: 3999, dias_prueba: 7, historial_gratis_dias: 90, miembros_liga_premium: 20,
+  // Fase 10 (B2B)
+  gimnasios_pro_activo: false, precio_gimnasio_cent: 2900, dias_prueba_gimnasio: 14, retos_activos: false,
 }
+
+// Lo que incluye el plan Gimnasio Pro (cuota mensual del gimnasio). Nada de esto cambia su puntuación.
+export const VENTAJAS_GIMNASIO_PRO = [
+  ['Liga interna con tu marca', 'Una clasificación de constancia solo para tus socios, con tu color, tu logo y tu lema.'],
+  ['Panel de estadísticas', 'Socios activos semana a semana, retención, socios en riesgo de abandono, horas punta y ejercicios más usados.'],
+  ['Retos para tus socios', 'Retos patrocinados solo para tu gimnasio (los gestiona CASTA contigo).'],
+]
 
 export const euros = (cent) => (cent / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })

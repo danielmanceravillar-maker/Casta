@@ -41,3 +41,33 @@ export async function guardarSuscripcion(admin: SupabaseClient, userId: string, 
   const { error } = await admin.from('suscripciones').upsert({ user_id: userId, ...filaDeSuscripcion(sub) }, { onConflict: 'user_id' })
   if (error) throw error
 }
+
+// ---- Gimnasio Pro (Fase 10): la suscripción es del GIMNASIO, no de una persona ----
+export function filaDeSuscripcionGimnasio(sub: Stripe.Subscription) {
+  const { plan: _plan, ...resto } = filaDeSuscripcion(sub)
+  return resto
+}
+
+export async function guardarSuscripcionGimnasio(admin: SupabaseClient, gimnasioId: string, sub: Stripe.Subscription) {
+  const { error } = await admin.from('suscripciones_gimnasio')
+    .upsert({ gimnasio_id: gimnasioId, ...filaDeSuscripcionGimnasio(sub) }, { onConflict: 'gimnasio_id' })
+  if (error) throw error
+}
+
+// Guarda la suscripción donde toque: gimnasio (si sus metadatos lo dicen o su cliente es de un gimnasio) o persona
+export async function guardarSegunDueno(admin: SupabaseClient, sub: Stripe.Subscription, pistaUsuario?: string | null) {
+  const cliente = typeof sub.customer === 'string' ? sub.customer : sub.customer.id
+  let gim = sub.metadata?.gimnasio_id ?? null
+  if (!gim && !sub.metadata?.user_id && !pistaUsuario) {
+    const { data } = await admin.from('suscripciones_gimnasio').select('gimnasio_id').eq('stripe_customer_id', cliente).maybeSingle()
+    gim = data?.gimnasio_id ?? null
+  }
+  if (gim) return guardarSuscripcionGimnasio(admin, gim, sub)
+  let uid = pistaUsuario ?? sub.metadata?.user_id ?? null
+  if (!uid) {
+    const { data } = await admin.from('suscripciones').select('user_id').eq('stripe_customer_id', cliente).maybeSingle()
+    uid = data?.user_id ?? null
+  }
+  if (uid) return guardarSuscripcion(admin, uid, sub)
+  console.log('suscripción sin dueño', sub.id)
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { ChevronLeft, Power, Euro, Gift, BarChart3, CheckCircle2, AlertTriangle } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Power, Euro, Gift, BarChart3, CheckCircle2, AlertTriangle, Trophy, Building2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase.js'
 import { usePlan } from '../../lib/plan.jsx'
 import { euros } from '../../config/monetizacion.js'
@@ -16,6 +16,8 @@ const INTERRUPTORES = [
   ['anuncios_activos', 'Anuncios suaves', 'Solo para gratuitos y solo en el resumen semanal.'],
   ['anuncios_red', 'Anuncios de Google', 'Además de los propios. Solo a quien dé su consentimiento. Requiere AdSense.'],
   ['recompensados_activos', 'Anuncios recompensados', 'Opcionales: ver un anuncio para probar un tema 24 h.'],
+  ['gimnasios_pro_activo', 'Gimnasio Pro', 'Cuota mensual para gimnasios: liga interna con su marca y estadísticas avanzadas. Lo contratan desde su panel.'],
+  ['retos_activos', 'Retos patrocinados', 'Muestra los retos activos de marcas a los usuarios (en Mi progreso).'],
 ]
 const NUMEROS = [
   ['precio_mensual_cent', 'Precio mensual (céntimos)', 99, 9999],
@@ -23,6 +25,8 @@ const NUMEROS = [
   ['dias_prueba', 'Días de prueba gratis', 0, 30],
   ['historial_gratis_dias', 'Días de historial en el plan gratis', 7, 3650],
   ['miembros_liga_premium', 'Miembros máx. en ligas Premium', 12, 30],
+  ['precio_gimnasio_cent', 'Gimnasio Pro: precio mensual (céntimos)', 500, 99900],
+  ['dias_prueba_gimnasio', 'Gimnasio Pro: días de prueba gratis', 0, 60],
 ]
 
 // Panel del administrador: los interruptores de la monetización, sin tocar código
@@ -104,6 +108,17 @@ export default function AdminMonetizacion() {
           </div>
         )}
       </section>
+
+      <Link to="/admin/retos" className="card flex items-center gap-3 p-4">
+        <span className="icono-chip h-10 w-10 text-oro"><Trophy size={18} /></span>
+        <span className="flex-1"><b className="block text-sm">Retos patrocinados</b><span className="text-xs text-suave">Marcas, retos, bases e informe para el patrocinador</span></span>
+        <ChevronRight size={18} className="text-tenue" />
+      </Link>
+      <Link to="/gimnasios" className="card flex items-center gap-3 p-4">
+        <span className="icono-chip h-10 w-10 text-oro"><Building2 size={18} /></span>
+        <span className="flex-1"><b className="block text-sm">Gimnasio Pro</b><span className="text-xs text-suave">Para ver su estado o regalar Pro, abre el gimnasio → Panel del gimnasio</span></span>
+        <ChevronRight size={18} className="text-tenue" />
+      </Link>
 
       <section className="card p-5">
         <p className="eyebrow mb-3 flex items-center gap-2"><Gift size={13} /> Regalar Premium</p>

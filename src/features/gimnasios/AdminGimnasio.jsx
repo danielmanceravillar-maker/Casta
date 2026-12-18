@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import QRCode from 'qrcode'
 import { ChevronLeft, RefreshCw, Copy, Download, Check, Upload, Ban, Play, ShieldAlert, UserPlus, Trash2, FlaskConical, Printer } from 'lucide-react'
 import { useAuth } from '../auth/AuthProvider.jsx'
@@ -11,6 +11,7 @@ import { soyAdmin } from '../entreno/api.js'
 import { fechaBonita } from '../ligas/fechas.js'
 import LogoGimnasio from './LogoGimnasio.jsx'
 import * as api from './api.js'
+import { PlanProGimnasio, MarcaGimnasio, EstadisticasPro } from './Pro.jsx'
 
 // Panel de administración de un gimnasio: código/QR, estadísticas, datos, moderación
 export default function AdminGimnasio() {
@@ -23,6 +24,9 @@ export default function AdminGimnasio() {
   const [stats, setStats] = useState(null)
   const [records, setRecords] = useState([])
   const [general, setGeneral] = useState(false)
+  const [pro, setPro] = useState(false)
+  const [sus, setSus] = useState(null)
+  const [params, setParams] = useSearchParams()
   const [hoja, setHoja] = useState(null)
   const [aviso, setAviso] = useState(null)
   const [error, setError] = useState(null)
@@ -31,11 +35,18 @@ export default function AdminGimnasio() {
   const cargar = async () => {
     try {
       if (!(await api.administro(id))) return setError('Este panel es solo para la administración del gimnasio.')
-      const [gym, c, s, r, gen] = await Promise.all([api.gimnasio(id), api.codigo(id), api.estadisticas(id), api.recordsGimnasio(id), soyAdmin(usuario.id)])
-      setG(gym); setCod(c); setStats(s); setRecords(r); setGeneral(gen)
+      const [gym, c, s, r, gen, esPro, sg] = await Promise.all([api.gimnasio(id), api.codigo(id), api.estadisticas(id), api.recordsGimnasio(id), soyAdmin(usuario.id),
+        api.esPro(id).catch(() => false), api.suscripcionGimnasio(id).catch(() => null)])
+      setG(gym); setCod(c); setStats(s); setRecords(r); setGeneral(gen); setPro(esPro); setSus(sg)
     } catch (e) { setError(e.message) }
   }
   useEffect(() => { cargar() }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Vuelta del pago de Stripe: el webhook activa Pro en unos segundos
+  useEffect(() => {
+    const r = params.get('pro'); if (!r) return
+    setParams({}, { replace: true })
+    if (r === 'ok') { avisar('¡Pago recibido! Gimnasio Pro se activa en unos segundos.'); const t = setTimeout(cargar, 4000); return () => clearTimeout(t) }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (enlace) QRCode.toDataURL(enlace, { width: 480, margin: 1, color: { dark: '#0A0A0B', light: '#F5F3EE' } }).then(setQr) }, [enlace])
 
   const avisar = (t) => { setAviso(t); setTimeout(() => setAviso(null), 2500) }
@@ -78,8 +89,13 @@ export default function AdminGimnasio() {
         </section>
       )}
 
+      {/* Gimnasio Pro: plan, estadísticas avanzadas y marca */}
+      <PlanProGimnasio g={g} pro={pro} sus={sus} general={general} onCambio={cargar} />
+      <EstadisticasPro g={g} pro={pro || general} />
+
       {/* Datos del gimnasio */}
       <DatosGimnasio g={g} onGuardado={(x) => { setG(x); avisar('Guardado') }} />
+      <MarcaGimnasio g={g} pro={pro || general} onGuardado={(x) => { setG(x); avisar('Marca guardada') }} />
 
       {/* Moderación */}
       <section className="mt-4 animar-entrada card p-5">

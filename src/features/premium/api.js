@@ -13,3 +13,7 @@ export async function pagos(accion, datos = {}) {
 
 export const irAPagar = async (plan) => { const { url } = await pagos('checkout', { plan }); window.location.href = url }
 export const abrirPortal = async () => { const { url } = await pagos('portal'); window.location.href = url }
+
+// Gimnasio Pro: el pago lo hace la administración del gimnasio
+export const pagarGimnasio = async (gimnasio) => { const { url } = await pagos('checkout_gimnasio', { gimnasio }); window.location.href = url }
+export const portalGimnasio = async (gimnasio) => { const { url } = await pagos('portal_gimnasio', { gimnasio }); window.location.href = url }

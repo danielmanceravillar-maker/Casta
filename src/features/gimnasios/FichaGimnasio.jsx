@@ -12,6 +12,8 @@ import { semanaActual, fechaBonita } from '../ligas/fechas.js'
 import LogoGimnasio from './LogoGimnasio.jsx'
 import { UnirseHoja } from './Gimnasios.jsx'
 import * as api from './api.js'
+import { LigaInterna } from './Pro.jsx'
+import { estiloMarca } from '../../lib/ui/marca.js'
 
 const TOPS = [
   ['fuerza', 'Fuerza', Dumbbell, 'Fuerza relativa (tipo DOTS): compara a personas de distinto peso y sexo.'],
@@ -32,14 +34,15 @@ export default function FichaGimnasio() {
   const [tipo, setTipo] = useState('fuerza')
   const [yo, setYo] = useState(null)
   const [admin, setAdmin] = useState(false)
+  const [pro, setPro] = useState(false)
   const [hoja, setHoja] = useState(params.get('bienvenida') ? 'bienvenida' : null)
   const [error, setError] = useState(null)
 
   useEffect(() => {
     (async () => {
       try {
-        const [gym, perfil, adm] = await Promise.all([api.gimnasio(id), api.miPerfilGimnasio(usuario.id), api.administro(id)])
-        setG(gym); setYo(perfil); setAdmin(adm)
+        const [gym, perfil, adm, esPro] = await Promise.all([api.gimnasio(id), api.miPerfilGimnasio(usuario.id), api.administro(id), api.esPro(id).catch(() => false)])
+        setG(gym); setYo(perfil); setAdmin(adm); setPro(esPro)
         const h = await api.puntuaciones([id])
         setHist(h)
         const semana = h[0]?.semana_inicio ?? semanaActual()
@@ -67,7 +70,7 @@ export default function FichaGimnasio() {
   }
 
   return (
-    <>
+    <div style={pro ? estiloMarca(g.color_marca) : undefined}>
       <div className="mb-4 flex items-center gap-2">
         <Link to="/gimnasios" aria-label="Volver" className="icono-chip h-10 w-10 text-suave"><ChevronLeft size={20} /></Link>
         <span className="flex-1" />
@@ -81,6 +84,7 @@ export default function FichaGimnasio() {
           <div className="min-w-0 flex-1">
             <h1 className="font-titulo text-[22px] font-bold leading-tight">{g.nombre}</h1>
             <p className="mt-1 flex items-center gap-1 text-xs text-suave"><MapPin size={12} /> {g.direccion ? `${g.direccion} · ` : ''}{g.provincias?.nombre}</p>
+            {pro && g.lema && <p className="mt-1 text-xs italic text-oro">«{g.lema}»</p>}
           </div>
         </div>
         <div className="divisor my-4" />
@@ -119,6 +123,9 @@ export default function FichaGimnasio() {
           <GraficaLinea puntos={evol} unidad="pts" decimales={0} />
         </section>
       )}
+
+      {/* Liga interna (Gimnasio Pro): la ven los socios y la administración */}
+      {pro && (esMio || admin) && <LigaInterna g={g} />}
 
       {/* Los tres top 10 */}
       <section className="mt-4">
@@ -164,7 +171,7 @@ export default function FichaGimnasio() {
           </div>
         </Hoja>
       )}
-    </>
+    </div>
   )
 }
 

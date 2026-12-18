@@ -27,6 +27,9 @@ const DetalleEntreno = lazy(() => import('../features/entreno/DetalleEntreno.jsx
 const Ajustes = lazy(() => import('../features/ajustes/Ajustes.jsx'))
 const Premium = lazy(() => import('../features/premium/Premium.jsx'))
 const AdminMonetizacion = lazy(() => import('../features/admin/AdminMonetizacion.jsx'))
+const AdminRetos = lazy(() => import('../features/admin/AdminRetos.jsx'))
+const Retos = lazy(() => import('../features/retos/Retos.jsx'))
+const DetalleReto = lazy(() => import('../features/retos/DetalleReto.jsx'))
 
 // Sin cuenta: la primera vez se enseña la bienvenida y después el acceso
 function Inicio() {
@@ -74,6 +77,9 @@ export default function App() {
             <Route path="/ajustes" element={<Ajustes />} />
             <Route path="/premium" element={<Premium />} />
             <Route path="/admin" element={<AdminMonetizacion />} />
+            <Route path="/admin/retos" element={<AdminRetos />} />
+            <Route path="/retos" element={<Retos />} />
+            <Route path="/retos/:id" element={<DetalleReto />} />
             <Route path="*" element={<Navigate to="/progreso" replace />} />
           </Route>
         )}
