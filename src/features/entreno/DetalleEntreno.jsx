@@ -9,11 +9,14 @@ import { volumen, cargaTotal, pasoPeso } from '../../lib/calculos/entreno.js'
 import * as api from './api.js'
 import { guardarActivo } from './activo.js'
 import { formatoFecha } from './Historial.jsx'
+import VideosRecords from './VideosRecords.jsx'
+import { useAuth } from '../auth/AuthProvider.jsx'
 
 // Detalle de un entreno: ver, editar y borrar series o el entreno completo
 export default function DetalleEntreno() {
   const { id } = useParams()
   const navegar = useNavigate()
+  const { usuario } = useAuth()
   const [entreno, setEntreno] = useState(null)
   const [editando, setEditando] = useState(null)
   const [error, setError] = useState(null)
@@ -82,6 +85,8 @@ export default function DetalleEntreno() {
           </section>
         ))}
       </div>
+
+      <VideosRecords series={entreno.series} userId={usuario.id} nombres={Object.fromEntries(grupos.map((g) => [g.ejercicio.id, g.ejercicio.nombre]))} />
 
       <label className="mt-6 block">
         <span className="mb-1 block text-xs text-suave">Fecha del entreno</span>

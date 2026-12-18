@@ -12,6 +12,9 @@ import Ligas from '../features/ligas/Ligas.jsx'
 import Liga from '../features/ligas/Liga.jsx'
 import Unirse from '../features/ligas/Unirse.jsx'
 import Gimnasios from '../features/gimnasios/Gimnasios.jsx'
+import FichaGimnasio from '../features/gimnasios/FichaGimnasio.jsx'
+import AdminGimnasio from '../features/gimnasios/AdminGimnasio.jsx'
+import UnirseGimnasio from '../features/gimnasios/UnirseGimnasio.jsx'
 import Entreno from '../features/entreno/Entreno.jsx'
 import Historial from '../features/entreno/Historial.jsx'
 import DetalleEntreno from '../features/entreno/DetalleEntreno.jsx'
@@ -31,6 +34,7 @@ export default function App() {
       <Route path="/terminos" element={<Legal tipo="terminos" />} />
       {/* Enlace de invitación: guarda el código aunque aún no tenga cuenta */}
       <Route path="/unirse/:codigo" element={<Unirse />} />
+      <Route path="/gimnasio/:codigo" element={<UnirseGimnasio />} />
 
       {!usuario ? (
         <Route path="*" element={<Acceso />} />
@@ -46,6 +50,8 @@ export default function App() {
           {FEATURES.ligas && <Route path="/ligas" element={<Ligas />} />}
           {FEATURES.ligas && <Route path="/ligas/:id" element={<Liga />} />}
           {FEATURES.gimnasios && <Route path="/gimnasios" element={<Gimnasios />} />}
+          {FEATURES.gimnasios && <Route path="/gimnasios/:id" element={<FichaGimnasio />} />}
+          {FEATURES.gimnasios && <Route path="/gimnasios/:id/admin" element={<AdminGimnasio />} />}
           <Route path="*" element={<Navigate to="/progreso" replace />} />
         </Route>
       )}
