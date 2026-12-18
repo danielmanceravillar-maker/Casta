@@ -63,3 +63,12 @@ describe('Objetivo diario', () => {
     expect(objetivoDiario({ sexo: 'hombre', pesoKg: 80, alturaCm: 180, edad: 25, diasEntreno: 4, objetivo: 'ganar_musculo' }).proteina).toBe(144))
   it('calcula la edad', () => expect(calcularEdad('2000-06-15', new Date('2026-06-14'))).toBe(25))
 })
+
+import { kcalEstimadas, volumen, pasoPeso, valoresIniciales } from './entreno.js'
+describe('Entreno', () => {
+  it('kcal estimadas: 60 min, 80 kg = 400', () => expect(kcalEstimadas(60, 80)).toBe(400))
+  it('volumen suma peso corporal', () =>
+    expect(volumen([{ peso_kg: 100, repeticiones: 5 }, { peso_kg: 10, peso_corporal_kg: 70, repeticiones: 6 }])).toBe(980))
+  it('paso de peso', () => { expect(pasoPeso('barra')).toBe(2.5); expect(pasoPeso('mancuerna')).toBe(1) })
+  it('repite la última serie', () => expect(valoresIniciales({ tipo: 'barra' }, { peso_kg: '60', repeticiones: 8 })).toEqual({ peso: 60, reps: 8 }))
+})

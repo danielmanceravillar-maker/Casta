@@ -10,6 +10,9 @@ import Legal from '../features/legal/Legal.jsx'
 import MiProgreso from '../features/progreso/MiProgreso.jsx'
 import Ligas from '../features/ligas/Ligas.jsx'
 import Gimnasios from '../features/gimnasios/Gimnasios.jsx'
+import Entreno from '../features/entreno/Entreno.jsx'
+import Historial from '../features/entreno/Historial.jsx'
+import DetalleEntreno from '../features/entreno/DetalleEntreno.jsx'
 import SinConfiguracion from './SinConfiguracion.jsx'
 import Cargando from '../components/Cargando.jsx'
 
@@ -33,6 +36,9 @@ export default function App() {
         <Route element={<Registro><Layout /></Registro>}>
           <Route index element={<Navigate to="/progreso" replace />} />
           {FEATURES.progreso && <Route path="/progreso" element={<MiProgreso />} />}
+          <Route path="/entreno" element={<Entreno />} />
+          <Route path="/entrenos" element={<Historial />} />
+          <Route path="/entrenos/:id" element={<DetalleEntreno />} />
           {FEATURES.ligas && <Route path="/ligas" element={<Ligas />} />}
           {FEATURES.gimnasios && <Route path="/gimnasios" element={<Gimnasios />} />}
           <Route path="*" element={<Navigate to="/progreso" replace />} />

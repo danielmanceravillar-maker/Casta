@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { LogOut } from 'lucide-react'
 import BottomNav from '../components/BottomNav.jsx'
+import BotonEntrenar from '../components/BotonEntrenar.jsx'
 import { useAuth } from '../features/auth/AuthProvider.jsx'
 
 export default function Layout() {
@@ -13,9 +14,10 @@ export default function Layout() {
           <LogOut size={16} /> Salir
         </button>
       </header>
-      <main className="flex-1 px-5 pb-28">
+      <main className="flex-1 px-5 pb-44">
         <Outlet />
       </main>
+      <BotonEntrenar />
       <BottomNav />
     </div>
   )
