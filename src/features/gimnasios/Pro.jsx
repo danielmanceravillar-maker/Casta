@@ -11,6 +11,7 @@ import GraficaBarras from '../../components/graficas/GraficaBarras.jsx'
 import { fechaBonita } from '../ligas/fechas.js'
 import { fechaLocal } from '../../lib/calculos/progreso.js'
 import { pagarGimnasio, portalGimnasio } from '../premium/api.js'
+import { esNativa } from '../../lib/nativo.js'
 import * as api from './api.js'
 
 const ESTADOS = { trialing: 'En prueba gratis', active: 'Activo', past_due: 'Pago pendiente', canceled: 'Cancelado', unpaid: 'Impagado', incomplete: 'Pago sin completar', ninguna: 'Sin plan' }
@@ -25,7 +26,7 @@ export function PlanProGimnasio({ g, pro, sus, general, onCambio }) {
   const [ocupado, setOcupado] = useState(false)
   const [dias, setDias] = useState(30)
   const [msg, setMsg] = useState(null)
-  if (!ajustes.gimnasios_pro_activo && !general) return null
+  if (esNativa() ? !pro : (!ajustes.gimnasios_pro_activo && !general)) return null
 
   const ir = async (fn) => { setError(null); setOcupado(true); try { await fn() } catch (e) { setError(e.message); setOcupado(false) } }
   const regalo = sus?.origen === 'regalo'
@@ -46,7 +47,7 @@ export function PlanProGimnasio({ g, pro, sus, general, onCambio }) {
               : <>Se renueva el <b className="text-texto">{sus?.fin_periodo ? fechaBonita(sus.fin_periodo.slice(0, 10)) : '—'}</b>.</>}
           </p>
           {sus?.estado === 'past_due' && <p className="rounded-xl border border-baja/40 bg-baja/5 p-2.5 text-xs text-baja">El último cobro falló. Actualiza la tarjeta para no perder Pro.</p>}
-          {sus?.stripe_customer_id && !regalo && (
+          {sus?.stripe_customer_id && !regalo && !esNativa() && (
             <Boton variante="borde" disabled={ocupado} onClick={() => ir(() => portalGimnasio(g.id))}><CreditCard size={16} /> Tarjeta, facturas y cancelar</Boton>
           )}
         </div>

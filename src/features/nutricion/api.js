@@ -59,3 +59,17 @@ export async function puntosSemana(userId, lunes) {
   const { data } = await supabase.from('puntuaciones_semanales').select('nutricion, desglose').eq('user_id', userId).eq('semana_inicio', lunes).maybeSingle()
   return data
 }
+
+// ---- Comida por foto con IA (Fase 11) ----
+export const misFotosIA = async () => ok(await supabase.rpc('mis_fotos_ia'))
+
+/** Envía la foto (base64 JPEG) a la función del servidor. La foto no se guarda. */
+export async function analizarFoto(base64, nota) {
+  const { data, error } = await supabase.functions.invoke('foto-comida', { body: { foto: base64, tipo: 'image/jpeg', nota } })
+  if (error) {
+    let mensaje = 'No se pudo analizar la foto. Prueba otra vez.'
+    try { mensaje = (await error.context.json()).error ?? mensaje } catch { /* sin cuerpo */ }
+    throw new Error(mensaje)
+  }
+  return data
+}

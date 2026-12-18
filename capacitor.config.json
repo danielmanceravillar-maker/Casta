@@ -1,0 +1,7 @@
+{
+  "appId": "es.casta.entreno",
+  "appName": "CASTA",
+  "webDir": "dist",
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false }
+}

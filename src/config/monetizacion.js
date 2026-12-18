@@ -37,6 +37,8 @@ export const AJUSTES_POR_DEFECTO = {
   precio_mensual_cent: 499, precio_anual_cent: 3999, dias_prueba: 7, historial_gratis_dias: 90, miembros_liga_premium: 20,
   // Fase 10 (B2B)
   gimnasios_pro_activo: false, precio_gimnasio_cent: 2900, dias_prueba_gimnasio: 14, retos_activos: false,
+  // Fase 11 (comida por foto con IA)
+  foto_ia_activa: false, foto_ia_modelo: 'claude-opus-5-5', foto_ia_gratis_dia: 2, foto_ia_premium_dia: 8, foto_ia_presupuesto_mes_cent: 1000,
 }
 
 // Lo que incluye el plan Gimnasio Pro (cuota mensual del gimnasio). Nada de esto cambia su puntuación.

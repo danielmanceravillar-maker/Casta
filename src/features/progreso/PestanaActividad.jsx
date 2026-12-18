@@ -7,6 +7,7 @@ import GraficaBarras from '../../components/graficas/GraficaBarras.jsx'
 import { fechaCorta } from '../../components/graficas/GraficaLinea.jsx'
 import Boton from '../../components/Boton.jsx'
 import Seccion from './Seccion.jsx'
+import ConectarSalud from './ConectarSalud.jsx'
 
 export default function PestanaActividad({ datos, recargar }) {
   const { usuario } = useAuth()
@@ -49,6 +50,7 @@ export default function PestanaActividad({ datos, recargar }) {
 
   return (
     <div className="space-y-4">
+      <ConectarSalud alSincronizar={recargar} />
       <Seccion titulo="Registrar actividad">
         <form onSubmit={guardar} className="space-y-3">
           <div className="grid grid-cols-2 gap-3">

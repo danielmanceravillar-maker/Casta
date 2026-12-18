@@ -58,6 +58,8 @@ export const LEGAL = {
           'Servicios de avisos del navegador (Google, Apple, Mozilla o Microsoft, según tu móvil): solo si activas los recordatorios. Reciben un identificador técnico y el aviso cifrado, nunca tus datos de salud.',
           'Stripe (Irlanda): cobra las suscripciones Premium y la cuota de Gimnasio Pro. Tu tarjeta la escribes en la página segura de Stripe y nunca llega a CASTA; nosotros solo guardamos el estado de tu suscripción. Stripe es responsable de sus propios datos de pago según su política de privacidad.',
           'Google (AdSense): solo si se activan los anuncios de Google y tú los aceptas. Nunca recibe tus datos de salud.',
+          'Anthropic (Estados Unidos): solo si usas «Foto» para registrar una comida. La foto y la nota que escribas se envían a su IA (Claude) para estimar alimentos, calorías y macros. CASTA no guarda la foto, y Anthropic actúa como encargado del tratamiento: según sus condiciones para empresas no la usa para entrenar sus modelos y la borra de sus sistemas en un plazo corto (normalmente 30 días). La transferencia se ampara en cláusulas contractuales tipo. Solo apuntamos que has usado una foto (para el límite diario y el coste).',
+          'Apple Salud y Google Health Connect: solo en la app del móvil y si tú lo activas. CASTA lee tus pasos, calorías activas y sueño (nunca escribe nada) y los guarda en tu cuenta para Mi progreso. Puedes quitar el permiso en los ajustes del móvil cuando quieras.',
         ] },
         'Las fuentes de letra y los iconos están dentro de la propia app: no se envía nada a terceros para mostrarlos.',
       ] },

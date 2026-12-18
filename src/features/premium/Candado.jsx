@@ -6,8 +6,8 @@ import { usePlan } from '../../lib/plan.jsx'
 // Si Premium está apagado (interruptor), no enseña nada: la app queda exactamente como antes.
 export default function Candado({ funcion, titulo, children, vistaPrevia = null }) {
   const { verPremium, puede } = usePlan()
+  if (puede(funcion)) return children // incluye a quien pagó en la web y usa la app nativa
   if (!verPremium) return null
-  if (puede(funcion)) return children
   return (
     <div className="relative overflow-hidden rounded-2xl">
       <div aria-hidden="true" inert="" className="pointer-events-none select-none opacity-60 blur-[6px]">{vistaPrevia ?? children}</div>

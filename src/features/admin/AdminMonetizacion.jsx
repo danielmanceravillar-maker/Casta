@@ -9,6 +9,7 @@ import Boton from '../../components/Boton.jsx'
 import Campo from '../../components/Campo.jsx'
 import Cargando from '../../components/Cargando.jsx'
 import { pagos } from '../premium/api.js'
+import PanelFotoIA from './PanelFotoIA.jsx'
 
 const INTERRUPTORES = [
   ['premium_activo', 'Premium visible', 'Enseña la pantalla de precios y los candados. Activa los límites del plan gratis (historial).'],
@@ -52,7 +53,7 @@ export default function AdminMonetizacion() {
   async function guardar(cambios) {
     setMensaje(null)
     const { error } = await supabase.from('ajustes_app').update(cambios).eq('id', true)
-    if (error) return setMensaje({ error: error.message.includes('ajustes_app') ? 'Falta aplicar la migración 0016 en Supabase.' : error.message })
+    if (error) return setMensaje({ error: error.message.includes('ajustes_app') ? 'Falta aplicar una migración en Supabase.' : error.message })
     await recargar()
     setMensaje({ ok: 'Guardado. Los usuarios lo verán al abrir la app.' })
   }
@@ -108,6 +109,8 @@ export default function AdminMonetizacion() {
           </div>
         )}
       </section>
+
+      <PanelFotoIA ajustes={ajustes} guardar={guardar} />
 
       <Link to="/admin/retos" className="card flex items-center gap-3 p-4">
         <span className="icono-chip h-10 w-10 text-oro"><Trophy size={18} /></span>

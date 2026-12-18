@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase.js'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import { fechaLocal } from '../../lib/calculos/progreso.js'
+import { saludConectada, sincronizarSalud } from '../../lib/salud.js'
 
 const ok = ({ data, error }) => { if (error) throw new Error(error.message); return data }
 
@@ -14,6 +15,8 @@ export function useProgreso() {
 
   const cargar = useCallback(async () => {
     try {
+      // App nativa con Apple Salud / Health Connect conectado: trae los últimos 7 días antes de cargar
+      if (saludConectada()) await sincronizarSalud(usuario.id).catch((e) => console.warn('Salud', e))
       const nuevos = (await supabase.rpc('comprobar_logros')).data ?? []
       const [perfil, series, tests, entrenos, medidas, actividad, logros, mios, fotos] = await Promise.all([
         supabase.from('perfiles').select('alias, sexo, peso_kg, dias_entreno_semana, fuerza_relativa_base, objetivo_kcal, objetivo_proteina_g').eq('id', usuario.id).single().then(ok),

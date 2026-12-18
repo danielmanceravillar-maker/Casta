@@ -1,16 +1,22 @@
 import { useEffect, useState } from 'react'
-import { Search, Star, Zap, Plus, Trash2, ChevronLeft } from 'lucide-react'
+import { Search, Star, Zap, Plus, Trash2, ChevronLeft, Camera } from 'lucide-react'
 import Hoja from '../../components/Hoja.jsx'
 import Boton from '../../components/Boton.jsx'
 import Campo from '../../components/Campo.jsx'
 import Stepper from '../../components/Stepper.jsx'
 import { MOMENTOS, macrosDe, sumar } from '../../lib/calculos/comida.js'
 import * as api from './api.js'
+import FotoComida from './FotoComida.jsx'
+import { usePlan } from '../../lib/plan.jsx'
 
 const PESTANAS = [['buscar', 'Buscar', Search], ['favoritas', 'Favoritas', Star], ['rapido', 'Rápido', Zap], ['crear', 'Crear', Plus]]
+const FOTO = ['foto', 'Foto', Camera]
 
 // Panel para añadir comida: buscar alimento → elegir cantidad → añadir (3 toques)
 export default function AnadirAlimento({ momento: momentoInicial, userId, onAnadir, onCerrar }) {
+  const { ajustes, esAdmin } = usePlan()
+  const conFoto = Boolean(ajustes.foto_ia_activa || esAdmin)
+  const pestanas = conFoto ? [PESTANAS[0], FOTO, ...PESTANAS.slice(1)] : PESTANAS
   const [pestana, setPestana] = useState('buscar')
   const [momento, setMomento] = useState(momentoInicial)
   const [elegido, setElegido] = useState(null) // alimento para elegir cantidad
@@ -23,13 +29,14 @@ export default function AnadirAlimento({ momento: momentoInicial, userId, onAnad
           onAnadir={(e) => onAnadir([e])} />
       ) : (
         <div className="pb-2">
-          <div className="mb-3 grid grid-cols-4 gap-1 rounded-xl border border-borde bg-capa p-1 text-xs">
-            {PESTANAS.map(([k, t, I]) => (
+          <div className={`mb-3 grid ${conFoto ? 'grid-cols-5' : 'grid-cols-4'} gap-1 rounded-xl border border-borde bg-capa p-1 text-xs`}>
+            {pestanas.map(([k, t, I]) => (
               <button key={k} onClick={() => setPestana(k)} className={`flex flex-col items-center gap-0.5 rounded-lg py-1.5 ${pestana === k ? 'bg-tarjeta text-texto' : 'text-suave'}`}>
                 <I size={15} />{t}</button>
             ))}
           </div>
           {pestana === 'buscar' && <Buscar onElegir={setElegido} />}
+          {pestana === 'foto' && conFoto && <FotoComida momento={momento} onAnadir={onAnadir} />}
           {pestana === 'favoritas' && <Favoritas momento={momento} onAnadir={onAnadir} />}
           {pestana === 'rapido' && <Rapido momento={momento} onAnadir={(e) => onAnadir([e])} />}
           {pestana === 'crear' && <Crear userId={userId} onCreado={setElegido} />}

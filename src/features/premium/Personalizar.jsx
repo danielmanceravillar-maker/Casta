@@ -11,7 +11,7 @@ export default function Personalizar() {
   const { usuario } = useAuth()
   const { verPremium, puede, perfil, tema, cambiarPerfil, ajustes, premium, temaPrestado } = usePlan()
   const [error, setError] = useState(null)
-  if (!verPremium) return null
+  if (!verPremium && !puede('temas')) return null
   const permitido = puede('temas')
 
   async function guardar(cambios) {
