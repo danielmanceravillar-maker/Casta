@@ -4,6 +4,7 @@ import BarraPilares, { Leyenda } from './BarraPilares.jsx'
 import Desglose from './Desglose.jsx'
 import Pestanas from '../../components/Pestanas.jsx'
 import { Contador } from '../../lib/ui/contar.jsx'
+import Insignia from '../premium/Insignia.jsx'
 
 // Metal de cada puesto del podio
 const METAL = [
@@ -53,7 +54,7 @@ export default function Ranking({ miembros, puntos, semana, semanaAnterior, temp
                   <span className={`rounded-full bg-gradient-to-br p-[2px] ${m.anillo} ${puesto === 0 ? 'shadow-[0_0_28px_-4px_rgba(217,181,106,.6)]' : ''}`}>
                     <span className={`grid place-items-center rounded-full bg-elevada font-titulo font-bold ${puesto === 0 ? 'h-16 w-16 text-2xl' : 'h-12 w-12 text-lg'}`}>{f.alias[0]?.toUpperCase()}</span>
                   </span>
-                  <span className={`mt-2 w-full truncate text-center text-[13px] font-semibold ${soyYo ? 'text-oro' : ''}`}>{soyYo ? 'Tú' : f.alias}</span>
+                  <span className={`mt-2 w-full truncate text-center text-[13px] font-semibold ${soyYo ? 'text-oro' : ''}`}>{soyYo ? 'Tú' : f.alias}<Insignia clave={f.insignia} /></span>
                   <span className={`cifra mt-0.5 ${puesto === 0 ? 'text-[26px] texto-oro' : 'text-lg'}`}>{f.total}</span>
                   <span className={`mt-2 grid w-full place-items-start justify-center rounded-t-xl border-x border-t border-white/5 bg-gradient-to-b to-transparent pt-1.5 ${m.alto} ${m.peana}`}>
                     <span className={`cifra text-xl ${m.texto}`}>{puesto + 1}</span>
@@ -90,7 +91,7 @@ export default function Ranking({ miembros, puntos, semana, semanaAnterior, temp
                   <span className={`cifra w-7 shrink-0 text-center text-lg ${METAL[i]?.texto ?? 'text-tenue'}`}>{i + 1}</span>
                   <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-titulo font-bold ${soyYo ? 'bg-oro text-fondo' : 'bg-elevada'}`}>{f.alias[0]?.toUpperCase()}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">{f.alias}{soyYo && <span className="ml-1.5 text-xs text-oro">tú</span>}</span>
+                    <span className="block truncate font-semibold">{f.alias}<Insignia clave={f.insignia} />{soyYo && <span className="ml-1.5 text-xs text-oro">tú</span>}</span>
                     {subio !== 0 ? <span className={`flex items-center text-[11px] ${subio > 0 ? 'text-progreso' : 'text-suave'}`}>
                       {subio > 0 ? <ChevronUp size={12} /> : <ChevronDown size={12} />}{Math.abs(subio)} {subio > 0 ? 'puestos arriba' : 'puestos abajo'}</span>
                       : <span className="text-[11px] text-tenue">{f.total ? `${Math.round((f.total / max) * 100)} % del máximo` : 'Sin puntos aún'}</span>}

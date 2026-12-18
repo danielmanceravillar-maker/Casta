@@ -27,9 +27,11 @@ export const LEGAL = {
           'Darte el servicio (cuenta, entrenos, progreso, ligas y gimnasios): ejecución del contrato que aceptas al registrarte (art. 6.1.b RGPD).',
           'Tratar tus datos de salud para calcular tu progreso, tu fuerza relativa y tu puntuación: tu consentimiento explícito (art. 9.2.a RGPD), que das en el registro y puedes retirar cuando quieras borrando tu cuenta.',
           'Enviarte recordatorios al móvil: tu consentimiento, que das al activarlos y puedes quitar en Ajustes.',
+          'Gestionar tu suscripción Premium si la contratas (estado, plan y fechas): ejecución del contrato (art. 6.1.b RGPD). Las facturas se conservan porque lo exige la ley fiscal (art. 6.1.c RGPD).',
+          'Mostrar anuncios de Google, solo si lo aceptas: tu consentimiento (art. 6.1.a RGPD), que puedes retirar en Perfil. Si no lo aceptas, solo ves anuncios propios de CASTA, sin cookies ni seguimiento. Los usuarios Premium no ven anuncios.',
           'Evitar trampas y proteger la app (topes de datos imposibles, reportes, seguridad): interés legítimo en que la competición sea justa (art. 6.1.f RGPD).',
         ] },
-        'No vendemos tus datos. No hacemos publicidad personalizada. No tomamos decisiones automatizadas con efectos legales sobre ti: la puntuación solo sirve para el juego.',
+        'No vendemos tus datos. Nunca usamos tus datos de salud (peso, medidas, comidas, entrenos) para anuncios. No tomamos decisiones automatizadas con efectos legales sobre ti: la puntuación solo sirve para el juego.',
       ] },
       { t: '4. Quién ve tus datos', p: [
         { lista: [
@@ -49,12 +51,15 @@ export const LEGAL = {
           'Supabase: base de datos, inicio de sesión y almacenamiento de archivos. Tus datos se guardan en servidores de la Unión Europea (Irlanda).',
           'Vercel: aloja la página web de la app. Puede tratar datos técnicos de conexión (como la dirección IP) en Estados Unidos, con las garantías del Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.',
           'Servicios de avisos del navegador (Google, Apple, Mozilla o Microsoft, según tu móvil): solo si activas los recordatorios. Reciben un identificador técnico y el aviso cifrado, nunca tus datos de salud.',
+          'Stripe (Irlanda): cobra las suscripciones Premium. Tu tarjeta la escribes en la página segura de Stripe y nunca llega a CASTA; nosotros solo guardamos el estado de tu suscripción. Stripe es responsable de sus propios datos de pago según su política de privacidad.',
+          'Google (AdSense): solo si se activan los anuncios de Google y tú los aceptas. Nunca recibe tus datos de salud.',
         ] },
         'Las fuentes de letra y los iconos están dentro de la propia app: no se envía nada a terceros para mostrarlos.',
       ] },
       { t: '7. Cuánto tiempo los guardamos', p: [
         'Mientras tengas la cuenta. Si la borras desde Ajustes, tus datos se eliminan en ese momento. Las copias de seguridad técnicas se sobrescriben en un plazo máximo de 30 días.',
         'Si una cuenta pasa 24 meses sin usarse, podremos avisarte por email y borrarla.',
+        'Si pagaste Premium, los datos de facturación se guardan el tiempo que exige la ley (hasta 6 años), aunque borres la cuenta.',
       ] },
       { t: '8. Tus derechos', p: [
         'Puedes acceder, corregir, borrar, oponerte, limitar el tratamiento, llevarte tus datos (portabilidad) y retirar tu consentimiento en cualquier momento.',
@@ -119,8 +124,18 @@ export const LEGAL = {
         'Las clasificaciones de gimnasios son un juego basado en los datos de sus miembros. No son una valoración oficial de la calidad de ningún gimnasio. Los gimnasios nunca ven tus datos de salud.',
         'Solo puedes pertenecer a un gimnasio a la vez y, después de unirte, tienes que esperar 30 días para cambiar.',
       ] },
-      { t: '7. Precio', p: [
-        'CASTA es gratis. Si algún día hay funciones de pago, serán opcionales y pagar nunca dará ventaja en la competición. Te avisaremos antes.',
+      { t: '7. Precio y CASTA Premium', p: [
+        'CASTA es gratis, y lo esencial (registrar entrenos y comidas, Mi progreso, ligas, gimnasios y la puntuación) lo será siempre e igual para todos.',
+        'CASTA Premium es una suscripción opcional que solo añade extras que no afectan a la competición: estadísticas avanzadas, temas, insignias, historial completo, ligas más grandes y no ver anuncios. Pagar nunca da puntos ni ventaja.',
+        { lista: [
+          'Precio: el que ves en la pantalla de Premium antes de pagar, con IVA incluido. Se cobra con Stripe al inicio de cada periodo (mes o año) y se renueva sola hasta que la canceles.',
+          'Prueba gratis: si la ofrecemos, solo una por persona. No se cobra nada hasta que termina; si cancelas antes, no pagas nada.',
+          'Cancelar: cuando quieras desde Perfil → Tu plan, sin llamadas. Mantienes Premium hasta el final del periodo ya pagado y no se te vuelve a cobrar.',
+          'Desistimiento: tienes 14 días desde la contratación para desistir y te devolvemos lo pagado. Escríbenos al email de contacto del aviso legal.',
+          'Si un cobro falla, te damos unos días para actualizar la tarjeta antes de perder Premium.',
+          'Cambios de precio: solo afectan a nuevas suscripciones o te avisaremos con al menos 30 días de antelación, para que puedas cancelar.',
+          'Anuncios: los usuarios gratuitos pueden ver algún anuncio suave, solo en el resumen semanal y nunca al registrar entrenos o comidas. Los anuncios recompensados son siempre opcionales y su premio nunca afecta a la competición.',
+        ] },
       ] },
       { t: '8. Responsabilidad', p: [
         'Hacemos todo lo posible para que CASTA funcione bien y tus datos estén seguros, pero la app se ofrece “tal cual” y puede tener fallos o interrupciones. No somos responsables de lesiones o daños derivados del entrenamiento o de la alimentación. Nada de esto limita los derechos que te reconoce la ley como consumidor.',
@@ -160,7 +175,7 @@ export const LEGAL = {
 
   cookies: {
     titulo: 'Política de cookies',
-    intro: 'CASTA no usa cookies de publicidad, de analítica ni de redes sociales. Por eso no te mostramos un aviso de cookies.',
+    intro: 'CASTA no usa cookies de analítica ni de redes sociales. Solo usaría cookies de publicidad de Google si se activan sus anuncios y tú das tu permiso.',
     secciones: [
       { t: 'Qué guardamos en tu dispositivo', p: [
         'Solo almacenamiento técnico imprescindible para que la app funcione (exento de consentimiento según el art. 22.2 de la LSSI):',
@@ -172,6 +187,13 @@ export const LEGAL = {
           'Los archivos de la app (para que cargue rápido y funcione con mala conexión).',
         ] },
         'Puedes borrarlo todo desde los ajustes de tu navegador. Si lo haces, tendrás que volver a iniciar sesión.',
+      ] },
+      { t: 'Anuncios (solo usuarios gratuitos)', p: [
+        'Si activamos los anuncios de Google (AdSense), antes te preguntaremos. Solo si aceptas se cargarán sus cookies e identificadores, que sirven para elegir y medir los anuncios. Si dices que no, verás solo anuncios propios de CASTA, que no usan cookies ni te siguen. Puedes cambiar tu decisión en Perfil cuando quieras.',
+        'Si pruebas un tema viendo un anuncio recompensado, guardamos en tu dispositivo hasta cuándo dura la prueba.',
+      ] },
+      { t: 'Pagos', p: [
+        'Al pagar Premium vas a la página segura de Stripe (checkout.stripe.com). Stripe usa sus propias cookies técnicas para procesar el pago y prevenir fraudes, según su política de cookies.',
       ] },
     ],
     pie: `Última actualización: ${ACTUALIZADO}.`,

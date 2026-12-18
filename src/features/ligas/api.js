@@ -29,11 +29,11 @@ export async function cargarLiga(id) {
     supabase.from('miembros_liga').select('user_id, rol, unido_en').eq('liga_id', id).then(ok),
     supabase.from('temporadas').select('*, medallas_temporada(user_id, tipo)').eq('liga_id', id).order('numero', { ascending: false }).then(ok),
   ])
-  const perfiles = ok(await supabase.from('perfiles_publicos').select('id, alias, nivel').in('id', miembros.map((m) => m.user_id)))
+  const perfiles = ok(await supabase.from('perfiles_publicos').select('id, alias, nivel, insignia').in('id', miembros.map((m) => m.user_id)))
   const alias = Object.fromEntries(perfiles.map((p) => [p.id, p.alias]))
   return {
     liga, temporadas, temporada: temporadas.find((t) => t.id === temporadaId),
-    miembros: miembros.map((m) => ({ ...m, alias: alias[m.user_id] ?? 'Atleta', nivel: perfiles.find((p) => p.id === m.user_id)?.nivel })),
+    miembros: miembros.map((m) => ({ ...m, alias: alias[m.user_id] ?? 'Atleta', nivel: perfiles.find((p) => p.id === m.user_id)?.nivel, insignia: perfiles.find((p) => p.id === m.user_id)?.insignia })),
   }
 }
 
@@ -73,4 +73,11 @@ export const borrarLiga = async (ligaId) => ok(await supabase.from('ligas').dele
 export async function publicarEnMisLigas(userId, tipo, datos) {
   const ligas = ok(await supabase.from('miembros_liga').select('liga_id').eq('user_id', userId))
   if (ligas.length) await supabase.from('feed_liga').insert(ligas.map((l) => ({ liga_id: l.liga_id, user_id: userId, tipo, datos })))
+}
+
+// Premium del creador: ampliar la liga a más miembros (no cambia cómo se puntúa)
+export async function ampliarLiga(ligaId) {
+  const { data, error } = await supabase.rpc('ampliar_liga', { p_liga: ligaId })
+  if (error) throw new Error(error.message)
+  return data
 }

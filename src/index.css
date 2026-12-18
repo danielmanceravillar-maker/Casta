@@ -57,12 +57,19 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+
+/* ===== Temas Premium (solo cambian el color de acento; nunca afectan a la competición) ===== */
+:root[data-tema="esmeralda"] { --color-oro: #3CCB8C; --color-oro-claro: #A6F0CC; --color-oro-hondo: #1F7F57; }
+:root[data-tema="acero"]     { --color-oro: #7EA6FF; --color-oro-claro: #C9D9FF; --color-oro-hondo: #3D5FB0; }
+:root[data-tema="rubi"]      { --color-oro: #F0647A; --color-oro-claro: #FFC0CA; --color-oro-hondo: #A3293D; }
+:root[data-tema="platino"]   { --color-oro: #D5D9E0; --color-oro-claro: #FFFFFF; --color-oro-hondo: #8A919C; }
+
 /* Ambiente: un halo dorado muy suave arriba y grano fino (textura premium, casi invisible) */
 body::before {
   content: "";
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(90% 45% at 50% -8%, rgba(217,181,106,.11), transparent 70%),
+    radial-gradient(90% 45% at 50% -8%, color-mix(in srgb, var(--color-oro) 11%, transparent), transparent 70%),
     radial-gradient(60% 40% at 100% 0%, rgba(91,140,255,.05), transparent 70%);
 }
 body::after {
@@ -91,21 +98,21 @@ h1.font-titulo { letter-spacing: -0.035em; }
 }
 @layer components { .card { border: 1px solid var(--color-borde); border-radius: var(--radius-2xl); } }
 .card-oro {
-  border: 1px solid rgba(217,181,106,.28); border-radius: var(--radius-2xl);
+  border: 1px solid color-mix(in srgb, var(--color-oro) 28%, transparent); border-radius: var(--radius-2xl);
   background:
-    radial-gradient(120% 90% at 0% 0%, rgba(217,181,106,.14), transparent 55%),
-    linear-gradient(180deg, #19170F 0%, #111113 70%);
-  box-shadow: inset 0 1px 0 rgba(242,221,164,.12), 0 24px 50px -28px rgba(217,181,106,.35), 0 18px 40px -24px rgba(0,0,0,.9);
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--color-oro) 14%, transparent), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-oro) 7%, #111113) 0%, #111113 70%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-oro-claro) 12%, transparent), 0 24px 50px -28px color-mix(in srgb, var(--color-oro) 35%, transparent), 0 18px 40px -24px rgba(0,0,0,.9);
 }
 /* "Tú": tu fila en rankings y listas */
 .border-oro\/50.bg-oro\/5, .border-oro\/40 {
-  box-shadow: inset 0 1px 0 rgba(242,221,164,.08), 0 0 0 1px rgba(217,181,106,.06), 0 12px 30px -18px rgba(217,181,106,.45);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-oro-claro) 8%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-oro) 6%, transparent), 0 12px 30px -18px color-mix(in srgb, var(--color-oro) 45%, transparent);
 }
 .bg-fondo { background-color: #0B0B0D; }
 
 /* Oro: siempre en degradado metálico (botones, rellenos de barra, chips activos) */
 .bg-oro {
-  background-image: linear-gradient(180deg, #EBD196 0%, #D9B56A 48%, #B8913F 100%);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-oro-claro) 60%, var(--color-oro)) 0%, var(--color-oro) 48%, color-mix(in srgb, var(--color-oro-hondo) 60%, var(--color-oro)) 100%);
   box-shadow: inset 0 1px 0 rgba(255,244,214,.55), inset 0 -1px 0 rgba(0,0,0,.18);
 }
 .text-fondo { color: #120F08; }
@@ -128,7 +135,7 @@ button, a { -webkit-user-select: none; user-select: none; }
 button:not(:disabled), [role="button"], a { transition: transform .16s var(--ease-muelle), background-color .2s, color .2s, border-color .2s, opacity .2s, box-shadow .2s; }
 button:not(:disabled):active, a:active { transform: scale(.97); }
 :focus-visible { outline: 2px solid var(--color-oro); outline-offset: 2px; border-radius: 12px; }
-::selection { background: rgba(217,181,106,.35); }
+::selection { background: color-mix(in srgb, var(--color-oro) 35%, transparent); }
 
 /* ===== Movimiento ===== */
 @keyframes entrar { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
@@ -152,7 +159,7 @@ button:not(:disabled):active, a:active { transform: scale(.97); }
 }
 .aviso-record { animation: record 3.2s ease-out both; }
 
-@keyframes brillo { 0%,100% { box-shadow: 0 0 0 0 rgba(217,181,106,0); } 50% { box-shadow: 0 0 0 6px rgba(217,181,106,.18); } }
+@keyframes brillo { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-oro) 0%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-oro) 18%, transparent); } }
 .fila-record { animation: brillo 1.2s ease-out 2; }
 
 @keyframes celebrar { 0% { opacity: 0; transform: scale(.85); } 60% { transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
@@ -170,7 +177,7 @@ button:not(:disabled):active, a:active { transform: scale(.97); }
 }
 
 /* Pulso suave para el botón central cuando hay un entreno en curso */
-@keyframes latido { 0%,100% { box-shadow: 0 0 0 0 rgba(217,181,106,.45), 0 12px 30px -8px rgba(217,181,106,.55); } 50% { box-shadow: 0 0 0 9px rgba(217,181,106,0), 0 12px 30px -8px rgba(217,181,106,.55); } }
+@keyframes latido { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-oro) 45%, transparent), 0 12px 30px -8px color-mix(in srgb, var(--color-oro) 55%, transparent); } 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--color-oro) 0%, transparent), 0 12px 30px -8px color-mix(in srgb, var(--color-oro) 55%, transparent); } }
 .latido { animation: latido 2s ease-in-out infinite; }
 
 @keyframes brillo-carga { from { background-position: -200% 0; } to { background-position: 200% 0; } }
@@ -184,7 +191,7 @@ button:not(:disabled):active, a:active { transform: scale(.97); }
 .fundido { animation: aparecer .25s ease-out both; }
 @keyframes deslizar { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 .deslizar { animation: deslizar .45s var(--ease-salida) both; }
-.halo-oro { background: radial-gradient(120% 80% at 50% 0%, rgba(217,181,106,.16), transparent 60%), var(--color-tarjeta); }
+.halo-oro { background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--color-oro) 16%, transparent), transparent 60%), var(--color-tarjeta); }
 
 /* Ocultar barras de desplazamiento horizontales (pestañas) manteniendo el gesto */
 .sin-barra { scrollbar-width: none; } .sin-barra::-webkit-scrollbar { display: none; }

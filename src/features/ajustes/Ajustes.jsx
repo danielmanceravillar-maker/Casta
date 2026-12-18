@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
-  Bell, BellOff, Smartphone, UserRound, ShieldCheck, Download, Trash2, LogOut, ChevronRight, Sparkles, FileText, Send,
+  Bell, BellOff, Smartphone, UserRound, ShieldCheck, Download, Trash2, LogOut, ChevronRight, Sparkles, FileText, Send, Settings2,
 } from 'lucide-react'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import Tarjeta from '../../components/Tarjeta.jsx'
@@ -14,12 +14,20 @@ import {
   soportaAvisos, estadoAvisos, activarAvisos, desactivarAvisos, avisoDePrueba, leerRecordatorios, guardarRecordatorios,
 } from '../../lib/push.js'
 import { miPerfil, guardarPerfil, descargarMisDatos, borrarMiCuenta } from './api.js'
+import { usePlan, premiumVigente } from '../../lib/plan.jsx'
+import MiSuscripcion from '../premium/MiSuscripcion.jsx'
+import Personalizar from '../premium/Personalizar.jsx'
+import ConsentimientoAnuncios from '../anuncios/ConsentimientoAnuncios.jsx'
+import { pagos } from '../premium/api.js'
+import { ADSENSE } from '../../config/monetizacion.js'
 
 const DIAS = [['L', 1], ['M', 2], ['X', 3], ['J', 4], ['V', 5], ['S', 6], ['D', 7]]
 
 export default function Ajustes() {
   const { usuario, salir } = useAuth()
   const navegar = useNavigate()
+  const plan = usePlan()
+  const [consentir, setConsentir] = useState(false)
   return (
     <div className="space-y-4 pb-6">
       <div className="card-oro relative flex items-center gap-4 overflow-hidden p-5 animar-entrada">
@@ -33,6 +41,8 @@ export default function Ajustes() {
         </div>
       </div>
 
+      <MiSuscripcion />
+
       <SeccionAvisos />
 
       <Tarjeta>
@@ -42,7 +52,13 @@ export default function Ajustes() {
 
       <SeccionPerfil />
 
+      <Personalizar />
+
       <Tarjeta className="!p-0">
+        {plan.esAdmin && <Fila Icono={Settings2} texto="Panel de administración (monetización)" a="/admin" />}
+        {plan.ajustes.anuncios_activos && plan.ajustes.anuncios_red && ADSENSE.cliente && !plan.premium && (
+          <Fila Icono={ShieldCheck} texto={`Anuncios de Google: ${plan.perfil?.anuncios_consentimiento === 'aceptado' ? 'aceptados' : 'rechazados'}`} onClick={() => setConsentir(true)} />
+        )}
         <Fila Icono={Sparkles} texto="Ver el tutorial otra vez" onClick={() => { localStorage.removeItem('casta.tutorial'); navegar('/progreso?tutorial=1') }} />
         <Fila Icono={ShieldCheck} texto="Política de privacidad" a="/privacidad" />
         <Fila Icono={FileText} texto="Términos de uso" a="/terminos" />
@@ -50,6 +66,7 @@ export default function Ajustes() {
       </Tarjeta>
 
       <SeccionDatos />
+      {consentir && <ConsentimientoAnuncios onCerrar={() => setConsentir(false)} />}
 
       <Boton variante="borde" onClick={salir}><LogOut size={18} /> Cerrar sesión</Boton>
       <p className="text-center text-xs text-suave/70">CASTA · versión {__VERSION__}</p>
@@ -259,6 +276,7 @@ function SeccionPerfil() {
 // ---------------------------------------------------------------------
 function SeccionDatos() {
   const { usuario } = useAuth()
+  const { susc } = usePlan()
   const [confirmar, setConfirmar] = useState(false)
   const [texto, setTexto] = useState('')
   const [ocupado, setOcupado] = useState(false)
@@ -272,7 +290,11 @@ function SeccionDatos() {
 
   async function borrar() {
     setOcupado(true); setError(null)
-    try { await borrarMiCuenta(usuario.id) } catch (e) { setError(e.message); setOcupado(false) }
+    try {
+      // Si paga Premium con tarjeta, primero se cancela el cobro en Stripe
+      if (premiumVigente(susc) && susc.origen === 'stripe') await pagos('cancelar_ya')
+      await borrarMiCuenta(usuario.id)
+    } catch (e) { setError(e.message); setOcupado(false) }
   }
 
   return (

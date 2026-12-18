@@ -4,6 +4,7 @@ import * as P from '../../lib/calculos/progreso.js'
 import { etiquetaFuerza } from '../../lib/calculos/fuerza.js'
 import GraficaLinea, { fechaCorta } from '../../components/graficas/GraficaLinea.jsx'
 import Seccion from './Seccion.jsx'
+import EstadisticasAvanzadas from '../premium/EstadisticasAvanzadas.jsx'
 
 export default function PestanaFuerza({ datos }) {
   const { series, tests, perfil } = datos
@@ -24,7 +25,7 @@ export default function PestanaFuerza({ datos }) {
   return (
     <div className="space-y-4">
       <Seccion titulo="Fuerza relativa inicial" extra={<span className="rounded-full bg-oro/15 px-2 py-0.5 text-[11px] font-semibold text-oro">{etiquetaFuerza(fr)}</span>}>
-        <p className="font-titulo text-5xl font-bold text-oro">{Math.round(fr)}</p>
+        <p className="cifra texto-oro text-[52px]">{Math.round(fr)}</p>
         <p className="mt-1 text-xs text-suave">Compara tu fuerza con la de cualquiera, sea cual sea su peso o sexo.</p>
       </Seccion>
 
@@ -47,6 +48,8 @@ export default function PestanaFuerza({ datos }) {
         )}
       </Seccion>
 
+      <EstadisticasAvanzadas puntos={puntos} nombre={ejercicios.find((e) => e.id === sel)?.nombre} series={series} tests={tests} />
+
       <Seccion titulo="Récords personales" extra={<span className="text-[11px] text-suave">{records.length}</span>}>
         {records.length === 0 ? <p className="text-sm text-suave">Supera tu test inicial para conseguir tu primer récord.</p> : (
           <ul className="space-y-2">
@@ -67,7 +70,7 @@ export default function PestanaFuerza({ datos }) {
 
 function Mini({ t, v, oro, verde }) {
   return (
-    <div className="rounded-xl bg-fondo p-2.5">
+    <div className="rounded-xl border border-white/5 bg-capa p-2.5">
       <p className="eyebrow">{t}</p>
       <p className={`mt-0.5 font-titulo font-semibold ${oro ? 'text-oro' : verde ? 'text-progreso' : ''}`}>{v}</p>
     </div>

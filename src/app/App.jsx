@@ -25,6 +25,8 @@ const Entreno = lazy(() => import('../features/entreno/Entreno.jsx'))
 const Historial = lazy(() => import('../features/entreno/Historial.jsx'))
 const DetalleEntreno = lazy(() => import('../features/entreno/DetalleEntreno.jsx'))
 const Ajustes = lazy(() => import('../features/ajustes/Ajustes.jsx'))
+const Premium = lazy(() => import('../features/premium/Premium.jsx'))
+const AdminMonetizacion = lazy(() => import('../features/admin/AdminMonetizacion.jsx'))
 
 // Sin cuenta: la primera vez se enseña la bienvenida y después el acceso
 function Inicio() {
@@ -70,6 +72,8 @@ export default function App() {
             {FEATURES.gimnasios && <Route path="/gimnasios/:id" element={<FichaGimnasio />} />}
             {FEATURES.gimnasios && <Route path="/gimnasios/:id/admin" element={<AdminGimnasio />} />}
             <Route path="/ajustes" element={<Ajustes />} />
+            <Route path="/premium" element={<Premium />} />
+            <Route path="/admin" element={<AdminMonetizacion />} />
             <Route path="*" element={<Navigate to="/progreso" replace />} />
           </Route>
         )}

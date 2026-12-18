@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, Trophy, Dumbbell } from 'lucide-react'
+import { ChevronRight, Trophy, Dumbbell, Lock } from 'lucide-react'
 import TituloSeccion from '../../components/TituloSeccion.jsx'
 import Cargando from '../../components/Cargando.jsx'
 import { volumen } from '../../lib/calculos/entreno.js'
 import { historial } from './api.js'
+import { usePlan } from '../../lib/plan.jsx'
+import { fechaLocal, sumarDias } from '../../lib/calculos/progreso.js'
 
 export const formatoFecha = (f) =>
   new Date(`${f}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
@@ -13,10 +15,15 @@ export const formatoFecha = (f) =>
 export default function Historial() {
   const [lista, setLista] = useState(null)
   const [error, setError] = useState(null)
+  const { limiteHistorialDias } = usePlan()
   useEffect(() => { historial().then(setLista).catch((e) => setError(e.message)) }, [])
 
   if (error) return <p className="text-sm text-baja">{error}</p>
   if (!lista) return <Cargando />
+  // Plan gratis con Premium activado: se ven los últimos N días (los datos nunca se borran)
+  const corte = limiteHistorialDias ? sumarDias(fechaLocal(), -limiteHistorialDias) : null
+  const ocultos = corte ? lista.filter((e) => e.fecha < corte).length : 0
+  const visibles = corte ? lista.filter((e) => e.fecha >= corte) : lista
   return (
     <>
       <TituloSeccion antetitulo="Tu bitácora" titulo="Historial" subtitulo={`${lista.length} entrenamientos`} />
@@ -28,7 +35,7 @@ export default function Historial() {
         </div>
       )}
       <ul className="escalonar space-y-2.5">
-        {lista.map((e) => {
+        {visibles.map((e) => {
           const ejercicios = new Set(e.series.map((s) => s.ejercicio_id)).size
           const records = e.series.filter((s) => s.es_record).length
           return (
@@ -49,6 +56,13 @@ export default function Historial() {
           )
         })}
       </ul>
+      {ocultos > 0 && (
+        <Link to="/premium" className="card-oro mt-3 flex items-center gap-3 p-4">
+          <span className="icono-chip h-10 w-10 shrink-0 text-oro"><Lock size={18} /></span>
+          <span className="flex-1 text-sm"><b className="block">{ocultos} entrenos anteriores</b><span className="text-xs text-suave">El plan gratis muestra los últimos {limiteHistorialDias} días. Siguen guardados y cuentan para tus récords. Ver todo con Premium.</span></span>
+          <ChevronRight size={18} className="text-oro" />
+        </Link>
+      )}
     </>
   )
 }

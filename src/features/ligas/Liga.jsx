@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, Share2, Copy, MoreVertical, LogOut, Trash2, Sparkles, Check } from 'lucide-react'
+import { ChevronLeft, Share2, Copy, MoreVertical, LogOut, Trash2, Sparkles, Check, Crown } from 'lucide-react'
 import { supabase } from '../../lib/supabase.js'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import Cargando from '../../components/Cargando.jsx'
 import Hoja from '../../components/Hoja.jsx'
 import Boton from '../../components/Boton.jsx'
 import Pestanas from '../../components/Pestanas.jsx'
+import { usePlan } from '../../lib/plan.jsx'
 import Ranking from './Ranking.jsx'
 import Feed from './Feed.jsx'
 import Temporadas from './Temporadas.jsx'
@@ -28,6 +29,7 @@ export default function Liga() {
   const [comodin, setComodin] = useState(undefined)
   const [copiado, setCopiado] = useState(false)
   const [error, setError] = useState(null)
+  const plan = usePlan()
 
   const semana = semanaActual(), anterior = semanaPasada()
 
@@ -87,6 +89,10 @@ export default function Liga() {
   async function usarComodin() {
     try { await api.usarComodin(temporada.id, usuario.id, hoyMadrid()); setComodin({ fecha: hoyMadrid() }); setHoja(null); await api.recalcularPuntos(); cargarPuntos() }
     catch (e) { setError(e.message) }
+  }
+  async function ampliar() {
+    try { const max = await api.ampliarLiga(liga.id); setDatos({ ...datos, liga: { ...liga, max_miembros: max } }); setHoja(null) }
+    catch (e) { setHoja(null); setError(e.message) }
   }
   async function salir() {
     try { if (soyCreador) await api.borrarLiga(liga.id); else await api.salirDeLiga(liga.id, usuario.id); navegar('/ligas', { replace: true }) }
@@ -163,6 +169,11 @@ export default function Liga() {
       {hoja === 'menu' && (
         <Hoja titulo="Opciones de la liga" onCerrar={() => setHoja(null)}>
           <div className="space-y-3 pb-2">
+            {soyCreador && plan.verPremium && liga.max_miembros < plan.ajustes.miembros_liga_premium && (
+              plan.puede('liga_grande')
+                ? <Boton onClick={ampliar}><Crown size={16} /> Ampliar a {plan.ajustes.miembros_liga_premium} miembros</Boton>
+                : <Link to="/premium" className="card-oro flex items-center gap-3 p-4 text-sm"><Crown size={18} className="text-oro" /><span className="flex-1">Amplía la liga hasta {plan.ajustes.miembros_liga_premium} miembros con Premium</span></Link>
+            )}
             <p className="text-sm text-suave">{soyCreador ? 'Si borras la liga, desaparece para todos (ranking, feed y medallas).' : 'Si sales, dejarás de aparecer en el ranking. Puedes volver con el código.'}</p>
             <button onClick={salir} className="flex w-full items-center justify-center gap-2 rounded-xl border border-baja/50 py-3 text-sm font-semibold text-baja">
               {soyCreador ? <><Trash2 size={16} /> Borrar la liga para todos</> : <><LogOut size={16} /> Salir de la liga</>}
