@@ -61,6 +61,11 @@ describe('Pilar C · Nutrición', () => {
     const C = M.pilarNutricion({ comidas: [{ fecha: LUNES, kcal: 1500, proteinas_g: 160 }], objetivoKcal: 2500, objetivoProteina: 150 }, LUNES)
     expect(C.diasKcal).toBe(0); expect(C.diasProteina).toBe(1)
   })
+  it('comer por debajo del mínimo seguro no da puntos de calorías', () => {
+    const C = M.pilarNutricion({ comidas: [{ fecha: LUNES, kcal: 1300, proteinas_g: 160 }], objetivoKcal: 1400, objetivoProteina: 150, kcalMinimo: 1500 }, LUNES)
+    expect(C.diasKcal).toBe(0)
+    expect(C.diasBajoMinimo).toBe(1)
+  })
   it('sin registros, 0', () => expect(M.pilarNutricion({ comidas: [], objetivoKcal: 2500, objetivoProteina: 150 }, LUNES).puntos).toBe(0))
 })
 

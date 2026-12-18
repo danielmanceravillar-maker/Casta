@@ -7,10 +7,11 @@ import MapaCorporal from './MapaCorporal.jsx'
 import Calendario from './Calendario.jsx'
 import Seccion, { Variacion } from './Seccion.jsx'
 import MisPuntos from '../ligas/MisPuntos.jsx'
+import NutricionHoy from '../nutricion/NutricionHoy.jsx'
 import { FEATURES } from '../../config/features.js'
 import ResumenEntrenos from './ResumenEntrenos.jsx'
 
-export default function PestanaResumen({ datos }) {
+export default function PestanaResumen({ datos, irA }) {
   const { perfil, series, actividad, logros } = datos
   const hoy = P.fechaLocal()
   const fechas = [...new Set(series.map((s) => s.fecha))]
@@ -49,6 +50,7 @@ export default function PestanaResumen({ datos }) {
   return (
     <div className="space-y-4">
       {FEATURES.ligas && <MisPuntos alias={perfil.alias} />}
+      {FEATURES.nutricion && <NutricionHoy objetivoKcal={perfil.objetivo_kcal} objetivoProteina={perfil.objetivo_proteina_g} onAbrir={() => irA('nutricion')} />}
       {/* Nivel + racha */}
       <section className="relative overflow-hidden rounded-2xl border border-oro/30 bg-gradient-to-br from-tarjeta to-[#1a1712] p-5">
         <div className="flex items-center gap-4">

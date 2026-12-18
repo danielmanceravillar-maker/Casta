@@ -62,7 +62,8 @@ function Detalle({ clave, d }) {
       <Linea izq="Días con comidas registradas" der={d.diasRegistrados} />
       <Linea izq="Días con calorías en objetivo (±10 %)" der={d.diasKcal} />
       <Linea izq="Días llegando a tu proteína" der={d.diasProteina} />
-      <p className="pt-1">El registro de comidas llega pronto. CASTA no sustituye a un profesional de la nutrición.</p>
+      {d.diasBajoMinimo > 0 && <p className="pt-1 text-baja">{d.diasBajoMinimo} día(s) por debajo del mínimo seguro: esos días no suman puntos de calorías. Comer muy poco no te hace ganar.</p>}
+      <p className="pt-1">Cada día: registrar suma 60/7, estar a ±10 % de tu objetivo 70/7 y llegar a tu proteína 70/7. CASTA no sustituye a un profesional de la nutrición.</p>
     </>
   )
   return (

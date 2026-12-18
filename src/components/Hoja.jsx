@@ -1,9 +1,11 @@
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 
-// Panel que sube desde abajo (cómodo en el móvil)
+// Panel que sube desde abajo (cómodo en el móvil).
+// Se pinta directamente en <body> para quedar siempre por encima de todo.
 export default function Hoja({ titulo, onCerrar, children }) {
-  return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/70 backdrop-blur-sm" onClick={onCerrar}>
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm" onClick={onCerrar}>
       <div className="hoja-entrada flex max-h-[88vh] w-full max-w-md flex-col rounded-t-3xl border border-borde bg-tarjeta"
         onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-5 pb-2 pt-4">
@@ -13,5 +15,5 @@ export default function Hoja({ titulo, onCerrar, children }) {
         <div className="overflow-y-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">{children}</div>
       </div>
     </div>
-  )
+  , document.body)
 }

@@ -7,10 +7,13 @@ import PestanaFuerza from './PestanaFuerza.jsx'
 import PestanaCuerpo from './PestanaCuerpo.jsx'
 import PestanaActividad from './PestanaActividad.jsx'
 import PestanaLogros from './PestanaLogros.jsx'
+import Nutricion from '../nutricion/Nutricion.jsx'
+import { FEATURES } from '../../config/features.js'
 
 const PESTANAS = [
-  ['resumen', 'Resumen', PestanaResumen], ['fuerza', 'Fuerza', PestanaFuerza], ['cuerpo', 'Cuerpo', PestanaCuerpo],
-  ['actividad', 'Actividad', PestanaActividad], ['logros', 'Logros', PestanaLogros],
+  ['resumen', 'Resumen', PestanaResumen], ['fuerza', 'Fuerza', PestanaFuerza],
+  ...(FEATURES.nutricion ? [['nutricion', 'Nutrición', Nutricion]] : []),
+  ['cuerpo', 'Cuerpo', PestanaCuerpo], ['actividad', 'Actividad', PestanaActividad], ['logros', 'Logros', PestanaLogros],
 ]
 
 export default function MiProgreso() {

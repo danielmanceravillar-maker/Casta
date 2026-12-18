@@ -27,7 +27,11 @@ export const CONFIG = {
     bonusRachaPorSemana: 0.05,      // +5 % por cada semana seguida cumpliendo el objetivo
     bonusRachaMax: 0.30,            // máximo +30 %
   },
-  nutricion: { max: 200, registro: 60, calorias: 70, proteina: 70, margenKcal: 0.10 },
+  nutricion: {
+    max: 200, registro: 60, calorias: 70, proteina: 70, margenKcal: 0.10,
+    // PROTECCIÓN: comer por debajo del mínimo seguro nunca da puntos de calorías
+    kcalMinimo: { hombre: 1500, mujer: 1200 },
+  },
   bonus: {
     max: 100,
     porRecord: 15, recordsMax: 45,
@@ -128,8 +132,9 @@ export function pilarConsistencia({ fechasEntreno, objetivo, comodines = [] }, s
  * PILAR C · Nutrición.
  * Por cada día de la semana: registrar comidas (60 en total), calorías dentro de ±10 %
  * de tu objetivo (70) y llegar a tu proteína mínima (70).
+ * Un día por debajo del mínimo seguro (1200 / 1500 kcal) NO suma puntos de calorías.
  */
-export function pilarNutricion({ comidas, objetivoKcal, objetivoProteina }, semanaInicio) {
+export function pilarNutricion({ comidas, objetivoKcal, objetivoProteina, kcalMinimo = 0 }, semanaInicio) {
   const C = CONFIG.nutricion
   const porDia = {}
   for (const c of comidas) {
@@ -139,10 +144,11 @@ export function pilarNutricion({ comidas, objetivoKcal, objetivoProteina }, sema
     porDia[c.fecha].proteina += Number(c.proteinas_g || 0)
   }
   const dias = Object.values(porDia)
-  const diasKcal = objetivoKcal ? dias.filter((d) => Math.abs(d.kcal - objetivoKcal) <= objetivoKcal * C.margenKcal).length : 0
+  const diasKcal = objetivoKcal ? dias.filter((d) => d.kcal >= kcalMinimo && Math.abs(d.kcal - objetivoKcal) <= objetivoKcal * C.margenKcal).length : 0
+  const diasBajoMinimo = kcalMinimo ? dias.filter((d) => d.kcal > 0 && d.kcal < kcalMinimo).length : 0
   const diasProteina = objetivoProteina ? dias.filter((d) => d.proteina >= objetivoProteina).length : 0
   const registro = (C.registro * dias.length) / 7, calorias = (C.calorias * diasKcal) / 7, proteina = (C.proteina * diasProteina) / 7
-  return { puntos: redondear(Math.min(C.max, registro + calorias + proteina)), diasRegistrados: dias.length, diasKcal, diasProteina,
+  return { puntos: redondear(Math.min(C.max, registro + calorias + proteina)), diasRegistrados: dias.length, diasKcal, diasProteina, diasBajoMinimo,
     detalle: { registro: redondear(registro), calorias: redondear(calorias), proteina: redondear(proteina) } }
 }
 
@@ -187,7 +193,8 @@ export function puntuacionSemanal(datos, semanaInicio) {
     fechasEntreno: datos.fechasEntreno ?? datos.series.filter((s) => !s.anulada).map((s) => s.fecha),
     objetivo: perfil.dias_entreno_semana || 3, comodines: datos.comodines ?? [],
   }, semanaInicio)
-  const C = pilarNutricion({ comidas: datos.comidas ?? [], objetivoKcal: perfil.objetivo_kcal, objetivoProteina: perfil.objetivo_proteina_g }, semanaInicio)
+  const C = pilarNutricion({ comidas: datos.comidas ?? [], objetivoKcal: perfil.objetivo_kcal, objetivoProteina: perfil.objetivo_proteina_g,
+    kcalMinimo: CONFIG.nutricion.kcalMinimo[perfil.sexo] ?? 1200 }, semanaInicio)
   const diasPorGrupo = {}
   for (const s of todasSemana) (diasPorGrupo[s.grupo] ??= new Set()).add(s.fecha)
   const D = pilarBonus({
