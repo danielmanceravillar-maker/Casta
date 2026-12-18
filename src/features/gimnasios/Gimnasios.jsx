@@ -74,20 +74,20 @@ export default function Gimnasios() {
 
   return (
     <>
-      <TituloSeccion titulo="Gimnasios" subtitulo="La liga de gimnasios de tu provincia." />
-      {error && <p className="mb-3 rounded-xl border border-baja/40 p-3 text-sm text-baja">{error}</p>}
+      <TituloSeccion antetitulo="Tu barrio contra el resto" titulo="Gimnasios" subtitulo="La liga de gimnasios de tu provincia." />
+      {error && <p className="mb-3 rounded-2xl border border-baja/40 bg-baja/5 p-3 text-sm text-baja">{error}</p>}
 
       {/* Mi gimnasio */}
       {miGym ? (
-        <Link to={`/gimnasios/${miGym.id}`} className="mb-4 flex items-center gap-3 rounded-2xl border border-oro/40 bg-gradient-to-br from-tarjeta to-[#1a1712] p-4 animar-entrada">
+        <Link to={`/gimnasios/${miGym.id}`} className="card-oro mb-4 flex items-center gap-3.5 p-4 animar-entrada transition active:scale-[.99]">
           <LogoGimnasio g={miGym} />
-          <span className="min-w-0 flex-1"><span className="block text-[11px] uppercase tracking-widest text-oro">Tu gimnasio</span>
-            <span className="block truncate font-semibold">{miGym.nombre}</span></span>
-          <ChevronRight size={18} className="text-suave" />
+          <span className="min-w-0 flex-1"><span className="eyebrow block text-oro">Tu gimnasio</span>
+            <span className="mt-0.5 block truncate font-titulo text-[17px] font-semibold">{miGym.nombre}</span></span>
+          <span className="icono-chip h-8 w-8 text-oro"><ChevronRight size={16} /></span>
         </Link>
       ) : (
-        <div className="mb-4 rounded-2xl border border-dashed border-oro/40 p-4 animar-entrada">
-          <p className="font-semibold">¿Entrenas en un gimnasio?</p>
+        <div className="mb-4 rounded-2xl border border-dashed border-oro/40 bg-oro/[.03] p-5 animar-entrada">
+          <p className="font-titulo text-lg font-semibold">¿Entrenas en un gimnasio?</p>
           <p className="mt-1 text-sm text-suave">Únete con el código o el QR de recepción y suma puntos para tu gimnasio.</p>
           <Boton className="mt-3" onClick={() => setHoja('unirse')}><KeyRound size={16} /> Tengo un código</Boton>
         </div>
@@ -98,8 +98,8 @@ export default function Gimnasios() {
       {provincia && (
         <Tarjeta className="mt-4" key={provincia.id}>
           <div className="flex items-center justify-between">
-            <p className="flex items-center gap-2 font-titulo text-xl font-semibold"><MapPin size={18} className="text-oro" /> {provincia.nombre}</p>
-            <span className={`flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${activa ? 'bg-progreso/15 text-progreso' : 'bg-oro/15 text-oro'}`}>
+            <p className="flex items-center gap-2.5 font-titulo text-xl font-bold"><span className="icono-chip h-9 w-9 text-oro"><MapPin size={17} /></span> {provincia.nombre}</p>
+            <span className={`pildora ${activa ? 'bg-progreso/15 text-progreso' : 'bg-oro/15 text-oro'}`}>
               {activa ? <CheckCircle2 size={14} /> : <Lock size={14} />}{activa ? 'Activa' : 'En desbloqueo'}
             </span>
           </div>
@@ -107,8 +107,8 @@ export default function Gimnasios() {
             <p className="mt-3 text-sm text-suave">{apuntados} gimnasios compiten. Puntos = <b className="text-texto">40 %</b> fuerza del top 10 + <b className="text-texto">30 %</b> progreso + <b className="text-texto">30 %</b> participación. Semana del {fechaBonita(semanaActual())}.</p>
           ) : (
             <>
-              <p className="mt-4 text-sm text-suave"><span className="font-titulo text-2xl font-bold text-texto">{apuntados}</span> de {meta} gimnasios apuntados</p>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-borde"><div className="h-full rounded-full bg-oro transition-all duration-700" style={{ width: `${Math.min(100, (apuntados / meta) * 100)}%` }} /></div>
+              <p className="mt-4 text-sm text-suave"><span className="cifra mr-1 text-[32px] text-texto">{apuntados}</span>de {meta} gimnasios apuntados</p>
+              <div className="barra mt-3 h-2"><span className="bg-oro" style={{ width: `${Math.min(100, (apuntados / meta) * 100)}%` }} /></div>
               <p className="mt-3 text-xs text-suave">La liga se activa al llegar a {meta} gimnasios. ¡Pide a tu gimnasio que se apunte!</p>
             </>
           )}
@@ -116,11 +116,11 @@ export default function Gimnasios() {
       )}
 
       <div className="mt-6 mb-3 flex items-center justify-between">
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-suave">{activa ? 'Clasificación' : 'Gimnasios apuntados'}</h2>
+        <h2 className="eyebrow">{activa ? 'Clasificación' : 'Gimnasios apuntados'}</h2>
         {admin && <button onClick={() => setHoja('nuevo')} className="flex items-center gap-1 text-xs font-semibold text-oro"><Plus size={14} /> Dar de alta</button>}
       </div>
       {!lista ? <Cargando /> : lista.length === 0 ? (
-        <p className="text-sm text-suave">Todavía no hay gimnasios en esta provincia.</p>
+        <p className="card p-6 text-center text-sm text-suave">Todavía no hay gimnasios en esta provincia.</p>
       ) : (
         <ol className="space-y-2">
           {lista.map((g, i) => {
@@ -128,19 +128,19 @@ export default function Gimnasios() {
             const mov = activa && oficial && g.ant?.posicion && g.p?.posicion ? g.ant.posicion - g.p.posicion : 0
             return (
               <li key={g.id} style={{ animationDelay: `${i * 50}ms` }} className="animar-entrada">
-                <Link to={`/gimnasios/${g.id}`} className={`flex items-center gap-3 rounded-2xl border p-3 active:scale-[.99] ${g.id === yo?.gimnasio_id ? 'border-oro/50 bg-oro/5' : 'border-borde bg-tarjeta'}`}>
-                  {activa && <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-titulo text-sm font-bold ${oficial ? (['bg-oro text-fondo', 'bg-plata text-fondo', 'bg-bronce text-fondo'][g.p.posicion - 1] ?? 'bg-borde text-texto') : 'border border-dashed border-borde text-suave'}`}>{oficial ? g.p.posicion : '–'}</span>}
+                <Link to={`/gimnasios/${g.id}`} className={`flex items-center gap-3 rounded-2xl border p-3 transition active:scale-[.99] ${g.id === yo?.gimnasio_id ? 'border-oro/50 bg-oro/5' : 'border-borde bg-tarjeta'}`}>
+                  {activa && <span className={`cifra w-7 shrink-0 text-center text-lg ${oficial ? (['texto-oro text-[22px]', 'text-plata', 'text-bronce'][g.p.posicion - 1] ?? 'text-suave') : 'text-tenue'}`}>{oficial ? g.p.posicion : '–'}</span>}
                   <LogoGimnasio g={g} tam="h-10 w-10" texto="text-base" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold">{g.nombre}</span>
                     <span className="flex items-center gap-2 text-[11px] text-suave">
                       <span className="flex items-center gap-0.5"><Users size={11} /> {g.p?.usuarios_activos ?? 0} activos</span>
-                      {activa && !oficial && <span className="rounded bg-borde px-1.5 py-px text-[10px] uppercase tracking-wide">Provisional</span>}
+                      {activa && !oficial && <span className="pildora bg-white/5 px-1.5 py-0 text-[10px] uppercase tracking-wide text-suave">Provisional</span>}
                       {mov !== 0 && <span className={`flex items-center ${mov > 0 ? 'text-progreso' : 'text-baja'}`}>{mov > 0 ? <ChevronUp size={11} /> : <ChevronDown size={11} />}{Math.abs(mov)}</span>}
                     </span>
                   </span>
-                  {activa && <span className="text-right"><span className="block font-titulo text-xl font-bold">{g.p ? Math.round(g.p.total) : '–'}</span><span className="text-[10px] text-suave">pts</span></span>}
-                  <ChevronRight size={16} className="text-suave" />
+                  {activa && <span className="text-right"><span className="cifra block text-[22px]">{g.p ? Math.round(g.p.total) : '–'}</span><span className="text-[10px] uppercase tracking-wider text-tenue">pts</span></span>}
+                  <ChevronRight size={16} className="text-tenue" />
                 </Link>
               </li>
             )
@@ -168,7 +168,7 @@ export function UnirseHoja({ onCerrar, onHecho, puedeCambiar = true, fechaCambio
     <Hoja titulo="Unirme a mi gimnasio" onCerrar={onCerrar}>
       <form onSubmit={enviar} className="space-y-4 pb-2">
         <p className="text-sm text-suave">Escribe el código de 6 caracteres que te dan en recepción, o escanea su QR con la cámara del móvil.</p>
-        {!puedeCambiar && <p className="rounded-xl border border-oro/40 p-3 text-xs text-oro">Solo se puede estar en un gimnasio, y para cambiar hay que esperar 30 días. Podrás cambiar a partir del {fechaBonita(fechaCambio)}.</p>}
+        {!puedeCambiar && <p className="rounded-xl border border-oro/40 bg-oro/5 p-3 text-xs text-oro">Solo se puede estar en un gimnasio, y para cambiar hay que esperar 30 días. Podrás cambiar a partir del {fechaBonita(fechaCambio)}.</p>}
         <Campo etiqueta="Código del gimnasio" value={codigo} maxLength={6} autoFocus placeholder="K7P2QX" onChange={(e) => setCodigo(e.target.value.toUpperCase())} />
         {error && <p className="text-sm text-baja">{error}</p>}
         <Boton type="submit" disabled={enviando || codigo.length < 6}>{enviando ? 'Un momento…' : 'Unirme'}</Boton>
@@ -192,7 +192,7 @@ function NuevoGimnasio({ provincias, provincia, onCerrar, onHecho }) {
         <Campo etiqueta="Nombre" value={f.nombre} maxLength={60} onChange={(e) => setF({ ...f, nombre: e.target.value })} placeholder="Gimnasio Ejemplo Triana" />
         <Campo etiqueta="Dirección (opcional)" value={f.direccion} maxLength={120} onChange={(e) => setF({ ...f, direccion: e.target.value })} />
         <label className="block"><span className="mb-1 block text-xs font-medium text-suave">Provincia</span>
-          <select value={f.provincia_id} onChange={(e) => setF({ ...f, provincia_id: e.target.value })} className="w-full rounded-xl border border-borde bg-fondo px-4 py-3 text-sm outline-none focus:border-oro">
+          <select value={f.provincia_id} onChange={(e) => setF({ ...f, provincia_id: e.target.value })} className="h-12 w-full rounded-xl border border-borde bg-capa px-4 text-sm outline-none focus:border-oro focus:ring-4 focus:ring-oro/10">
             {provincias.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
           </select></label>
         {error && <p className="text-sm text-baja">{error}</p>}

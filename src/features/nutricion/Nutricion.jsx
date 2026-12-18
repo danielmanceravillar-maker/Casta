@@ -100,7 +100,7 @@ export default function Nutricion() {
       </div>
 
       {/* Resumen del día frente al objetivo */}
-      <section className="animar-entrada rounded-2xl border border-borde bg-tarjeta p-5">
+      <section className="animar-entrada card p-5">
         <div className="flex items-center gap-5">
           <Anillo progreso={total.kcal / objetivo.objetivoKcal} tam={104} grosor={8}>
             <div className="text-center leading-tight"><p className="font-titulo text-2xl font-bold">{total.kcal}</p><p className="text-[10px] text-suave">de {objetivo.objetivoKcal} kcal</p></div>
@@ -134,7 +134,7 @@ export default function Nutricion() {
         if (!items.length && m.clave === 'otro') return null
         const t = sumar(items)
         return (
-          <section key={m.clave} className="animar-entrada rounded-2xl border border-borde bg-tarjeta">
+          <section key={m.clave} className="animar-entrada card">
             <div className="flex items-center justify-between px-4 pt-3">
               <p className="font-semibold">{m.texto}{items.length > 0 && <span className="ml-2 text-xs font-normal text-suave">{t.kcal} kcal · P {r0(t.proteinas_g)} g</span>}</p>
               <button aria-label={`Añadir a ${m.texto}`} onClick={() => setHoja({ tipo: 'anadir', momento: m.clave })} className="grid h-9 w-9 place-items-center rounded-full bg-oro/15 text-oro"><Plus size={17} /></button>
@@ -161,9 +161,9 @@ export default function Nutricion() {
       })}
 
       {/* Semana frente al objetivo */}
-      <section className="animar-entrada rounded-2xl border border-borde bg-tarjeta p-4">
+      <section className="animar-entrada card p-4">
         <div className="flex items-baseline justify-between">
-          <p className="text-xs uppercase tracking-widest text-suave">Tu semana</p>
+          <p className="eyebrow">Tu semana</p>
           <p className="text-sm"><span className="font-titulo text-lg font-bold text-[#e76624]">{puntos?.nutricion ?? 0}</span><span className="text-xs text-suave"> / 200 pts de nutrición</span></p>
         </div>
         <div className="mt-3 grid grid-cols-7 gap-1 text-center">

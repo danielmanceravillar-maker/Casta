@@ -7,8 +7,8 @@ export default function PestanaLogros({ datos }) {
   const orden = [...datos.logros].sort((a, b) => (b.conseguido ? 1 : 0) - (a.conseguido ? 1 : 0))
   return (
     <div>
-      <div className="mb-4 rounded-2xl border border-borde bg-tarjeta p-5">
-        <p className="text-xs uppercase tracking-widest text-suave">Logros desbloqueados</p>
+      <div className="mb-4 card p-5">
+        <p className="eyebrow">Logros desbloqueados</p>
         <p className="mt-1 font-titulo text-4xl font-bold"><span className="text-oro">{conseguidos}</span><span className="text-xl text-suave"> / {datos.logros.length}</span></p>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-borde"><div className="h-full bg-oro transition-all duration-1000" style={{ width: `${(conseguidos / datos.logros.length) * 100}%` }} /></div>
       </div>
@@ -22,7 +22,7 @@ export default function PestanaLogros({ datos }) {
               </span>
               <p className="mt-3 font-titulo text-sm font-semibold">{l.nombre}</p>
               <p className="mt-0.5 text-xs text-suave">{l.descripcion}</p>
-              {l.conseguido && <p className="mt-2 text-[10px] uppercase tracking-widest text-oro">{fechaCorta(l.conseguido.slice(0, 10))}</p>}
+              {l.conseguido && <p className="mt-2 eyebrow text-oro">{fechaCorta(l.conseguido.slice(0, 10))}</p>}
             </div>
           )
         })}

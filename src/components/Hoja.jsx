@@ -1,18 +1,31 @@
+import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 
-// Panel que sube desde abajo (cómodo en el móvil).
-// Se pinta directamente en <body> para quedar siempre por encima de todo.
+// Panel que sube desde abajo (cómodo con una mano). Se cierra tocando fuera,
+// con la X o arrastrando hacia abajo desde el asa. Se pinta en <body> para quedar encima de todo.
 export default function Hoja({ titulo, onCerrar, children }) {
+  const [arrastre, setArrastre] = useState(0)
+  const inicio = useRef(null)
+
+  const empezar = (e) => { inicio.current = e.touches[0].clientY }
+  const mover = (e) => { if (inicio.current !== null) setArrastre(Math.max(0, e.touches[0].clientY - inicio.current)) }
+  const soltar = () => { if (arrastre > 110) onCerrar(); setArrastre(0); inicio.current = null }
+
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm" onClick={onCerrar}>
-      <div className="hoja-entrada flex max-h-[88vh] w-full max-w-md flex-col rounded-t-3xl border border-borde bg-tarjeta"
-        onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-5 pb-2 pt-4">
-          <h2 className="font-titulo text-lg font-semibold">{titulo}</h2>
-          <button onClick={onCerrar} aria-label="Cerrar" className="grid h-9 w-9 place-items-center rounded-full bg-fondo text-suave"><X size={18} /></button>
+    <div className="fundido fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-[6px]" onClick={onCerrar}>
+      <div
+        className="hoja-entrada relative flex max-h-[90vh] w-full max-w-md flex-col rounded-t-[28px] border border-b-0 border-borde bg-[#121214] shadow-[0_-20px_60px_-20px_rgba(0,0,0,.9),inset_0_1px_0_rgba(255,255,255,.06)]"
+        style={arrastre ? { transform: `translateY(${arrastre}px)`, transition: 'none' } : undefined}
+        onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={titulo}>
+        <div className="px-5 pb-2 pt-2.5" onTouchStart={empezar} onTouchMove={mover} onTouchEnd={soltar}>
+          <span className="mx-auto mb-3 block h-1 w-10 rounded-full bg-linea" aria-hidden="true" />
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-titulo text-[19px] font-semibold">{titulo}</h2>
+            <button onClick={onCerrar} aria-label="Cerrar" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/[.05] text-suave hover:text-texto"><X size={18} /></button>
+          </div>
         </div>
-        <div className="overflow-y-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">{children}</div>
+        <div className="overflow-y-auto overscroll-contain px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2">{children}</div>
       </div>
     </div>
   , document.body)

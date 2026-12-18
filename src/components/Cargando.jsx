@@ -1,8 +1,11 @@
-// Indicador de carga (en vez de dejar la pantalla vacía)
+import Marca from './Marca.jsx'
+
+// Pantalla de carga: el símbolo de CASTA respirando (en vez de una pantalla vacía)
 export default function Cargando() {
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center">
-      <p className="animate-pulse font-titulo text-2xl font-extrabold tracking-[0.3em] text-oro">CASTA</p>
+    <div className="flex min-h-dvh w-full flex-col items-center justify-center gap-5">
+      <Marca tam={56} className="animate-pulse drop-shadow-[0_10px_30px_rgba(217,181,106,.25)]" />
+      <p className="font-titulo text-sm font-bold tracking-[0.5em] text-oro/80">CASTA</p>
     </div>
   )
 }

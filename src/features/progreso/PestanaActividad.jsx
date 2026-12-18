@@ -59,7 +59,7 @@ export default function PestanaActividad({ datos, recargar }) {
             <Campo etiqueta="Horas de sueño (opcional)" value={form.horas_sueno} placeholder="7,5" step="0.5" onChange={(v) => setForm({ ...form, horas_sueno: v })} />
             <div>
               <span className="mb-1 block text-[11px] text-suave">Calidad (opcional)</span>
-              <div className="flex h-[46px] items-center justify-between rounded-xl border border-borde bg-fondo px-2">
+              <div className="flex h-[46px] items-center justify-between rounded-xl border border-borde bg-capa px-2">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button type="button" key={n} onClick={() => setForm({ ...form, calidad_sueno: form.calidad_sueno === n ? null : n })}
                     className={`text-lg ${form.calidad_sueno >= n ? 'text-oro' : 'text-borde'}`} aria-label={`Calidad ${n}`}>★</button>
@@ -114,7 +114,7 @@ function Importar({ userId, peso, alTerminar }) {
     <div className="mt-3 space-y-2">
       <p className="text-xs text-suave">Una línea por día: <code className="text-texto">fecha;pasos;horas de sueño</code></p>
       <textarea rows={4} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={'17/12/2026;9500;7,5\n18/12/2026;11200;8'}
-        className="w-full rounded-xl border border-borde bg-fondo p-3 font-mono outline-none focus:border-oro" />
+        className="w-full rounded-xl border border-borde bg-capa p-3 font-mono outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
       <Boton type="button" variante="borde" onClick={importar}>Importar</Boton>
       {msg && <p className="text-sm text-baja">{msg}</p>}
     </div>
@@ -126,7 +126,7 @@ function Campo({ etiqueta, onChange, type = 'number', ...props }) {
     <label className="block">
       <span className="mb-1 block text-[11px] text-suave">{etiqueta}</span>
       <input type={type} inputMode={type === 'number' ? 'decimal' : undefined} {...props} onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-borde bg-fondo px-3 py-2.5 outline-none focus:border-oro" />
+        className="w-full rounded-xl border border-borde bg-capa px-3 py-2.5 outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
     </label>
   )
 }

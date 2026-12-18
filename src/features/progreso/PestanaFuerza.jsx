@@ -68,7 +68,7 @@ export default function PestanaFuerza({ datos }) {
 function Mini({ t, v, oro, verde }) {
   return (
     <div className="rounded-xl bg-fondo p-2.5">
-      <p className="text-[10px] uppercase tracking-widest text-suave">{t}</p>
+      <p className="eyebrow">{t}</p>
       <p className={`mt-0.5 font-titulo font-semibold ${oro ? 'text-oro' : verde ? 'text-progreso' : ''}`}>{v}</p>
     </div>
   )

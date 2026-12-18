@@ -46,13 +46,13 @@ export default function AdminGimnasio() {
     <>
       <div className="mb-4 flex items-center gap-3">
         <Link to={`/gimnasios/${id}`} aria-label="Volver" className="grid h-9 w-9 place-items-center rounded-full bg-tarjeta text-suave"><ChevronLeft size={20} /></Link>
-        <div className="min-w-0"><p className="text-[11px] uppercase tracking-widest text-oro">Panel del gimnasio</p><h1 className="truncate font-titulo text-lg font-bold">{g.nombre}</h1></div>
+        <div className="min-w-0"><p className="eyebrow text-oro">Panel del gimnasio</p><h1 className="truncate font-titulo text-lg font-bold">{g.nombre}</h1></div>
       </div>
       {aviso && <p className="mb-3 rounded-xl border border-progreso/40 p-3 text-sm text-progreso">{aviso}</p>}
 
       {/* Código y QR */}
-      <section className="animar-entrada rounded-2xl border border-borde bg-tarjeta p-5 text-center">
-        <p className="text-xs uppercase tracking-widest text-suave">Código para unirse</p>
+      <section className="animar-entrada card p-5 text-center">
+        <p className="eyebrow">Código para unirse</p>
         <p className="mt-2 font-titulo text-4xl font-bold tracking-[.3em] text-oro">{cod?.codigo}</p>
         {qr && <img src={qr} alt={`QR para unirse a ${g.nombre}`} className="mx-auto mt-4 w-48 rounded-xl" />}
         <p className="mt-2 break-all text-[11px] text-suave">{enlace}</p>
@@ -67,8 +67,8 @@ export default function AdminGimnasio() {
 
       {/* Estadísticas */}
       {stats && (
-        <section className="mt-4 animar-entrada rounded-2xl border border-borde bg-tarjeta p-5">
-          <p className="text-xs uppercase tracking-widest text-suave">Estadísticas</p>
+        <section className="mt-4 animar-entrada card p-5">
+          <p className="eyebrow">Estadísticas</p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
             <Dato v={stats.registrados} t="registrados" /><Dato v={stats.activos_semana} t="activos esta semana" />
             <Dato v={stats.registrados ? `${Math.round((stats.activos_semana / stats.registrados) * 100)} %` : '–'} t="participación" />
@@ -82,8 +82,8 @@ export default function AdminGimnasio() {
       <DatosGimnasio g={g} onGuardado={(x) => { setG(x); avisar('Guardado') }} />
 
       {/* Moderación */}
-      <section className="mt-4 animar-entrada rounded-2xl border border-borde bg-tarjeta p-5">
-        <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-suave"><ShieldAlert size={14} /> Récords de las últimas 3 semanas</p>
+      <section className="mt-4 animar-entrada card p-5">
+        <p className="flex items-center gap-2 eyebrow"><ShieldAlert size={14} /> Récords de las últimas 3 semanas</p>
         <p className="mt-1 text-[11px] text-suave">Primero los marcados como sospechosos (mejora de más del 10 % en una semana). Si un registro no es real, anúlalo: deja de contar para la clasificación y los top 10.</p>
         {records.length === 0 ? <p className="py-4 text-center text-sm text-suave">No hay récords recientes.</p> : (
           <ul className="mt-3 divide-y divide-borde">
@@ -106,7 +106,7 @@ export default function AdminGimnasio() {
       {/* Solo para el administrador general */}
       {general && (
         <section className="mt-4 animar-entrada space-y-2 rounded-2xl border border-oro/30 bg-tarjeta p-5">
-          <p className="text-xs uppercase tracking-widest text-oro">Administrador general</p>
+          <p className="eyebrow text-oro">Administrador general</p>
           <button onClick={() => setHoja('admin')} className="flex w-full items-center gap-2 rounded-xl border border-borde px-3 py-3 text-sm"><UserPlus size={16} /> Nombrar administrador de este gimnasio</button>
           <button onClick={() => setHoja('prueba')} className="flex w-full items-center gap-2 rounded-xl border border-borde px-3 py-3 text-sm"><FlaskConical size={16} /> Borrar todos los datos de prueba</button>
           <button onClick={() => setHoja('borrar')} className="flex w-full items-center gap-2 rounded-xl border border-baja/40 px-3 py-3 text-sm text-baja"><Trash2 size={16} /> Borrar este gimnasio</button>
@@ -131,7 +131,7 @@ export default function AdminGimnasio() {
 }
 
 function Dato({ v, t }) {
-  return <div className="rounded-xl bg-fondo py-2"><p className="font-titulo text-lg font-bold">{v}</p><p className="px-1 text-[10px] leading-tight text-suave">{t}</p></div>
+  return <div className="rounded-xl border border-white/5 bg-capa py-2.5"><p className="cifra text-xl">{v}</p><p className="px-1 text-[10px] leading-tight text-suave">{t}</p></div>
 }
 
 function DatosGimnasio({ g, onGuardado }) {
@@ -150,8 +150,8 @@ function DatosGimnasio({ g, onGuardado }) {
     setSubiendo(false)
   }
   return (
-    <section className="mt-4 animar-entrada space-y-3 rounded-2xl border border-borde bg-tarjeta p-5">
-      <p className="text-xs uppercase tracking-widest text-suave">Datos del gimnasio</p>
+    <section className="mt-4 animar-entrada space-y-3 card p-5">
+      <p className="eyebrow">Datos del gimnasio</p>
       <div className="flex items-center gap-3">
         <LogoGimnasio g={g} tam="h-14 w-14" texto="text-xl" />
         <button onClick={() => input.current?.click()} className="flex items-center gap-1.5 rounded-xl border border-borde px-3 py-2 text-sm"><Upload size={15} /> {subiendo ? 'Subiendo…' : 'Cambiar logo'}</button>

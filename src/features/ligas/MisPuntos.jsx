@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Trophy } from 'lucide-react'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import { supabase } from '../../lib/supabase.js'
 import BarraPilares from './BarraPilares.jsx'
 import Desglose from './Desglose.jsx'
+import { PILARES } from './pilares.js'
 import { semanaActual } from './fechas.js'
 import { recalcularPuntos } from './api.js'
+import { Contador } from '../../lib/ui/contar.jsx'
 
-// Tarjeta "Tus puntos esta semana" para Mi progreso (toca para ver el desglose)
+// Tarjeta héroe "Tu semana": la cifra que importa, en grande. Toca para ver el desglose.
 export default function MisPuntos({ alias }) {
   const userId = useAuth().usuario.id
   const [p, setP] = useState(undefined)
@@ -20,19 +22,34 @@ export default function MisPuntos({ alias }) {
     leer(); recalcularPuntos().then(leer)
     return () => { vivo = false }
   }, [userId])
-  if (p === undefined) return null
+  if (p === undefined) return <div className="esqueleto h-[212px]" />
+  const dia = (new Date().getDay() + 6) % 7 // 0 = lunes
   return (
     <>
-      <section className="animar-entrada rounded-2xl border border-borde bg-tarjeta p-5">
-        <button onClick={() => p && setAbierto(true)} className="w-full text-left">
-          <div className="flex items-baseline justify-between">
-            <p className="text-xs uppercase tracking-widest text-suave">Tus puntos esta semana</p>
-            <p className="font-titulo text-2xl font-bold text-oro">{p?.total ?? 0}<span className="text-xs font-normal text-suave"> / 1000</span></p>
+      <section className="card-oro relative overflow-hidden p-5">
+        <button onClick={() => p && setAbierto(true)} className="block w-full text-left active:!scale-100">
+          <div className="flex items-start justify-between">
+            <p className="eyebrow text-oro/90">Tu semana</p>
+            <p className="text-[11px] font-medium text-suave">Quedan {7 - dia} {7 - dia === 1 ? 'día' : 'días'}</p>
           </div>
-          <div className="mt-3"><BarraPilares p={p} /></div>
-          <p className="mt-2 text-[11px] text-suave">{p ? 'Toca para ver de dónde salen.' : 'Entrena esta semana para empezar a sumar.'}</p>
+          <p className="mt-3 flex items-baseline gap-2">
+            <Contador valor={p?.total ?? 0} className="cifra texto-oro text-[64px]" />
+            <span className="text-sm font-medium text-suave">/ 1000 pts</span>
+          </p>
+          <div className="mt-4"><BarraPilares p={p} alto="h-2.5" /></div>
+          <div className="mt-4 grid grid-cols-4 gap-2">
+            {PILARES.map((pl) => (
+              <div key={pl.clave}>
+                <p className="flex items-center gap-1 text-[10.5px] font-medium text-suave"><span className="h-1.5 w-1.5 rounded-full" style={{ background: pl.color }} />{pl.texto}</p>
+                <p className="mt-0.5 font-titulo text-[15px] font-bold">{Math.round(p?.[pl.clave] ?? 0)}<span className="text-[10px] font-medium text-tenue">/{pl.max}</span></p>
+              </div>
+            ))}
+          </div>
         </button>
-        <Link to="/ligas" className="mt-3 flex items-center justify-between border-t border-borde pt-3 text-sm text-ligas">Ver mis ligas <ChevronRight size={16} /></Link>
+        <div className="divisor mt-4" />
+        <Link to="/ligas" className="mt-3 flex items-center gap-2 text-[13px] font-semibold text-texto/90">
+          <Trophy size={15} className="text-oro" /> <span className="flex-1">{p ? 'Ver el desglose en tus ligas' : 'Entrena esta semana para empezar a sumar'}</span> <ChevronRight size={16} className="text-suave" />
+        </Link>
       </section>
       {abierto && <Desglose alias={alias} p={p} onCerrar={() => setAbierto(false)} />}
     </>

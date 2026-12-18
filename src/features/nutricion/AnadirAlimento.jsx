@@ -23,7 +23,7 @@ export default function AnadirAlimento({ momento: momentoInicial, userId, onAnad
           onAnadir={(e) => onAnadir([e])} />
       ) : (
         <div className="pb-2">
-          <div className="mb-3 grid grid-cols-4 gap-1 rounded-xl border border-borde bg-fondo p-1 text-xs">
+          <div className="mb-3 grid grid-cols-4 gap-1 rounded-xl border border-borde bg-capa p-1 text-xs">
             {PESTANAS.map(([k, t, I]) => (
               <button key={k} onClick={() => setPestana(k)} className={`flex flex-col items-center gap-0.5 rounded-lg py-1.5 ${pestana === k ? 'bg-tarjeta text-texto' : 'text-suave'}`}>
                 <I size={15} />{t}</button>
@@ -69,14 +69,14 @@ function Buscar({ onElegir }) {
       <div className="relative">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-suave" />
         <input autoFocus value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Pollo, arroz, plátano…"
-          className="w-full rounded-xl border border-borde bg-fondo py-3 pl-9 pr-3 text-sm outline-none focus:border-oro" />
+          className="w-full rounded-xl border border-borde bg-capa py-3 pl-9 pr-3 text-sm outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
       </div>
       {lista ? (
         lista.length ? <ul className="mt-2 divide-y divide-borde">{lista.map((a) => <FilaAlimento key={a.id} a={a} onClick={() => onElegir(a)} />)}</ul>
           : <p className="p-4 text-center text-sm text-suave">No lo encuentro. Créalo en la pestaña <b className="text-texto">Crear</b> o usa <b className="text-texto">Rápido</b>.</p>
       ) : recientes.length > 0 && (
         <>
-          <p className="mt-4 text-xs uppercase tracking-widest text-suave">Recientes</p>
+          <p className="mt-4 eyebrow">Recientes</p>
           <ul className="mt-1 divide-y divide-borde">
             {recientes.map((a) => <FilaAlimento key={a.id} a={a} onClick={() => onElegir(a)}
               detalle={`${a.ultimaCantidad} g la última vez · ${macrosDe(a, a.ultimaCantidad).kcal} kcal`} />)}

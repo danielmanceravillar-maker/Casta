@@ -1,35 +1,54 @@
-import { NavLink } from 'react-router-dom'
-import { TrendingUp, Trophy, Building2 } from 'lucide-react'
+import { NavLink, Link, useLocation } from 'react-router-dom'
+import { TrendingUp, Trophy, Building2, UserRound, Dumbbell } from 'lucide-react'
 import { FEATURES } from '../config/features.js'
+import { leerActivo } from '../features/entreno/activo.js'
 
-// Barra de navegación inferior con las tres secciones de la app
-const SECCIONES = [
-  { clave: 'progreso', ruta: '/progreso', texto: 'Mi progreso', Icono: TrendingUp },
+// Barra inferior flotante tipo "dock": 4 secciones y, en el centro, el botón dorado de Entrenar
+// (siempre al alcance del pulgar y sin tapar el contenido).
+const IZQ = [
+  { clave: 'progreso', ruta: '/progreso', texto: 'Progreso', Icono: TrendingUp },
   { clave: 'ligas', ruta: '/ligas', texto: 'Ligas', Icono: Trophy },
+]
+const DER = [
   { clave: 'gimnasios', ruta: '/gimnasios', texto: 'Gimnasios', Icono: Building2 },
+  { clave: 'ajustes', ruta: '/ajustes', texto: 'Perfil', Icono: UserRound, siempre: true },
 ]
 
-export default function BottomNav() {
+function Item({ clave, ruta, texto, Icono }) {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-borde bg-fondo/90 backdrop-blur">
-      <ul className="mx-auto flex max-w-md justify-around pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
-        {SECCIONES.filter((s) => FEATURES[s.clave]).map(({ clave, ruta, texto, Icono }) => (
-          <li key={ruta}>
-            <NavLink
-              to={ruta}
-              data-tutorial={clave}
-              className={({ isActive }) =>
-                `flex flex-col items-center gap-1 px-4 py-1 text-[11px] font-medium transition-colors ${
-                  isActive ? 'text-oro' : 'text-suave hover:text-texto'
-                }`
-              }
-            >
-              <Icono size={22} strokeWidth={1.75} />
-              {texto}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
+    <NavLink to={ruta} data-tutorial={clave}
+      className={({ isActive }) => `group relative flex flex-1 flex-col items-center gap-1 py-2 text-[10.5px] font-semibold tracking-wide ${isActive ? 'text-oro' : 'text-tenue hover:text-suave'}`}>
+      {({ isActive }) => (
+        <>
+          <span className={`absolute -top-[9px] h-[3px] w-7 rounded-full bg-oro transition-all duration-300 ${isActive ? 'opacity-100 shadow-[0_0_12px_rgba(217,181,106,.9)]' : 'scale-x-0 opacity-0'}`} />
+          <Icono size={22} strokeWidth={isActive ? 2.1 : 1.7} />
+          {texto}
+        </>
+      )}
+    </NavLink>
+  )
+}
+
+export default function BottomNav() {
+  const { pathname } = useLocation()
+  const enCurso = Boolean(leerActivo()?.id)
+  const enEntreno = pathname === '/entreno'
+  const ver = (s) => s.siempre || FEATURES[s.clave]
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))]" aria-label="Secciones">
+      <div className="relative mx-auto flex max-w-md items-stretch rounded-[26px] border border-white/[.07] bg-[#0F0F11]/85 px-1 pt-2 shadow-[0_20px_50px_-10px_rgba(0,0,0,.9),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur-xl">
+        {IZQ.filter(ver).map((s) => <Item key={s.clave} {...s} />)}
+        <div className="flex w-[76px] shrink-0 justify-center">
+          <Link to="/entreno" data-tutorial="entrenar" aria-label={enCurso ? 'Continuar entreno' : 'Entrenar'}
+            className={`-mt-7 grid h-[62px] w-[62px] place-items-center rounded-full border-4 border-fondo bg-oro text-fondo ${enCurso && !enEntreno ? 'latido' : 'shadow-[0_12px_30px_-8px_rgba(217,181,106,.6)]'}`}>
+            <Dumbbell size={26} strokeWidth={2.3} />
+          </Link>
+        </div>
+        {DER.filter(ver).map((s) => <Item key={s.clave} {...s} />)}
+      </div>
+      {enCurso && !enEntreno && (
+        <p className="pointer-events-none absolute left-1/2 top-[-14px] -translate-x-1/2 rounded-full bg-oro px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest text-fondo">En curso</p>
+      )}
     </nav>
   )
 }

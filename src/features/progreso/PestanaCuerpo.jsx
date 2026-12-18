@@ -61,7 +61,7 @@ export default function PestanaCuerpo({ datos, recargar }) {
       <Seccion titulo="Medidas">
         {MEDIDAS.every(([k]) => actual(k) == null) ? <p className="text-sm text-suave">Añade tus medidas (opcional) para ver su evolución.</p> : (
           <table className="w-full text-sm">
-            <thead><tr className="text-[11px] uppercase tracking-widest text-suave"><th className="text-left font-normal">Medida</th><th className="text-right font-normal">Inicio</th><th className="text-right font-normal">Ahora</th></tr></thead>
+            <thead><tr className="eyebrow"><th className="text-left font-normal">Medida</th><th className="text-right font-normal">Inicio</th><th className="text-right font-normal">Ahora</th></tr></thead>
             <tbody>
               {MEDIDAS.map(([k, t]) => (
                 <tr key={k} className="border-t border-borde"><td className="py-2">{t}</td>
@@ -82,7 +82,7 @@ function Num({ etiqueta, onChange, type = 'number', ...props }) {
     <label className="block">
       <span className="mb-1 block text-[11px] text-suave">{etiqueta}</span>
       <input type={type} inputMode={type === 'number' ? 'decimal' : undefined} step="0.1" {...props} onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-borde bg-fondo px-3 py-2.5 outline-none focus:border-oro" />
+        className="w-full rounded-xl border border-borde bg-capa px-3 py-2.5 outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
     </label>
   )
 }

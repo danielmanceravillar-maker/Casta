@@ -6,6 +6,7 @@ import { REGLAS } from '../../config/features.js'
 import Cargando from '../../components/Cargando.jsx'
 import Hoja from '../../components/Hoja.jsx'
 import Boton from '../../components/Boton.jsx'
+import Pestanas from '../../components/Pestanas.jsx'
 import GraficaLinea from '../../components/graficas/GraficaLinea.jsx'
 import { semanaActual, fechaBonita } from '../ligas/fechas.js'
 import LogoGimnasio from './LogoGimnasio.jsx'
@@ -50,7 +51,7 @@ export default function FichaGimnasio() {
     })()
   }, [id, usuario.id])
 
-  if (error) return <p className="rounded-xl border border-baja/40 p-3 text-sm text-baja">{error}</p>
+  if (error) return <p className="rounded-2xl border border-baja/40 bg-baja/5 p-3 text-sm text-baja">{error}</p>
   if (!g) return <Cargando />
 
   const p = hist[0]
@@ -68,40 +69,41 @@ export default function FichaGimnasio() {
   return (
     <>
       <div className="mb-4 flex items-center gap-2">
-        <Link to="/gimnasios" aria-label="Volver" className="grid h-9 w-9 place-items-center rounded-full bg-tarjeta text-suave"><ChevronLeft size={20} /></Link>
+        <Link to="/gimnasios" aria-label="Volver" className="icono-chip h-10 w-10 text-suave"><ChevronLeft size={20} /></Link>
         <span className="flex-1" />
-        {admin && <Link to={`/gimnasios/${id}/admin`} className="flex items-center gap-1.5 rounded-full bg-tarjeta px-3 py-2 text-xs font-semibold text-oro"><Settings size={14} /> Panel del gimnasio</Link>}
+        {admin && <Link to={`/gimnasios/${id}/admin`} className="pildora border border-oro/30 bg-oro/10 px-3 py-2 text-xs text-oro"><Settings size={14} /> Panel del gimnasio</Link>}
       </div>
 
       {/* Cabecera */}
-      <section className="animar-entrada rounded-2xl border border-oro/30 bg-gradient-to-br from-tarjeta to-[#1a1712] p-5">
+      <section className="card-oro relative animar-entrada overflow-hidden p-5">
         <div className="flex items-center gap-4">
           <LogoGimnasio g={g} tam="h-16 w-16" texto="text-2xl" />
           <div className="min-w-0 flex-1">
-            <h1 className="font-titulo text-xl font-bold leading-tight">{g.nombre}</h1>
+            <h1 className="font-titulo text-[22px] font-bold leading-tight">{g.nombre}</h1>
             <p className="mt-1 flex items-center gap-1 text-xs text-suave"><MapPin size={12} /> {g.direccion ? `${g.direccion} · ` : ''}{g.provincias?.nombre}</p>
           </div>
         </div>
-        <div className="mt-4 flex items-end justify-between">
+        <div className="divisor my-4" />
+        <div className="flex items-end justify-between">
           <div>
-            {p?.oficial ? <p className="font-titulo text-3xl font-bold text-oro">#{p.posicion}<span className="text-sm font-normal text-suave"> de {totalProv} en {g.provincias?.nombre}</span></p>
-              : <p className="text-sm"><span className="rounded bg-borde px-2 py-0.5 text-xs uppercase tracking-wide">Provisional</span><span className="mt-1 block text-xs text-suave">Necesita {REGLAS.usuariosMinimosRankingGimnasio} usuarios activos ({p?.usuarios_activos ?? 0} ahora)</span></p>}
+            {p?.oficial ? <div><p className="eyebrow mb-1">Puesto en {g.provincias?.nombre}</p><p className="cifra texto-oro text-[44px]">#{p.posicion}<span className="ml-1 text-sm font-normal tracking-normal text-suave [-webkit-text-fill-color:var(--color-suave)]">de {totalProv}</span></p></div>
+              : <p className="text-sm"><span className="pildora bg-white/5 uppercase tracking-wide text-suave">Provisional</span><span className="mt-1 block text-xs text-suave">Necesita {REGLAS.usuariosMinimosRankingGimnasio} usuarios activos ({p?.usuarios_activos ?? 0} ahora)</span></p>}
           </div>
-          <div className="text-right"><p className="font-titulo text-3xl font-bold">{p ? Math.round(p.total) : '–'}</p><p className="text-[10px] text-suave">puntos / 100</p></div>
+          <div className="text-right"><p className="eyebrow mb-1">Puntos</p><p className="cifra text-[44px]">{p ? Math.round(p.total) : '–'}<span className="text-sm font-normal tracking-normal text-tenue">/100</span></p></div>
         </div>
-        {esMio ? <p className="mt-4 rounded-xl bg-oro/10 py-2 text-center text-xs font-semibold text-oro">Es tu gimnasio · tus entrenos suman aquí</p>
+        {esMio ? <p className="mt-4 rounded-xl border border-oro/20 bg-oro/10 py-2.5 text-center text-xs font-semibold text-oro">Es tu gimnasio · tus entrenos suman aquí</p>
           : <Boton className="mt-4" onClick={() => setHoja('unirse')}><KeyRound size={16} /> Unirme con código</Boton>}
       </section>
 
       {/* Estadísticas */}
       {p && (
-        <section className="mt-4 animar-entrada rounded-2xl border border-borde bg-tarjeta p-5">
-          <p className="text-xs uppercase tracking-widest text-suave">Esta semana · {fechaBonita(p.semana_inicio)}</p>
-          <div className="mt-3 space-y-3">
+        <section className="card mt-4 animar-entrada p-5">
+          <p className="eyebrow">Esta semana · {fechaBonita(p.semana_inicio)}</p>
+          <div className="mt-4 space-y-4">
             {COMPONENTES.map(([k, t, peso]) => (
               <div key={k}>
-                <div className="flex justify-between text-sm"><span>{t} <span className="text-xs text-suave">({peso})</span></span><span className="font-semibold">{Math.round(p[k])}<span className="text-xs text-suave">/100</span></span></div>
-                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-borde"><div className="h-full rounded-full bg-oro transition-all duration-700" style={{ width: `${Math.min(100, p[k])}%` }} /></div>
+                <div className="flex justify-between text-sm"><span>{t} <span className="text-xs text-suave">({peso})</span></span><span className="cifra text-base">{Math.round(p[k])}<span className="text-xs font-normal text-tenue">/100</span></span></div>
+                <div className="barra mt-1.5"><span className="bg-oro" style={{ width: `${Math.min(100, p[k])}%` }} /></div>
               </div>
             ))}
           </div>
@@ -112,29 +114,26 @@ export default function FichaGimnasio() {
       )}
 
       {evol.length > 1 && (
-        <section className="mt-4 animar-entrada rounded-2xl border border-borde bg-tarjeta p-5">
-          <p className="mb-2 text-xs uppercase tracking-widest text-suave">Evolución</p>
+        <section className="card mt-4 animar-entrada p-5">
+          <p className="eyebrow mb-2">Evolución</p>
           <GraficaLinea puntos={evol} unidad="pts" decimales={0} />
         </section>
       )}
 
       {/* Los tres top 10 */}
       <section className="mt-4">
-        <div className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-borde bg-tarjeta p-1 text-sm">
-          {TOPS.map(([k, t, I]) => (
-            <button key={k} onClick={() => setTipo(k)} className={`flex items-center justify-center gap-1.5 rounded-lg py-2 font-medium ${tipo === k ? 'bg-oro text-fondo' : 'text-suave'}`}><I size={14} />{t}</button>
-          ))}
-        </div>
+        <p className="eyebrow mb-2.5">Top 10 de la semana</p>
+        <Pestanas className="mb-3" valor={tipo} onCambio={setTipo} opciones={TOPS.map(([valor, texto, Icono]) => ({ valor, texto, Icono }))} />
         <p className="mb-2 text-[11px] text-suave">{TOPS.find(([k]) => k === tipo)[3]}</p>
-        {lista.length === 0 ? <p className="rounded-2xl border border-borde bg-tarjeta p-6 text-center text-sm text-suave">Aún no hay nadie en este top 10 esta semana.</p> : (
+        {lista.length === 0 ? <p className="card p-6 text-center text-sm text-suave">Aún no hay nadie en este top 10 esta semana.</p> : (
           <ol className="space-y-1.5">
             {lista.map((t) => (
               <li key={t.puesto} style={{ animationDelay: `${t.puesto * 40}ms` }}
                 className={`animar-entrada flex items-center gap-3 rounded-xl border px-3 py-2.5 ${t.user_id === usuario.id ? 'border-oro/50 bg-oro/5' : 'border-borde bg-tarjeta'}`}>
-                <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold ${['bg-oro text-fondo', 'bg-plata text-fondo', 'bg-bronce text-fondo'][t.puesto - 1] ?? 'bg-borde text-suave'}`}>{t.puesto}</span>
+                <span className={`cifra w-6 shrink-0 text-center text-base ${['texto-oro text-lg', 'text-plata', 'text-bronce'][t.puesto - 1] ?? 'text-tenue'}`}>{t.puesto}</span>
                 <span className="min-w-0 flex-1 truncate text-sm font-medium">{t.alias}{t.user_id === usuario.id && <span className="ml-1 text-xs text-oro">(tú)</span>}
                   {t.verificado && <BadgeCheck size={14} className="ml-1 inline text-ligas" aria-label="Verificado con vídeo" />}</span>
-                <span className="text-right"><span className="font-titulo font-bold">{Math.round(t.valor)}</span><span className="block text-[10px] text-suave">{t.detalle}</span></span>
+                <span className="text-right"><span className="cifra text-base">{Math.round(t.valor)}</span><span className="block text-[10px] text-suave">{t.detalle}</span></span>
               </li>
             ))}
           </ol>
@@ -151,7 +150,7 @@ export default function FichaGimnasio() {
       {hoja === 'bienvenida' && (
         <Hoja titulo="¡Ya eres de este gimnasio!" onCerrar={() => setHoja(null)}>
           <div className="space-y-3 pb-2 text-center">
-            <PartyPopper size={36} className="mx-auto text-oro" />
+            <span className="icono-chip celebracion mx-auto h-16 w-16 text-oro"><PartyPopper size={30} /></span>
             <p className="text-sm text-suave">Desde ahora cada entreno tuyo suma para <b className="text-texto">{g.nombre}</b>. Si elegiste aparecer en los rankings con tu alias, también podrás salir en sus top 10.</p>
             <Boton onClick={() => setHoja(null)}>¡Vamos!</Boton>
           </div>
@@ -170,5 +169,5 @@ export default function FichaGimnasio() {
 }
 
 function Dato({ v, t }) {
-  return <div className="rounded-xl bg-fondo py-2"><p className="font-titulo text-lg font-bold">{v}</p><p className="text-[10px] leading-tight text-suave">{t}</p></div>
+  return <div className="rounded-xl border border-white/5 bg-capa py-2.5"><p className="cifra text-xl">{v}</p><p className="text-[10px] leading-tight text-suave">{t}</p></div>
 }

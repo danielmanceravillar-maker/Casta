@@ -20,24 +20,24 @@ export default function PasoResultado({ perfil, resultado, terminar }) {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-titulo text-2xl font-semibold">¡Listo, {perfil.alias}!</h1>
+        <h1 className="font-titulo text-[30px] font-bold leading-tight">¡Listo, {perfil.alias}!</h1>
         <p className="mt-1 text-sm text-suave">Este es tu punto de partida. A partir de aquí, compites contra ti.</p>
       </div>
 
-      <div className="rounded-2xl border border-oro/40 bg-tarjeta p-6 text-center">
-        <p className="text-xs uppercase tracking-widest text-suave">Fuerza relativa</p>
-        <p className="mt-2 font-titulo text-6xl font-bold text-oro">{Math.round(fr)}</p>
-        <p className="mt-1 text-sm text-texto">{etiquetaFuerza(fr)}</p>
+      <div className="card-oro destello relative overflow-hidden p-6 text-center celebracion">
+        <p className="eyebrow">Fuerza relativa</p>
+        <p className="cifra texto-oro mt-3 text-[76px]">{Math.round(fr)}</p>
+        <p className="pildora mt-2 bg-oro/12 text-oro">{etiquetaFuerza(fr)}</p>
         <p className="mt-3 text-xs text-suave">Tiene en cuenta tu peso corporal y tu sexo, así puedes compararte con cualquiera.</p>
       </div>
 
       {resultado && (
-        <div className="rounded-2xl border border-borde bg-tarjeta p-5">
-          <p className="mb-3 text-xs uppercase tracking-widest text-suave">Máximos estimados</p>
+        <div className="card p-5">
+          <p className="mb-3 eyebrow">Máximos estimados</p>
           <ul className="space-y-2 text-sm">
             {resultado.ejercicios.map((ej) => (
               <li key={ej.clave} className="flex justify-between"><span>{ej.nombre}</span>
-                <b className="font-titulo">{resultado.rms[ej.clave]} kg</b></li>
+                <b className="cifra text-base">{resultado.rms[ej.clave]} kg</b></li>
             ))}
           </ul>
         </div>
@@ -56,9 +56,9 @@ export default function PasoResultado({ perfil, resultado, terminar }) {
 
 function Dato({ titulo, valor, unidad }) {
   return (
-    <div className="rounded-2xl border border-borde bg-tarjeta p-4">
-      <p className="text-[11px] uppercase tracking-widest text-suave">{titulo}</p>
-      <p className="mt-1 font-titulo text-2xl font-bold">{valor}<span className="ml-1 text-sm text-suave">{unidad}</span></p>
+    <div className="card p-4">
+      <p className="eyebrow">{titulo}</p>
+      <p className="cifra mt-2 text-[28px]">{valor}<span className="ml-1 text-sm font-normal tracking-normal text-suave">{unidad}</span></p>
     </div>
   )
 }

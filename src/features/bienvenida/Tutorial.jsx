@@ -7,11 +7,11 @@ import { miPerfil, marcarTutorialVisto } from '../ajustes/api.js'
 
 // Tutorial corto (5 pasos) que aparece la primera vez que se entra en la app
 const PASOS = [
-  { Icono: Dumbbell, color: 'text-oro', titulo: 'Apunta cada entreno', texto: 'Toca el botón dorado “Entrenar”, elige ejercicios y apunta peso y repeticiones. Los récords se detectan solos.', zona: 'entrenar' },
+  { Icono: Dumbbell, color: 'text-oro', titulo: 'Apunta cada entreno', texto: 'Toca el botón dorado del centro, elige ejercicios y apunta peso y repeticiones. Los récords se detectan solos.', zona: 'entrenar' },
   { Icono: TrendingUp, color: 'text-progreso', titulo: 'Mi progreso', texto: 'Aquí ves tu fuerza, tu cuerpo, tu nutrición y tus logros. Tu rival eres tú hace un mes.', zona: 'progreso' },
   { Icono: Trophy, color: 'text-ligas', titulo: 'Ligas', texto: 'Crea una liga e invita a tus amigos con un enlace. Cada lunes empieza una semana nueva de 1000 puntos.', zona: 'ligas' },
   { Icono: Building2, color: 'text-oro', titulo: 'Gimnasios', texto: 'Únete a tu gimnasio con su código o QR y ayúdale a subir en la clasificación de tu provincia.', zona: 'gimnasios' },
-  { Icono: Bell, color: 'text-texto', titulo: 'Que no se te pase', texto: 'En Ajustes (rueda de arriba) puedes activar avisos para entrenar, apuntar comidas y el cierre de semana.', zona: 'ajustes' },
+  { Icono: Bell, color: 'text-texto', titulo: 'Que no se te pase', texto: 'En Perfil (abajo a la derecha) puedes activar avisos para entrenar, apuntar comidas y el cierre de semana.', zona: 'ajustes' },
 ]
 
 // Mide dónde está en pantalla el elemento marcado con data-tutorial="…" (para el foco luminoso)

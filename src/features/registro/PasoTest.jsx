@@ -58,7 +58,7 @@ export default function PasoTest({ perfil, guardar, atras, setResultado }) {
   return (
     <form onSubmit={enviar} className="space-y-5">
       <div>
-        <h1 className="font-titulo text-2xl font-semibold">Tu punto de partida</h1>
+        <h1 className="font-titulo text-[30px] font-bold leading-tight">Tu punto de partida</h1>
         <p className="mt-1 text-sm text-suave">
           Escribe tu <b className="text-texto">mejor serie reciente</b> de cada ejercicio, de {REPS_MIN} a {REPS_MAX} repeticiones.
           No hace falta que pruebes tu máximo: lo calculamos nosotros.
@@ -72,7 +72,7 @@ export default function PasoTest({ perfil, guardar, atras, setResultado }) {
         const s = series[ej.clave] ?? {}
         const rm = !s.noLoHago && s.repeticiones >= REPS_MIN && s.repeticiones <= REPS_MAX ? rmDeSerie(ej, s, pesoCorporal) : 0
         return (
-          <div key={ej.clave} className={`rounded-2xl border border-borde bg-tarjeta p-4 transition ${s.noLoHago ? 'opacity-50' : ''}`}>
+          <div key={ej.clave} className={`card p-4 transition ${s.noLoHago ? 'opacity-50' : ''}`}>
             <div className="flex items-center justify-between">
               <p className="font-semibold">{ej.nombre}</p>
               <label className="flex items-center gap-2 text-xs text-suave">
@@ -106,7 +106,7 @@ function Numero({ etiqueta, valor, onCambio, paso, min = 0, max }) {
       <span className="mb-1 block text-xs text-suave">{etiqueta}</span>
       <input type="number" inputMode="decimal" step={paso} min={min} max={max} value={valor ?? ''}
         onChange={(e) => onCambio(e.target.value)}
-        className="w-full rounded-xl border border-borde bg-fondo px-3 py-2.5 text-sm outline-none focus:border-oro" />
+        className="w-full rounded-xl border border-borde bg-capa px-3 py-2.5 text-sm outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
     </label>
   )
 }

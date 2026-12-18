@@ -1,10 +1,10 @@
 // Bloque con título para las pestañas de Mi progreso
-export default function Seccion({ titulo, extra, children, className = '' }) {
+export default function Seccion({ titulo, extra, children, className = '', Icono }) {
   return (
-    <section className={`rounded-2xl border border-borde bg-tarjeta p-5 ${className}`}>
+    <section className={`card p-5 ${className}`}>
       {titulo && (
-        <div className="mb-4 flex items-baseline justify-between gap-2">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-suave">{titulo}</h2>
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <h2 className="eyebrow flex items-center gap-2">{Icono && <Icono size={14} className="text-oro" />}{titulo}</h2>
           {extra}
         </div>
       )}
@@ -13,9 +13,9 @@ export default function Seccion({ titulo, extra, children, className = '' }) {
   )
 }
 
-// Flecha de variación respecto al periodo anterior (subir en verde, bajar en gris: sin dramas)
+// Variación respecto al periodo anterior (subir en verde, bajar en gris: sin dramas)
 export function Variacion({ valor }) {
   if (valor === null || valor === undefined) return null
-  if (valor === 0) return <span className="text-[11px] text-suave">=</span>
-  return <span className={`text-[11px] font-semibold ${valor > 0 ? 'text-progreso' : 'text-suave'}`}>{valor > 0 ? '▲' : '▼'} {Math.abs(valor)} %</span>
+  if (valor === 0) return <span className="pildora bg-white/[.05] text-suave">=</span>
+  return <span className={`pildora ${valor > 0 ? 'bg-progreso/12 text-progreso' : 'bg-white/[.05] text-suave'}`}>{valor > 0 ? '↑' : '↓'} {Math.abs(valor)} %</span>
 }

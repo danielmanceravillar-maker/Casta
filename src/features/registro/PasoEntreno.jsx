@@ -33,7 +33,7 @@ export default function PasoEntreno({ perfil, guardar, atras }) {
   return (
     <form onSubmit={enviar} className="space-y-6">
       <div>
-        <h1 className="font-titulo text-2xl font-semibold">Tu entrenamiento</h1>
+        <h1 className="font-titulo text-[30px] font-bold leading-tight">Tu entrenamiento</h1>
         <p className="mt-1 text-sm text-suave">Así ajustamos tu puntuación para que compitas en igualdad.</p>
       </div>
       <Opciones etiqueta="Experiencia entrenando" valor={nivel} onCambio={setNivel} columnas={1}

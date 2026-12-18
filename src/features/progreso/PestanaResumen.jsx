@@ -48,41 +48,45 @@ export default function PestanaResumen({ datos, irA }) {
   const musculos = P.seriesPorGrupo(series, lunes, P.sumarDias(lunes, 6))
 
   return (
-    <div className="space-y-4">
+    <div className="escalonar space-y-4">
       {FEATURES.ligas && <MisPuntos alias={perfil.alias} />}
       {FEATURES.nutricion && <NutricionHoy objetivoKcal={perfil.objetivo_kcal} objetivoProteina={perfil.objetivo_proteina_g} onAbrir={() => irA('nutricion')} />}
       {/* Nivel + racha */}
-      <section className="relative overflow-hidden rounded-2xl border border-oro/30 bg-gradient-to-br from-tarjeta to-[#1a1712] p-5">
+      <section className="card relative overflow-hidden p-5">
         <div className="flex items-center gap-4">
-          <Anillo progreso={nivel.progreso}>
-            <div className="text-center leading-none"><p className="text-[9px] uppercase tracking-widest text-suave">Nivel</p><p className="font-titulo text-2xl font-bold text-oro">{nivel.nivel}</p></div>
+          <Anillo progreso={nivel.progreso} tam={84} grosor={7}>
+            <div className="text-center leading-none"><p className="text-[9px] font-semibold uppercase tracking-[.18em] text-suave">Nivel</p><p className="cifra mt-1 text-[28px] texto-oro">{nivel.nivel}</p></div>
           </Anillo>
-          <div className="flex-1">
-            <p className="font-titulo text-xl font-semibold">{nivel.rango}</p>
-            <p className="text-xs text-suave">{nivel.xpEnNivel.toLocaleString('es-ES')} / {nivel.xpNecesaria.toLocaleString('es-ES')} XP para el nivel {nivel.nivel + 1}</p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-borde"><div className="h-full rounded-full bg-oro transition-all duration-1000" style={{ width: `${nivel.progreso * 100}%` }} /></div>
+          <div className="min-w-0 flex-1">
+            <p className="eyebrow">Rango</p>
+            <p className="font-titulo text-[22px] font-bold leading-tight">{nivel.rango}</p>
+            <div className="barra mt-2.5"><span className="bg-oro" style={{ width: `${nivel.progreso * 100}%` }} /></div>
+            <p className="mt-1.5 text-[11.5px] text-suave">{nivel.xpEnNivel.toLocaleString('es-ES')} / {nivel.xpNecesaria.toLocaleString('es-ES')} XP · nivel {nivel.nivel + 1}</p>
           </div>
         </div>
-        <div className="mt-5 grid grid-cols-3 gap-2 border-t border-borde pt-4 text-center">
+        <div className="mt-5 grid grid-cols-3 divide-x divide-borde rounded-2xl border border-borde bg-capa py-3.5 text-center">
           <div>
-            <Flame size={22} className={`mx-auto ${racha.actual > 0 ? 'llama text-[#FF8A3D]' : 'text-suave'}`} fill={racha.actual > 0 ? '#FF8A3D' : 'none'} />
-            <p className="mt-1 font-titulo text-xl font-bold">{racha.actual}</p><p className="text-[10px] text-suave">semanas de racha</p>
+            <p className="flex items-center justify-center gap-1">
+              <Flame size={20} className={racha.actual > 0 ? 'llama text-racha' : 'text-tenue'} fill={racha.actual > 0 ? '#FF8A3D' : 'none'} />
+              <span className="cifra text-[24px]">{racha.actual}</span>
+            </p>
+            <p className="mt-1.5 text-[10.5px] text-suave">semanas de racha</p>
           </div>
-          <div><p className="font-titulo text-2xl font-bold">{racha.mejor}</p><p className="text-[10px] text-suave">mejor racha</p></div>
+          <div><p className="cifra text-[24px]">{racha.mejor}</p><p className="mt-1.5 text-[10.5px] text-suave">mejor racha</p></div>
           <div>
-            <div className="flex justify-center gap-1 pt-1.5">
-              {Array.from({ length: objetivo }, (_, i) => <span key={i} className={`h-2.5 w-2.5 rounded-full ${i < racha.estaSemana ? 'bg-oro' : 'bg-borde'}`} />)}
+            <p className="cifra text-[24px]">{racha.estaSemana}<span className="text-sm text-tenue">/{objetivo}</span></p>
+            <div className="mt-2 flex justify-center gap-1">
+              {Array.from({ length: objetivo }, (_, i) => <span key={i} className={`h-1.5 w-4 rounded-full ${i < racha.estaSemana ? 'bg-oro' : 'bg-white/10'}`} />)}
             </div>
-            <p className="mt-2 font-titulo text-xl font-bold">{racha.estaSemana}/{objetivo}</p><p className="text-[10px] text-suave">esta semana</p>
           </div>
         </div>
         {racha.estaSemana >= objetivo
-          ? <p className="mt-3 text-center text-xs text-progreso">¡Objetivo semanal cumplido! Tu racha sigue viva.</p>
-          : <p className="mt-3 text-center text-xs text-suave">Te faltan {objetivo - racha.estaSemana} entrenos para cumplir esta semana.</p>}
+          ? <p className="mt-3.5 text-center text-[12.5px] font-medium text-progreso">Objetivo semanal cumplido. Tu racha sigue viva.</p>
+          : <p className="mt-3.5 text-center text-[12.5px] text-suave">Te {objetivo - racha.estaSemana === 1 ? 'falta 1 entreno' : `faltan ${objetivo - racha.estaSemana} entrenos`} para cumplir esta semana.</p>}
       </section>
 
-      <Seccion titulo="Resumen semanal" extra={<span className="text-[11px] text-suave">vs. semana pasada</span>}>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+      <Seccion titulo="Resumen semanal" extra={<span className="text-[11px] text-tenue">vs. semana pasada</span>}>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-5">
           <Cifra t="Entrenos" v={semana.sesiones} var={P.variacion(semana.sesiones, anterior.sesiones)} />
           <Cifra t="Volumen" v={`${semana.volumen.toLocaleString('es-ES')} kg`} var={P.variacion(semana.volumen, anterior.volumen)} />
           <Cifra t="Récords" v={semana.records} />
@@ -106,7 +110,7 @@ export default function PestanaResumen({ datos, irA }) {
           <Comparar t="Volumen" a={mes.volumen} b={mesAnt.volumen} u="kg" />
           <Comparar t="Récords" a={mes.records} b={mesAnt.records} />
           {fuerzaVar !== null && (
-            <div className="flex items-center justify-between rounded-xl bg-fondo px-3 py-2.5 text-sm">
+            <div className="flex items-center justify-between rounded-xl border border-borde bg-capa px-3.5 py-3 text-sm">
               <span>Fuerza estimada</span>
               <span className={`font-titulo font-semibold ${fuerzaVar > 0 ? 'text-progreso' : 'text-suave'}`}>{fuerzaVar > 0 ? '+' : ''}{fuerzaVar} %</span>
             </div>
@@ -125,8 +129,8 @@ export default function PestanaResumen({ datos, irA }) {
 function Cifra({ t, v, var: vr }) {
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-widest text-suave">{t}</p>
-      <p className="mt-0.5 flex items-baseline gap-2 font-titulo text-xl font-bold">{v} <Variacion valor={vr} /></p>
+      <p className="text-[11.5px] text-suave">{t}</p>
+      <p className="mt-1 flex flex-wrap items-center gap-2"><span className="cifra text-[24px]">{v}</span> <Variacion valor={vr} /></p>
     </div>
   )
 }
@@ -137,8 +141,8 @@ function Comparar({ t, a, b, u = '' }) {
     <div className="text-sm">
       <div className="mb-1 flex justify-between"><span>{t}</span><span className="text-suave">{b.toLocaleString('es-ES')} → <b className="text-texto">{a.toLocaleString('es-ES')}</b> {u}</span></div>
       <div className="space-y-1">
-        <div className="h-1.5 rounded-full bg-borde"><div className="h-full rounded-full bg-suave/60" style={{ width: `${(b / max) * 100}%` }} /></div>
-        <div className="h-1.5 rounded-full bg-borde"><div className="h-full rounded-full bg-oro transition-all duration-1000" style={{ width: `${(a / max) * 100}%` }} /></div>
+        <div className="barra !h-1.5"><span className="bg-white/25" style={{ width: `${(b / max) * 100}%` }} /></div>
+        <div className="barra !h-1.5"><span className="bg-oro" style={{ width: `${(a / max) * 100}%` }} /></div>
       </div>
     </div>
   )

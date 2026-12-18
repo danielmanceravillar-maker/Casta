@@ -53,9 +53,10 @@ export default function DetalleEntreno() {
 
   return (
     <>
-      <Link to="/entrenos" className="mb-3 inline-flex items-center gap-1 text-sm text-suave"><ArrowLeft size={16} /> Historial</Link>
-      <h1 className="font-titulo text-2xl font-bold capitalize">{formatoFecha(entreno.fecha)}</h1>
-      <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+      <Link to="/entrenos" className="mb-4 inline-flex items-center gap-2 text-sm text-suave"><span className="icono-chip h-9 w-9"><ArrowLeft size={17} /></span> Historial</Link>
+      <p className="eyebrow mb-1.5 text-oro/80">Entreno</p>
+      <h1 className="font-titulo text-[30px] font-bold capitalize leading-tight">{formatoFecha(entreno.fecha)}</h1>
+      <div className="mt-4 grid grid-cols-3 gap-2 text-center">
         <Dato t="Series" v={entreno.series.length} />
         <Dato t="Volumen" v={`${volumen(entreno.series).toLocaleString('es-ES')} kg`} />
         <Dato t="Duración" v={entreno.duracion_min ? `${entreno.duracion_min} min` : '—'} />
@@ -66,18 +67,18 @@ export default function DetalleEntreno() {
 
       <div className="mt-5 space-y-3">
         {grupos.map(({ ejercicio, series }) => (
-          <section key={ejercicio.id} className="rounded-2xl border border-borde bg-tarjeta p-4">
-            <h3 className="font-titulo font-semibold">{ejercicio.nombre}</h3>
-            <ol className="mt-2 space-y-1">
+          <section key={ejercicio.id} className="card p-4">
+            <h3 className="font-titulo text-[17px] font-semibold">{ejercicio.nombre}</h3>
+            <ol className="mt-3 space-y-1.5">
               {series.map((s, i) => (
                 <li key={s.id}>
                   <button onClick={() => setEditando({ ...s, ejercicio })}
-                    className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm ${s.es_record ? 'bg-oro/10' : 'bg-fondo'}`}>
-                    <span className="w-5 text-xs text-suave">{i + 1}</span>
-                    <span className="flex-1">{ejercicio.usa_peso_corporal ? `+${Number(s.peso_kg)} kg` : `${Number(s.peso_kg)} kg`} × {s.repeticiones}</span>
+                    className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm ${s.es_record ? 'border border-oro/30 bg-oro/10' : 'bg-capa'}`}>
+                    <span className="cifra w-5 text-sm text-tenue">{i + 1}</span>
+                    <span className="flex-1 font-semibold tabular-nums">{ejercicio.usa_peso_corporal ? `+${Number(s.peso_kg)} kg` : `${Number(s.peso_kg)} kg`} × {s.repeticiones}</span>
                     {s.es_record && <Trophy size={14} className="text-oro" />}
                     {s.marcada_revision && <span className="text-[10px] text-oro">en revisión</span>}
-                    <Pencil size={13} className="text-suave" />
+                    <Pencil size={13} className="text-tenue" />
                   </button>
                 </li>
               ))}
@@ -91,7 +92,7 @@ export default function DetalleEntreno() {
       <label className="mt-6 block">
         <span className="mb-1 block text-xs text-suave">Fecha del entreno</span>
         <input type="date" max={hoy} value={entreno.fecha} onChange={(e) => cambiarFecha(e.target.value)}
-          className="w-full rounded-xl border border-borde bg-tarjeta px-4 py-3 text-sm outline-none focus:border-oro" />
+          className="h-12 w-full rounded-xl border border-borde bg-capa px-4 text-sm outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
       </label>
       <div className="mt-4 space-y-2">
         <Boton variante="borde" onClick={continuar}>Añadir más series</Boton>
@@ -120,7 +121,7 @@ function EditarSerie({ serie, onCerrar, onHecho }) {
       <div className="space-y-3 pb-2">
         <Stepper valor={peso} onCambio={setPeso} paso={pasoPeso(serie.ejercicio.tipo)} max={500} unidad={serie.ejercicio.usa_peso_corporal ? '+kg' : 'kg'} decimales />
         <Stepper valor={reps} onCambio={setReps} min={1} max={100} unidad="repeticiones" />
-        <p className="text-center text-sm text-suave">Máximo estimado: <b className="font-titulo text-oro">{rm} kg</b></p>
+        <p className="text-center text-sm text-suave">Máximo estimado: <b className="cifra texto-oro text-lg">{rm} kg</b></p>
         {error && <p className="text-sm text-baja">{error}</p>}
         <Boton onClick={guardar}>Guardar cambios</Boton>
         <Boton variante="borde" className="text-baja" onClick={borrar}>Borrar serie</Boton>
@@ -131,9 +132,9 @@ function EditarSerie({ serie, onCerrar, onHecho }) {
 
 function Dato({ t, v }) {
   return (
-    <div className="rounded-xl border border-borde bg-tarjeta p-3">
-      <p className="text-[10px] uppercase tracking-widest text-suave">{t}</p>
-      <p className="mt-1 font-titulo font-semibold">{v}</p>
+    <div className="card p-3">
+      <p className="eyebrow text-[10px]">{t}</p>
+      <p className="cifra mt-1.5 text-lg">{v}</p>
     </div>
   )
 }

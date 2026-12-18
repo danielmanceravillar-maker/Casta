@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase.js'
 import Boton from '../../components/Boton.jsx'
 import Campo from '../../components/Campo.jsx'
+import Marca from '../../components/Marca.jsx'
 import { traducirError } from './textos.js'
 import { FEATURES } from '../../config/features.js'
 
@@ -50,11 +51,17 @@ export default function Acceso({ modoInicial = 'entrar' }) {
   const botones = { entrar: 'Entrar', registro: 'Crear cuenta', olvido: 'Enviar enlace' }
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center px-6 py-10 animar-entrada">
-      <p className="font-titulo text-4xl font-extrabold tracking-[0.3em] text-oro">CASTA</p>
-      <p className="mt-2 text-sm text-suave">Aquí cualquiera puede ganar a sus amigos.</p>
+    <div className="relative mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center px-6 py-10 animar-entrada">
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-10 h-64 w-64 -translate-x-1/2 rounded-full bg-oro/10 blur-3xl" />
+      <div className="relative flex items-center gap-3">
+        <Marca tam={44} className="drop-shadow-[0_8px_24px_rgba(217,181,106,.35)]" />
+        <p className="texto-oro font-titulo text-[28px] font-extrabold tracking-[0.3em]">CASTA</p>
+      </div>
+      <p className="relative mt-3 text-sm text-suave">Aquí cualquiera puede ganar a sus amigos.</p>
 
-      <h1 className="mt-10 font-titulo text-2xl font-semibold">{titulos[modo]}</h1>
+      <div className="card relative mt-8 p-5">
+      <p className="eyebrow mb-1.5 text-oro/80">{modo === 'registro' ? 'Gratis · siempre' : modo === 'entrar' ? 'Bienvenido' : 'Sin problema'}</p>
+      <h1 className="font-titulo text-[26px] font-bold leading-tight">{titulos[modo]}</h1>
 
       {modo !== 'olvido' && FEATURES.loginGoogle && (
         <>
@@ -73,7 +80,7 @@ export default function Acceso({ modoInicial = 'entrar' }) {
         </>
       )}
 
-      <form onSubmit={enviar} className={`space-y-4 ${modo === 'olvido' || !FEATURES.loginGoogle ? 'mt-6' : ''}`}>
+      <form onSubmit={enviar} className={`space-y-4 ${modo === 'olvido' || !FEATURES.loginGoogle ? 'mt-5' : ''}`}>
         <Campo etiqueta="Email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@email.com" />
         {modo !== 'olvido' && (
           <Campo etiqueta="Contraseña" type="password" required minLength={8}
@@ -89,13 +96,15 @@ export default function Acceso({ modoInicial = 'entrar' }) {
         <Boton type="submit" disabled={enviando}>{enviando ? 'Un momento…' : botones[modo]}</Boton>
       </form>
 
+      </div>
+
       {aviso && (
-        <p className={`mt-4 rounded-xl border p-3 text-sm ${aviso.tipo === 'ok' ? 'border-progreso/40 text-progreso' : 'border-baja/40 text-baja'}`}>
+        <p className={`relative mt-4 rounded-2xl border p-3 text-sm ${aviso.tipo === 'ok' ? 'border-progreso/40 bg-progreso/5 text-progreso' : 'border-baja/40 bg-baja/5 text-baja'}`}>
           {aviso.texto}
         </p>
       )}
 
-      <div className="mt-6 space-y-2 text-center text-sm text-suave">
+      <div className="relative mt-6 space-y-2 text-center text-sm text-suave">
         {modo === 'entrar' && (
           <>
             <p>¿No tienes cuenta? <button className="font-semibold text-oro" onClick={() => setModo('registro')}>Regístrate</button></p>

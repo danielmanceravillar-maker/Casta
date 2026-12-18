@@ -10,16 +10,16 @@ export default function Desglose({ alias, p, onCerrar }) {
     <Hoja titulo={`Puntos de ${alias}`} onCerrar={onCerrar}>
       <div className="space-y-4 pb-2">
         <div className="text-center">
-          <p className="font-titulo text-5xl font-bold text-oro">{p?.total ?? 0}</p>
-          <p className="text-xs text-suave">de 1000 posibles esta semana</p>
+          <p className="cifra texto-oro text-[56px]">{p?.total ?? 0}</p>
+          <p className="mt-1 text-xs text-suave">de 1000 posibles esta semana</p>
         </div>
         <BarraPilares p={p} alto="h-2.5" />
         <Leyenda />
         {PILARES.map((pil) => (
-          <section key={pil.clave} className="rounded-2xl border border-borde bg-fondo p-4">
+          <section key={pil.clave} className="rounded-2xl border border-borde bg-capa p-4">
             <div className="flex items-baseline justify-between">
               <h3 className="flex items-center gap-2 font-semibold"><span className="h-2.5 w-2.5 rounded-full" style={{ background: pil.color }} />{pil.texto}</h3>
-              <span className="font-titulo font-bold">{p?.[pil.clave] ?? 0}<span className="text-xs text-suave"> / {pil.max}</span></span>
+              <span className="cifra text-lg">{p?.[pil.clave] ?? 0}<span className="text-xs text-suave"> / {pil.max}</span></span>
             </div>
             <div className="mt-2 space-y-1 text-xs text-suave"><Detalle clave={pil.clave} d={d[pil.clave]} /></div>
           </section>

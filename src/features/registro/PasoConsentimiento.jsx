@@ -29,7 +29,7 @@ export default function PasoConsentimiento({ perfil, guardar }) {
   return (
     <form onSubmit={enviar} className="space-y-5">
       <div>
-        <h1 className="font-titulo text-2xl font-semibold">Antes de empezar</h1>
+        <h1 className="font-titulo text-[30px] font-bold leading-tight">Antes de empezar</h1>
         <p className="mt-1 text-sm text-suave">Tus datos son tuyos. Necesitamos tu permiso para guardarlos.</p>
       </div>
 

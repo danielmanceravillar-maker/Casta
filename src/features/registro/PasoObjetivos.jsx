@@ -28,7 +28,7 @@ export default function PasoObjetivos({ perfil, guardar, atras }) {
   return (
     <form onSubmit={enviar} className="space-y-6">
       <div>
-        <h1 className="font-titulo text-2xl font-semibold">Tu objetivo diario</h1>
+        <h1 className="font-titulo text-[30px] font-bold leading-tight">Tu objetivo diario</h1>
         <p className="mt-1 text-sm text-suave">Lo hemos calculado por ti. Puedes ajustarlo dentro de unos límites seguros.</p>
       </div>
       {calculo.aviso && <p className="rounded-xl border border-oro/40 p-3 text-sm text-oro">{calculo.aviso}</p>}
@@ -50,9 +50,9 @@ export default function PasoObjetivos({ perfil, guardar, atras }) {
 
 function Deslizador({ titulo, unidad, valor, onCambio, min, max, paso, recomendado }) {
   return (
-    <div className="rounded-2xl border border-borde bg-tarjeta p-5">
+    <div className="card p-5">
       <div className="flex items-baseline justify-between">
-        <span className="text-xs font-medium uppercase tracking-widest text-suave">{titulo}</span>
+        <span className="eyebrow">{titulo}</span>
         {valor !== recomendado && (
           <button type="button" className="text-xs text-oro" onClick={() => onCambio(recomendado)}>Volver a {recomendado}</button>
         )}

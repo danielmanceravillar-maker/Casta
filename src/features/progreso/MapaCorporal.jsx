@@ -52,9 +52,9 @@ export default function MapaCorporal({ valores }) {
         <span>0</span>{COLORES.map((c) => <span key={c} className="h-2 w-6 rounded-sm" style={{ background: c }} />)}<span>15+ series</span>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-        <div><p className="text-[11px] uppercase tracking-widest text-suave">Más trabajado</p>
+        <div><p className="eyebrow">Más trabajado</p>
           {mas.length ? mas.map(([g, v]) => <p key={g} className="capitalize">{g} <span className="text-suave">· {fmt(v)}</span></p>) : <p className="text-suave">—</p>}</div>
-        <div><p className="text-[11px] uppercase tracking-widest text-suave">Menos trabajado</p>
+        <div><p className="eyebrow">Menos trabajado</p>
           {menos.map(([g, v]) => <p key={g} className="capitalize">{g} <span className="text-suave">· {fmt(v)}</span></p>)}</div>
       </div>
       <details className="mt-3 text-xs text-suave">

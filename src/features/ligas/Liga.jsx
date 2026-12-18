@@ -6,6 +6,7 @@ import { useAuth } from '../auth/AuthProvider.jsx'
 import Cargando from '../../components/Cargando.jsx'
 import Hoja from '../../components/Hoja.jsx'
 import Boton from '../../components/Boton.jsx'
+import Pestanas from '../../components/Pestanas.jsx'
 import Ranking from './Ranking.jsx'
 import Feed from './Feed.jsx'
 import Temporadas from './Temporadas.jsx'
@@ -96,34 +97,41 @@ export default function Liga() {
 
   return (
     <>
-      <div className="mb-4 flex items-center gap-2">
-        <Link to="/ligas" aria-label="Volver" className="grid h-9 w-9 place-items-center rounded-full bg-tarjeta text-suave"><ChevronLeft size={20} /></Link>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate font-titulo text-xl font-bold">{liga.nombre}</h1>
-          <p className="text-xs text-suave">{miembros.length}/{liga.max_miembros} miembros{temporada && ` · Temporada ${temporada.numero} · semana ${semanaN} de 4`}</p>
+      <div className="mb-3 flex items-center justify-between">
+        <Link to="/ligas" aria-label="Volver" className="icono-chip h-10 w-10 text-suave"><ChevronLeft size={20} /></Link>
+        <div className="flex gap-2">
+          <button onClick={() => setHoja('invitar')} aria-label="Invitar" className="grid h-10 w-10 place-items-center rounded-[14px] bg-ligas/15 text-ligas"><Share2 size={17} /></button>
+          <button onClick={() => setHoja('menu')} aria-label="Más opciones" className="icono-chip h-10 w-10 text-suave"><MoreVertical size={18} /></button>
         </div>
-        <button onClick={() => setHoja('invitar')} aria-label="Invitar" className="grid h-9 w-9 place-items-center rounded-full bg-ligas/15 text-ligas"><Share2 size={17} /></button>
-        <button onClick={() => setHoja('menu')} aria-label="Más opciones" className="grid h-9 w-9 place-items-center rounded-full bg-tarjeta text-suave"><MoreVertical size={18} /></button>
+      </div>
+      <div className="mb-5 animar-entrada">
+        <p className="eyebrow mb-1.5 text-ligas">{temporada ? `Temporada ${temporada.numero} · semana ${semanaN} de 4` : 'Liga'}</p>
+        <h1 className="truncate font-titulo text-[30px] font-bold leading-tight">{liga.nombre}</h1>
+        <div className="mt-2.5 flex items-center gap-3">
+          <div className="flex -space-x-2">
+            {miembros.slice(0, 6).map((m) => (
+              <span key={m.user_id} className={`grid h-7 w-7 place-items-center rounded-full border-2 border-fondo text-[11px] font-bold ${m.user_id === usuario.id ? 'bg-oro text-fondo' : 'bg-elevada text-texto'}`}>{m.alias[0]?.toUpperCase()}</span>
+            ))}
+          </div>
+          <span className="text-xs text-suave">{miembros.length}/{liga.max_miembros} miembros</span>
+          {temporada && <div className="flex flex-1 justify-end gap-1">{[1, 2, 3, 4].map((n) => <span key={n} className={`h-1.5 w-5 rounded-full ${n <= semanaN ? 'bg-ligas' : 'bg-white/10'}`} />)}</div>}
+        </div>
       </div>
 
       {miembros.length < 2 && (
-        <button onClick={() => setHoja('invitar')} className="mb-4 w-full rounded-2xl border border-dashed border-ligas/50 p-4 text-left text-sm animar-entrada">
+        <button onClick={() => setHoja('invitar')} className="mb-4 w-full rounded-2xl border border-dashed border-ligas/50 bg-ligas/5 p-4 text-left text-sm animar-entrada">
           <b className="text-ligas">Invita al menos a 1 amigo</b><span className="block text-suave">Comparte el código <b className="text-texto">{liga.codigo}</b> para empezar a competir.</span>
         </button>
       )}
 
-      <div className="mb-4 flex gap-0.5 rounded-xl border border-borde bg-tarjeta p-1 text-[13px]">
-        {PESTANAS.map(([k, t]) => (
-          <button key={k} onClick={() => setPestana(k)} className={`min-w-0 flex-1 whitespace-nowrap rounded-lg px-1 py-2 font-medium transition ${pestana === k ? 'bg-fondo text-texto' : 'text-suave'}`}>{t}</button>
-        ))}
-      </div>
+      <Pestanas className="mb-5" color="ligas" valor={pestana} onCambio={setPestana} opciones={PESTANAS.map(([valor, texto]) => ({ valor, texto }))} />
 
       {pestana === 'ranking' && temporada && <>
         <Ranking miembros={miembros} puntos={puntos} semana={semana} semanaAnterior={anterior} temporada={temporada} yo={usuario.id} />
         {comodin !== undefined && (
           <button onClick={() => !comodin && setHoja('comodin')} disabled={!!comodin}
-            className="mt-4 flex w-full items-center gap-3 rounded-2xl border border-borde bg-tarjeta p-4 text-left text-sm disabled:opacity-60">
-            <Sparkles size={18} className="text-oro" />
+            className="card mt-4 flex w-full items-center gap-3 p-4 text-left text-sm disabled:opacity-60">
+            <span className="icono-chip h-10 w-10 shrink-0 text-oro"><Sparkles size={18} /></span>
             <span className="flex-1">{comodin ? `Comodín usado el ${fechaBonita(comodin.fecha)}` : 'Tienes 1 día comodín esta temporada'}
               <span className="block text-xs text-suave">{comodin ? 'Volverás a tener uno la próxima temporada.' : 'Cuenta como entreno un día que no puedas ir (enfermo, viaje…).'}</span></span>
           </button>
@@ -137,7 +145,7 @@ export default function Liga() {
         <Hoja titulo={params.get('nueva') ? '¡Liga creada! Invita a tus amigos' : 'Invitar amigos'} onCerrar={() => setHoja(null)}>
           <div className="space-y-4 pb-2 text-center">
             <p className="text-sm text-suave">Pásales este código o el enlace. Máximo {liga.max_miembros} personas.</p>
-            <button onClick={() => copiar(liga.codigo)} className="mx-auto block rounded-2xl border border-oro/40 bg-fondo px-6 py-4 font-titulo text-4xl font-bold tracking-[.3em] text-oro">{liga.codigo}</button>
+            <button onClick={() => copiar(liga.codigo)} className="card-oro mx-auto block px-6 py-4 font-titulo text-4xl font-bold tracking-[.3em] text-oro">{liga.codigo}</button>
             <p className="break-all text-xs text-suave">{enlace}</p>
             <Boton onClick={compartir}><Share2 size={16} /> Compartir enlace</Boton>
             <Boton variante="borde" onClick={() => copiar(enlace)}>{copiado ? <><Check size={16} /> Copiado</> : <><Copy size={16} /> Copiar enlace</>}</Boton>

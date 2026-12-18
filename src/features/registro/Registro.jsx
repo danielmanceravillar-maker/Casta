@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase.js'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import Cargando from '../../components/Cargando.jsx'
+import Marca from '../../components/Marca.jsx'
 import PasoConsentimiento from './PasoConsentimiento.jsx'
 import PasoDatos from './PasoDatos.jsx'
 import PasoEntreno from './PasoEntreno.jsx'
@@ -44,11 +45,11 @@ export default function Registro({ children }) {
   return (
     <div className="mx-auto min-h-dvh w-full max-w-md px-6 pb-12 pt-[max(1.5rem,env(safe-area-inset-top))]">
       <div className="flex items-center justify-between">
-        <span className="font-titulo text-lg font-extrabold tracking-[0.3em] text-oro">CASTA</span>
-        <span className="text-xs text-suave">Paso {paso + 1} de {PASOS.length}</span>
+        <span className="flex items-center gap-2.5"><Marca tam={28} /><span className="texto-oro font-titulo text-base font-extrabold tracking-[0.3em]">CASTA</span></span>
+        <span className="pildora bg-white/5 text-suave"><span className="text-oro">{paso + 1}</span>/{PASOS.length}</span>
       </div>
-      <div className="mt-3 h-1 overflow-hidden rounded-full bg-borde">
-        <div className="h-full bg-oro transition-all duration-500" style={{ width: `${((paso + 1) / PASOS.length) * 100}%` }} />
+      <div className="mt-4 flex gap-1.5">
+        {PASOS.map((_, n) => <span key={n} className={`h-1 flex-1 rounded-full transition-all duration-500 ${n <= paso ? 'bg-oro' : 'bg-white/10'}`} />)}
       </div>
       <div className="mt-8 animar-entrada" key={paso}>
         <Paso

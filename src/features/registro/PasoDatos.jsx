@@ -40,7 +40,7 @@ export default function PasoDatos({ perfil, guardar, atras }) {
   return (
     <form onSubmit={enviar} className="space-y-5">
       <div>
-        <h1 className="font-titulo text-2xl font-semibold">Cuéntanos sobre ti</h1>
+        <h1 className="font-titulo text-[30px] font-bold leading-tight">Cuéntanos sobre ti</h1>
         <p className="mt-1 text-sm text-suave">Lo usamos para compararte de forma justa. Nadie más lo verá.</p>
       </div>
       <Opciones etiqueta="Sexo" valor={sexo} onCambio={setSexo}

@@ -1,7 +1,7 @@
-// Tarjeta base reutilizable con el estilo de CASTA
-export default function Tarjeta({ children, className = '' }) {
+// Tarjeta base reutilizable con el acabado de CASTA. destacada = versión dorada.
+export default function Tarjeta({ children, className = '', destacada = false }) {
   return (
-    <section className={`animar-entrada rounded-2xl border border-borde bg-tarjeta p-5 ${className}`}>
+    <section className={`animar-entrada ${destacada ? 'card-oro' : 'card'} p-5 ${className}`}>
       {children}
     </section>
   )
