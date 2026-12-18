@@ -3,15 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0A0A0B" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <meta name="description" content="CASTA: la app de gimnasio donde gana quien más mejora. Compite con tus amigos y con tu gimnasio." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CASTA" />
+    <meta property="og:title" content="CASTA" />
+    <meta property="og:description" content="Aquí cualquiera puede ganar a sus amigos." />
+    <meta property="og:image" content="/icon-512.png" />
     <title>CASTA</title>
+    <style>
+      /* Pantalla de arranque: se ve al instante, antes de que cargue la app */
+      html, body { margin: 0; background: #0A0A0B; }
+      #arranque { position: fixed; inset: 0; display: grid; place-items: center; }
+      #arranque span { font: 800 28px/1 system-ui, sans-serif; letter-spacing: .3em; color: #D9B56A; animation: a 1.4s ease-in-out infinite; }
+      @keyframes a { 50% { opacity: .45 } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="arranque"><span>CASTA</span></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

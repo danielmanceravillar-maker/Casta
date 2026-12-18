@@ -1,39 +1,45 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
+import { LEGAL } from './textos.js'
 
-// BORRADOR. Debe revisarlo un profesional antes de abrir la app al público.
-const TEXTOS = {
-  privacidad: {
-    titulo: 'Política de privacidad',
-    parrafos: [
-      'Responsable: el titular de CASTA (datos de contacto pendientes).',
-      'Datos que tratamos: email, alias y, con tu consentimiento explícito, datos de salud (sexo, edad, peso, altura, medidas, entrenamientos, nutrición, pasos y sueño).',
-      'Finalidad: calcular tu progreso y tu puntuación. Nunca vendemos tus datos.',
-      'Quién los ve: solo tú. En ligas y rankings solo aparece tu alias y tu puntuación, nunca tu peso ni tus medidas. Puedes permanecer en privado.',
-      'Tus derechos: acceder, corregir, exportar y borrar tus datos y tu cuenta en cualquier momento.',
-      'Edad mínima: 14 años.',
-    ],
-  },
-  terminos: {
-    titulo: 'Términos de uso',
-    parrafos: [
-      'CASTA es una herramienta de motivación. No sustituye el consejo de un médico, nutricionista o entrenador.',
-      'Entrena con seguridad: la app nunca te pedirá probar tu máximo de una repetición.',
-      'Registra datos reales. Los registros imposibles o reportados pueden revisarse o anularse.',
-      'Respeta a los demás en ligas y comentarios.',
-    ],
-  },
-}
-
+// Páginas legales: privacidad, términos, aviso legal y cookies
 export default function Legal({ tipo }) {
-  const t = TEXTOS[tipo]
+  const t = LEGAL[tipo]
+  const navegar = useNavigate()
+  useEffect(() => { window.scrollTo(0, 0) }, [tipo])
+
   return (
-    <div className="mx-auto max-w-md px-6 py-10">
-      <Link to="/" className="text-sm text-oro">← Volver</Link>
-      <h1 className="mt-4 font-titulo text-2xl font-semibold">{t.titulo}</h1>
-      <p className="mt-1 text-xs text-baja">Borrador pendiente de revisión legal.</p>
-      <div className="mt-6 space-y-4 text-sm leading-relaxed text-suave">
-        {t.parrafos.map((p) => <p key={p}>{p}</p>)}
+    <div className="mx-auto max-w-md px-6 pb-16 pt-[max(1.5rem,env(safe-area-inset-top))] animar-entrada">
+      <button onClick={() => (window.history.length > 1 ? navegar(-1) : navegar('/'))} className="flex items-center gap-1 text-sm text-oro">
+        <ArrowLeft size={16} /> Volver
+      </button>
+      <h1 className="mt-5 font-titulo text-3xl font-bold">{t.titulo}</h1>
+      <p className="mt-3 text-sm leading-relaxed text-suave">{t.intro}</p>
+
+      <div className="mt-8 space-y-7">
+        {t.secciones.map((s) => (
+          <section key={s.t}>
+            <h2 className="font-titulo text-base font-semibold">{s.t}</h2>
+            <div className="mt-2 space-y-3 text-sm leading-relaxed text-suave">
+              {s.p.map((p, i) => (typeof p === 'string' ? <p key={i}>{p}</p> : (
+                <ul key={i} className="space-y-2">
+                  {p.lista.map((l) => (
+                    <li key={l} className="flex gap-2"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-oro" /><span>{l}</span></li>
+                  ))}
+                </ul>
+              )))}
+            </div>
+          </section>
+        ))}
       </div>
+
+      <p className="mt-10 text-xs text-suave/70">{t.pie}</p>
+      <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs text-suave">
+        {[['privacidad', 'Privacidad'], ['terminos', 'Términos'], ['aviso-legal', 'Aviso legal'], ['cookies', 'Cookies']].map(([r, n]) => (
+          <Link key={r} to={`/${r}`} className="underline">{n}</Link>
+        ))}
+      </nav>
     </div>
   )
 }

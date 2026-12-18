@@ -9,7 +9,8 @@ import Campo from '../../components/Campo.jsx'
 import Hoja from '../../components/Hoja.jsx'
 import * as api from './api.js'
 
-export const PENDIENTE = 'casta.unirseLiga'
+export { PENDIENTE } from './pendiente.js'
+import { PENDIENTE } from './pendiente.js'
 
 // Lista de mis ligas, crear una nueva o unirse con código
 export default function Ligas() {

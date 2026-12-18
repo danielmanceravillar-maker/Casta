@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Cargando from '../../components/Cargando.jsx'
 import { useProgreso } from './useProgreso.js'
 import { iconoLogro } from './iconos.js'
@@ -18,7 +19,11 @@ const PESTANAS = [
 
 export default function MiProgreso() {
   const { datos, error, recargar, nuevosLogros, limpiarLogros } = useProgreso()
-  const [pestana, setPestana] = useState('resumen')
+  const [params] = useSearchParams()
+  const [pestana, setPestana] = useState(() => {
+    const t = params.get('tab')
+    return PESTANAS.some(([k]) => k === t) ? t : 'resumen'
+  })
 
   if (error) return <p className="text-sm text-baja">{error}</p>
   if (!datos) return <Cargando />

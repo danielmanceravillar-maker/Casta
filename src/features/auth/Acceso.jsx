@@ -7,8 +7,8 @@ import { traducirError } from './textos.js'
 import { FEATURES } from '../../config/features.js'
 
 // Pantalla de registro e inicio de sesión (email y Google)
-export default function Acceso() {
-  const [modo, setModo] = useState('entrar') // entrar | registro | olvido
+export default function Acceso({ modoInicial = 'entrar' }) {
+  const [modo, setModo] = useState(modoInicial) // entrar | registro | olvido
   const [email, setEmail] = useState('')
   const [clave, setClave] = useState('')
   const [aviso, setAviso] = useState(null)
