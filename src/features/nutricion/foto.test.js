@@ -20,3 +20,17 @@ describe('comida por foto', () => {
     expect(totalDe([arroz, arroz]).kcal).toBe(390)
   })
 })
+
+import { corregirAlimento, alimentoManual } from './foto.js'
+describe('corregir resultado de la foto', () => {
+  it('lo corregido se convierte en la nueva base para escalar', () => {
+    const a = escalarAlimento({ nombre: 'Arroz', cantidad_g: 200, kcal: 260, proteinas_g: 5, carbohidratos_g: 56, grasas_g: 1 }, 100)
+    const c = corregirAlimento(a, { kcal: 150, nombre: 'Arroz integral' })
+    expect(c.nombre).toBe('Arroz integral')
+    expect(c.kcal).toBe(150)
+    expect(escalarAlimento(c, 200).kcal).toBe(300)
+  })
+  it('no admite negativos', () => {
+    expect(corregirAlimento(alimentoManual(), { kcal: -5 }).kcal).toBe(0)
+  })
+})

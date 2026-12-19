@@ -4,11 +4,18 @@
 //   y envía los avisos que tocan: hora de entrenar, apuntar comidas y cierre de semana.
 // - Un usuario con sesión puede llamarla con { prueba: true } para recibir un aviso de prueba.
 // Las claves VAPID están en Vault (casta_vapid_privada / casta_vapid_publica), nunca en el código.
-// Al desplegar se copia lib/recordatorios.js
+// - También envía los push que dejó preparados "cierre-diario" (X te ha adelantado) entre las 9:00 y las 22:00,
+//   y el domingo personaliza el aviso de cierre: "Vas 3º en <liga>, te faltan 40 puntos para el 2º".
+// Al desplegar se copian lib/recordatorios.js y, de functions/_compartido, lib/push.ts, lib/puntos.ts y lib/ligas.ts,
+// más lib/puntuacion/motor.js, lib/puntuacion/competicion.js y lib/calculos/fuerza.js
 // =====================================================================
 import { createClient } from 'npm:@supabase/supabase-js@2'
-import webpush from 'npm:web-push@3.6.7'
-import { avisosPendientes, TEXTOS } from './lib/recordatorios.js'
+import { avisosPendientes, horaLocal, TEXTOS } from './lib/recordatorios.js'
+import { crearEnviador } from './lib/push.ts'
+import { calcularYGuardar, todas, trozos, hoyMadrid } from './lib/puntos.ts'
+import { rankingsDe } from './lib/ligas.ts'
+import { lunesDe } from './lib/puntuacion/motor.js'
+import { situacion, elegirLigaDomingo, textoDomingo } from './lib/puntuacion/competicion.js'
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-cron-secret' }
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...CORS, 'Content-Type': 'application/json' } })
@@ -19,17 +26,6 @@ function claveServidor(): string {
   try { return JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}').default } catch { return '' }
 }
 
-async function todas(consulta: (desde: number, hasta: number) => any) {
-  const filas: any[] = []
-  for (let i = 0; ; i += 1000) {
-    const { data, error } = await consulta(i, i + 999)
-    if (error) throw error
-    filas.push(...data)
-    if (data.length < 1000) return filas
-  }
-}
-const trozos = <T,>(l: T[], n = 150) => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, i * n + n))
-
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   try {
@@ -39,31 +35,13 @@ Deno.serve(async (req) => {
       if (error) throw error
       return data as string
     }
-    const vapid = { subject: 'https://casta-khaki.vercel.app', publicKey: await secreto('casta_vapid_publica'), privateKey: await secreto('casta_vapid_privada') }
-
-    // Envía un aviso a todos los dispositivos de un usuario. Borra los que ya no existen.
-    async function enviar(subs: any[], aviso: { titulo: string; cuerpo: string; url: string; tipo: string }) {
-      let ok = 0
-      for (const s of subs) {
-        const d = webpush.generateRequestDetails(
-          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-          JSON.stringify(aviso),
-          { TTL: 4 * 3600, urgency: 'normal', topic: aviso.tipo, vapidDetails: vapid },
-        )
-        try {
-          const r = await fetch(d.endpoint, { method: d.method, headers: d.headers, body: d.body })
-          if (r.status === 404 || r.status === 410) await admin.from('suscripciones_push').delete().eq('id', s.id)
-          else if (r.ok) ok++
-          else console.log('push', r.status, await r.text())
-        } catch (e) { console.log('push error', String(e)) }
-      }
-      return ok
-    }
+    const enviar = await crearEnviador(admin)
 
     const esCron = req.headers.get('x-cron-secret')
     if (esCron) {
       if (esCron !== await secreto('casta_cron')) return json({ error: 'Clave incorrecta' }, 401)
-      return json(await ronda(admin, enviar))
+      const competicion = await pushPendientes(admin, enviar)
+      return json({ ...(await ronda(admin, enviar)), competicion })
     }
 
     // Aviso de prueba para el usuario con sesión
@@ -116,13 +94,16 @@ async function ronda(admin: any, enviar: (subs: any[], aviso: any) => Promise<nu
     for (const c of com ?? []) if (fechaDe.get(c.user_id) === c.fecha) hecho.set(c.user_id, { ...hecho.get(c.user_id), comida: true })
   }
 
+  // Domingo: aviso de cierre personalizado con el puesto en la liga más reñida
+  const domingo = await textosDomingo(admin, candidatos.filter((c) => c.tipos.includes('semana')).map((c) => c.r.user_id))
+
   let enviados = 0
   for (const c of candidatos) {
     const { tipos, fecha } = avisosPendientes(c.r, ahora, hecho.get(c.r.user_id) ?? {})
     if (!tipos.length) continue
     const enviado = { ...(c.r.enviado ?? {}) }
     for (const tipo of tipos) {
-      const t = (TEXTOS as any)[tipo]
+      const t = (tipo === 'semana' && domingo.get(c.r.user_id)) || (TEXTOS as any)[tipo]
       const susUsuario = porUsuario.get(c.r.user_id)
       if (susUsuario) enviados += await enviar(susUsuario, { tipo, ...t })
       await admin.from('notificaciones').insert({ user_id: c.r.user_id, tipo, titulo: t.titulo, cuerpo: t.cuerpo, url: t.url })
@@ -132,4 +113,55 @@ async function ronda(admin: any, enviar: (subs: any[], aviso: any) => Promise<nu
     await admin.from('recordatorios').upsert({ ...fila, enviado })
   }
   return { usuarios: recs.length, candidatos: candidatos.length, enviados }
+}
+
+// Recalcula las ligas de quien recibe el aviso del domingo y prepara su texto personalizado
+async function textosDomingo(admin: any, userIds: string[]) {
+  const textos = new Map<string, { titulo: string; cuerpo: string; url: string }>()
+  if (!userIds.length) return textos
+  try {
+    const suyas: any[] = []
+    for (const t of trozos(userIds)) suyas.push(...await todas((a, b) => admin.from('miembros_liga').select('liga_id, user_id').in('user_id', t).order('liga_id').order('user_id').range(a, b)))
+    const ligaIds = [...new Set(suyas.map((m) => m.liga_id))]
+    if (!ligaIds.length) return textos
+    // Puntos al minuto: se recalculan todos los miembros de esas ligas antes de comparar
+    const todos: any[] = []
+    for (const t of trozos(ligaIds)) todos.push(...await todas((a, b) => admin.from('miembros_liga').select('user_id').in('liga_id', t).order('liga_id').order('user_id').range(a, b)))
+    const semana = lunesDe(hoyMadrid())
+    await calcularYGuardar(admin, [...new Set(todos.map((m) => m.user_id))])
+    const rankings = await rankingsDe(admin, ligaIds, semana)
+    for (const uid of userIds) {
+      const opciones = suyas.filter((m) => m.user_id === uid).map((m) => {
+        const r = rankings.get(m.liga_id)
+        return { liga: r?.nombre ?? '', liga_id: m.liga_id, sit: r ? situacion(r.filas, uid) : null }
+      })
+      const mejor = elegirLigaDomingo(opciones)
+      if (mejor) textos.set(uid, { ...textoDomingo(mejor), url: `/ligas/${mejor.liga_id}` })
+    }
+  } catch (e) {
+    console.log('aviso domingo: se usa el texto genérico', String(e))
+  }
+  return textos
+}
+
+// Envía los push de competición que dejó "cierre-diario" (solo de 9:00 a 22:00, hora de España)
+async function pushPendientes(admin: any, enviar: (subs: any[], aviso: any) => Promise<number>) {
+  const { minutos } = horaLocal(new Date(), 'Europe/Madrid')
+  if (minutos < 9 * 60 || minutos >= 22 * 60) return { pendientes: 'fuera de horario' }
+  const pendientes = await todas((a, b) => admin.from('notificaciones').select('id, user_id, tipo, titulo, cuerpo, url, creado_en')
+    .eq('push_pendiente', true).order('creado_en').range(a, b))
+  if (!pendientes.length) return { pendientes: 0 }
+  const limite = Date.now() - 36 * 3600 * 1000 // uno muy antiguo ya no tiene sentido enviarlo
+  let enviados = 0
+  for (const t of trozos(pendientes)) {
+    const subs = await todas((a, b) => admin.from('suscripciones_push').select('*').in('user_id', [...new Set(t.map((n) => n.user_id))]).order('id').range(a, b))
+    for (const n of t) {
+      if (new Date(n.creado_en).getTime() < limite) continue
+      const suyas = subs.filter((s) => s.user_id === n.user_id)
+      if (suyas.length) enviados += await enviar(suyas, { tipo: n.tipo, titulo: n.titulo, cuerpo: n.cuerpo, url: n.url ?? '/ligas' })
+    }
+    const { error } = await admin.from('notificaciones').update({ push_pendiente: false }).in('id', t.map((n) => n.id))
+    if (error) throw error
+  }
+  return { pendientes: pendientes.length, enviados }
 }

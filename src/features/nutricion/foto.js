@@ -13,6 +13,19 @@ export function escalarAlimento(a, gramos) {
   }
 }
 
+// Corrección a mano de un alimento detectado (nombre, kcal o macros).
+// Lo corregido pasa a ser la nueva referencia: si luego cambias los gramos, se escala desde aquí.
+export function corregirAlimento(a, cambios) {
+  const n = { ...a, ...cambios }
+  for (const k of ['kcal', 'proteinas_g', 'carbohidratos_g', 'grasas_g']) n[k] = Math.max(Number(n[k]) || 0, 0)
+  n.nombre = String(n.nombre ?? '').slice(0, 70)
+  const { original: _o, ...resto } = n
+  return { ...resto, base_g: Number(n.cantidad_g) || 0, original: { kcal: n.kcal, proteinas_g: n.proteinas_g, carbohidratos_g: n.carbohidratos_g, grasas_g: n.grasas_g } }
+}
+
+// Un alimento que la IA no vio y añades tú
+export const alimentoManual = () => ({ nombre: 'Otro alimento', cantidad_g: 100, base_g: 100, kcal: 0, proteinas_g: 0, carbohidratos_g: 0, grasas_g: 0, manual: true })
+
 // Lo convierte en una fila de "comidas" respetando los límites de la base de datos
 export function aEntrada(a, momento) {
   const lim = (x, max) => Math.min(Math.max(Number(x) || 0, 0), max)

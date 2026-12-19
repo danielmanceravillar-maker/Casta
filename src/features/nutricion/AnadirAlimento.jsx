@@ -13,11 +13,12 @@ const PESTANAS = [['buscar', 'Buscar', Search], ['favoritas', 'Favoritas', Star]
 const FOTO = ['foto', 'Foto', Camera]
 
 // Panel para añadir comida: buscar alimento → elegir cantidad → añadir (3 toques)
-export default function AnadirAlimento({ momento: momentoInicial, userId, onAnadir, onCerrar }) {
+export default function AnadirAlimento({ momento: momentoInicial, userId, onAnadir, onCerrar, pestanaInicial = 'buscar' }) {
   const { ajustes, esAdmin } = usePlan()
   const conFoto = Boolean(ajustes.foto_ia_activa || esAdmin)
-  const pestanas = conFoto ? [PESTANAS[0], FOTO, ...PESTANAS.slice(1)] : PESTANAS
-  const [pestana, setPestana] = useState('buscar')
+  // La pestaña Foto siempre se ve; si la IA está apagada explica que llega pronto
+  const pestanas = [PESTANAS[0], FOTO, ...PESTANAS.slice(1)]
+  const [pestana, setPestana] = useState(pestanaInicial)
   const [momento, setMomento] = useState(momentoInicial)
   const [elegido, setElegido] = useState(null) // alimento para elegir cantidad
   const titulo = elegido ? elegido.nombre : `Añadir a ${MOMENTOS.find((m) => m.clave === momento)?.texto.toLowerCase()}`
@@ -29,14 +30,14 @@ export default function AnadirAlimento({ momento: momentoInicial, userId, onAnad
           onAnadir={(e) => onAnadir([e])} />
       ) : (
         <div className="pb-2">
-          <div className={`mb-3 grid ${conFoto ? 'grid-cols-5' : 'grid-cols-4'} gap-1 rounded-xl border border-borde bg-capa p-1 text-xs`}>
+          <div className={`mb-3 grid grid-cols-5 gap-1 rounded-xl border border-borde bg-capa p-1 text-xs`}>
             {pestanas.map(([k, t, I]) => (
               <button key={k} onClick={() => setPestana(k)} className={`flex flex-col items-center gap-0.5 rounded-lg py-1.5 ${pestana === k ? 'bg-tarjeta text-texto' : 'text-suave'}`}>
                 <I size={15} />{t}</button>
             ))}
           </div>
           {pestana === 'buscar' && <Buscar onElegir={setElegido} />}
-          {pestana === 'foto' && conFoto && <FotoComida momento={momento} onAnadir={onAnadir} />}
+          {pestana === 'foto' && <FotoComida momento={momento} onAnadir={onAnadir} disponible={conFoto} />}
           {pestana === 'favoritas' && <Favoritas momento={momento} onAnadir={onAnadir} />}
           {pestana === 'rapido' && <Rapido momento={momento} onAnadir={(e) => onAnadir([e])} />}
           {pestana === 'crear' && <Crear userId={userId} onCreado={setElegido} />}
@@ -73,22 +74,24 @@ function Buscar({ onElegir }) {
 
   return (
     <div>
-      <div className="relative">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-suave" />
-        <input autoFocus value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Pollo, arroz, plátano…"
-          className="h-12 w-full rounded-xl border border-borde bg-capa pl-9 pr-3 text-base outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
-      </div>
-      {lista ? (
-        lista.length ? <ul className="mt-2 divide-y divide-borde">{lista.map((a) => <FilaAlimento key={a.id} a={a} onClick={() => onElegir(a)} />)}</ul>
-          : <p className="p-4 text-center text-sm text-suave">No lo encuentro. Créalo en la pestaña <b className="text-texto">Crear</b> o usa <b className="text-texto">Rápido</b>.</p>
-      ) : recientes.length > 0 && (
-        <>
-          <p className="mt-4 eyebrow">Recientes</p>
+      {/* Lo que más repites, arriba y a un toque */}
+      {!lista && recientes.length > 0 && (
+        <div className="mb-3">
+          <p className="eyebrow">Recientes</p>
           <ul className="mt-1 divide-y divide-borde">
             {recientes.map((a) => <FilaAlimento key={a.id} a={a} onClick={() => onElegir(a)}
               detalle={`${a.ultimaCantidad} g la última vez · ${macrosDe(a, a.ultimaCantidad).kcal} kcal`} />)}
           </ul>
-        </>
+        </div>
+      )}
+      <div className="relative">
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-suave" />
+        <input autoFocus={!recientes.length} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Buscar: pollo, arroz, plátano…"
+          className="h-12 w-full rounded-xl border border-borde bg-capa pl-9 pr-3 text-base outline-none focus:border-oro focus:ring-4 focus:ring-oro/10" />
+      </div>
+      {lista && (
+        lista.length ? <ul className="mt-2 divide-y divide-borde">{lista.map((a) => <FilaAlimento key={a.id} a={a} onClick={() => onElegir(a)} />)}</ul>
+          : <p className="p-4 text-center text-sm text-suave">No lo encuentro. Créalo en la pestaña <b className="text-texto">Crear</b> o usa <b className="text-texto">Rápido</b>.</p>
       )}
     </div>
   )
@@ -147,10 +150,11 @@ function Favoritas({ momento, onAnadir }) {
         const t = sumar(f.items)
         return (
           <li key={f.id} className="flex items-center gap-2 py-2">
-            <button onClick={() => onAnadir(f.items.map((i) => ({ ...i, momento })))} className="min-w-0 flex-1 px-2 py-1 text-left">
+            <div className="min-w-0 flex-1 px-2 py-1">
               <span className="block truncate text-sm font-medium"><Star size={13} className="mr-1 inline text-oro" />{f.nombre}</span>
               <span className="block text-[11px] text-suave">{f.items.length} alimentos · {t.kcal} kcal · P {t.proteinas_g} g</span>
-            </button>
+            </div>
+            <button onClick={() => onAnadir(f.items.map((i) => ({ ...i, momento })))} className="pildora shrink-0 border border-oro/40 px-3 py-1.5 text-xs font-semibold text-oro active:scale-95">Repetir</button>
             <button aria-label="Borrar favorita" onClick={async () => { await api.borrarFavorita(f.id); cargar() }} className="grid h-9 w-9 place-items-center text-suave active:text-baja"><Trash2 size={15} /></button>
           </li>
         )

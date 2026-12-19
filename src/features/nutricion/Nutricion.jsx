@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Plus, Copy, Star, Trash2, HeartPulse, Check } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Plus, Copy, Star, Trash2, HeartPulse, Check, Camera } from 'lucide-react'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import Cargando from '../../components/Cargando.jsx'
 import Hoja from '../../components/Hoja.jsx'
@@ -28,6 +28,7 @@ export default function Nutricion() {
   const [puntos, setPuntos] = useState(null)
   const [hoja, setHoja] = useState(null) // { tipo: 'anadir'|'editar'|'repetir'|'favorita', ... }
   const [error, setError] = useState(null)
+  const [favoritas, setFavoritas] = useState([])
   const pendiente = useRef(null)
 
   const lunes = lunesDe(fecha)
@@ -40,6 +41,8 @@ export default function Nutricion() {
 
   useEffect(() => { api.perfilNutricion(usuario.id).then(setPerfil).catch((e) => setError(e.message)) }, [usuario.id])
   useEffect(() => { cargar() }, [cargar])
+  const cargarFavoritas = useCallback(() => api.favoritas().then(setFavoritas).catch(() => {}), [])
+  useEffect(() => { cargarFavoritas() }, [cargarFavoritas])
   // Al cambiar algo, recalcula los puntos (Pilar C) unos segundos después
   const avisarCambio = () => {
     clearTimeout(pendiente.current)
@@ -59,6 +62,7 @@ export default function Nutricion() {
   const deAyer = comidas.filter((c) => c.fecha === ayer)
   const esPasado = fecha < hoy
   const horaMadrid = Number(new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', hour12: false }).format(new Date()))
+  const momentoAhora = momentoPorHora(fecha === hoy ? horaMadrid : 13)
 
   async function anadir(entradas) {
     try {
@@ -120,13 +124,35 @@ export default function Nutricion() {
         )}
       </section>
 
-      {/* Acciones rápidas */}
-      <div className="grid grid-cols-2 gap-2">
-        <button disabled={!deAyer.length} onClick={() => setHoja({ tipo: 'repetir' })} className="flex items-center justify-center gap-2 rounded-xl border border-borde bg-tarjeta py-3 text-sm font-medium disabled:opacity-40">
-          <Copy size={15} className="text-oro" /> Repetir {fecha === hoy ? 'ayer' : 'día anterior'}</button>
-        <button onClick={() => setHoja({ tipo: 'anadir', momento: momentoPorHora(fecha === hoy ? horaMadrid : 13) })} className="flex items-center justify-center gap-2 rounded-xl bg-oro py-3 text-sm font-semibold text-fondo">
-          <Plus size={16} /> Añadir comida</button>
+      {/* Acciones rápidas: apuntar en 10 segundos */}
+      <div className="grid grid-cols-3 gap-2">
+        <button disabled={!deAyer.length} onClick={() => setHoja({ tipo: 'repetir' })} className="flex flex-col items-center justify-center gap-1 rounded-xl border border-borde bg-tarjeta py-3 text-xs font-medium leading-tight disabled:opacity-40">
+          <Copy size={17} className="text-oro" /> {fecha === hoy ? 'Lo mismo que ayer' : 'Igual que el día anterior'}</button>
+        <button onClick={() => setHoja({ tipo: 'anadir', pestana: 'foto', momento: momentoAhora })} className="flex flex-col items-center justify-center gap-1 rounded-xl border border-oro/40 bg-oro/10 py-3 text-xs font-semibold leading-tight">
+          <Camera size={17} className="text-oro" /> Foto del plato</button>
+        <button onClick={() => setHoja({ tipo: 'anadir', momento: momentoAhora })} className="flex flex-col items-center justify-center gap-1 rounded-xl bg-oro py-3 text-xs font-semibold leading-tight text-fondo">
+          <Plus size={18} /> Añadir comida</button>
       </div>
+
+      {/* Favoritas: repetir de un toque */}
+      {favoritas.length > 0 && (
+        <section>
+          <p className="eyebrow mb-2 px-1">Tus favoritas</p>
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+            {favoritas.map((f) => {
+              const t = sumar(f.items)
+              return (
+                <div key={f.id} className="card flex w-40 shrink-0 flex-col gap-2 p-3">
+                  <p className="truncate text-sm font-medium"><Star size={12} className="mr-1 inline text-oro" />{f.nombre}</p>
+                  <p className="text-[11px] text-suave">{t.kcal} kcal · P {r0(t.proteinas_g)} g</p>
+                  <button onClick={() => anadir(f.items.map((i) => ({ ...i, momento: f.momento ?? momentoAhora })))}
+                    className="mt-auto rounded-lg border border-oro/40 py-1.5 text-xs font-semibold text-oro active:scale-95">Repetir</button>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Comidas del día */}
       {MOMENTOS.map((m) => {
@@ -191,7 +217,7 @@ export default function Nutricion() {
         Valores orientativos. CASTA no sustituye a un profesional de la nutrición. Tus comidas son privadas: nadie de tus ligas las ve.
       </p>
 
-      {hoja?.tipo === 'anadir' && <AnadirAlimento momento={hoja.momento} userId={usuario.id} onAnadir={anadir} onCerrar={() => setHoja(null)} />}
+      {hoja?.tipo === 'anadir' && <AnadirAlimento momento={hoja.momento} pestanaInicial={hoja.pestana} userId={usuario.id} onAnadir={anadir} onCerrar={() => { setHoja(null); cargarFavoritas() }} />}
       {hoja?.tipo === 'editar' && <Editar comida={hoja.comida} onGuardar={guardarEdicion} onBorrar={borrar} onCerrar={() => setHoja(null)} />}
       {hoja?.tipo === 'repetir' && (
         <Hoja titulo={`Repetir ${fecha === hoy ? 'lo de ayer' : `el ${fechaBonita(ayer)}`}`} onCerrar={() => setHoja(null)}>
@@ -203,7 +229,7 @@ export default function Nutricion() {
           </div>
         </Hoja>
       )}
-      {hoja?.tipo === 'favorita' && <GuardarFavorita momento={hoja.momento} items={hoja.items} onCerrar={() => setHoja(null)} />}
+      {hoja?.tipo === 'favorita' && <GuardarFavorita momento={hoja.momento} items={hoja.items} onCerrar={() => { setHoja(null); cargarFavoritas() }} />}
     </div>
   )
 }
@@ -249,7 +275,7 @@ function GuardarFavorita({ momento, items, onCerrar }) {
   return (
     <Hoja titulo="Guardar como favorita" onCerrar={onCerrar}>
       <div className="space-y-3 pb-2">
-        {hecho ? <p className="rounded-xl border border-progreso/40 p-3 text-sm text-progreso">¡Guardada! La tienes en <b>Añadir → Favoritas</b>.</p> : <>
+        {hecho ? <p className="rounded-xl border border-progreso/40 p-3 text-sm text-progreso">¡Guardada! La tienes arriba, en <b>Tus favoritas</b>, para repetirla de un toque.</p> : <>
           <p className="text-sm text-suave">{items.length} alimentos · {sumar(items).kcal} kcal. La próxima vez la añades de un toque.</p>
           <Campo etiqueta="Nombre" value={nombre} maxLength={60} onChange={(e) => setNombre(e.target.value)} />
           <Boton onClick={async () => { await api.guardarFavorita(nombre.trim() || momento.texto, momento.clave, items); setHecho(true) }}><Star size={16} /> Guardar</Boton>

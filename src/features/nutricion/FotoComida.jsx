@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Camera, ImagePlus, Trash2, RotateCcw, Info } from 'lucide-react'
+import { Camera, ImagePlus, Trash2, RotateCcw, Info, Pencil, Plus, Check } from 'lucide-react'
 import Boton from '../../components/Boton.jsx'
 import Campo from '../../components/Campo.jsx'
 import { MOMENTOS } from '../../lib/calculos/comida.js'
-import { escalarAlimento, aEntrada, totalDe } from './foto.js'
+import { escalarAlimento, aEntrada, totalDe, corregirAlimento, alimentoManual } from './foto.js'
 import * as api from './api.js'
 
 // Reduce la foto a ~1024 px y JPEG: menos datos, más rápido y más barato
@@ -21,7 +21,7 @@ async function prepararFoto(archivo) {
 }
 
 // Pestaña "Foto": haces una foto, la IA estima alimentos, kcal y macros, lo revisas y lo añades
-export default function FotoComida({ momento: momentoInicial, onAnadir }) {
+export default function FotoComida({ momento: momentoInicial, onAnadir, disponible = true }) {
   const camara = useRef(null), galeria = useRef(null)
   const [cupo, setCupo] = useState(null)
   const [foto, setFoto] = useState(null)
@@ -32,8 +32,9 @@ export default function FotoComida({ momento: momentoInicial, onAnadir }) {
   const [momento, setMomento] = useState(momentoInicial)
   const [error, setError] = useState(null)
   const [enviando, setEnviando] = useState(false)
+  const [editando, setEditando] = useState(null) // índice del alimento que estás corrigiendo
 
-  useEffect(() => { api.misFotosIA().then(setCupo).catch(() => {}) }, [])
+  useEffect(() => { if (disponible) api.misFotosIA().then(setCupo).catch(() => {}) }, [disponible])
   const quedan = cupo ? Math.max(cupo.limite - cupo.usadas, 0) : null
 
   async function elegir(e) {
@@ -64,7 +65,14 @@ export default function FotoComida({ momento: momentoInicial, onAnadir }) {
       <input ref={camara} type="file" accept="image/*" capture="environment" className="hidden" onChange={elegir} />
       <input ref={galeria} type="file" accept="image/*" className="hidden" onChange={elegir} />
 
-      {estado === 'inicio' && (
+      {estado === 'inicio' && !disponible && (
+        <div className="card-oro rounded-2xl p-5 text-center">
+          <Camera size={28} className="mx-auto text-oro" />
+          <p className="mt-2 font-semibold">Foto con IA: muy pronto</p>
+          <p className="mt-1 text-xs leading-relaxed text-suave">Podrás hacer una foto a tu plato y la app calculará las calorías y macros por ti. Mientras tanto, usa <b className="text-texto">Buscar</b> o <b className="text-texto">Favoritas</b>: se apunta en segundos.</p>
+        </div>
+      )}
+      {estado === 'inicio' && disponible && (
         <>
           <p className="text-xs text-suave">Haz una foto a tu plato y la IA estimará qué hay, cuánto pesa y sus calorías y macros. Luego lo revisas antes de añadirlo.</p>
           <div className="grid grid-cols-2 gap-2">
@@ -101,20 +109,25 @@ export default function FotoComida({ momento: momentoInicial, onAnadir }) {
           </div>
           <ul className="divide-y divide-borde rounded-2xl border border-borde">
             {items.map((a, i) => (
-              <li key={i} className="flex items-center gap-2 px-3 py-2">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{a.nombre}</p>
-                  <p className="text-[11px] text-suave">{a.kcal} kcal · P {a.proteinas_g} · C {a.carbohidratos_g} · G {a.grasas_g}</p>
+              <li key={i} className="px-3 py-2">
+                <div className="flex items-center gap-2">
+                  <button onClick={() => setEditando(editando === i ? null : i)} className="min-w-0 flex-1 text-left" aria-label={`Corregir ${a.nombre}`}>
+                    <p className="flex items-center gap-1.5 truncate text-sm font-medium">{a.nombre}<Pencil size={12} className="shrink-0 text-tenue" /></p>
+                    <p className="text-[11px] text-suave">{a.kcal} kcal · P {a.proteinas_g} · C {a.carbohidratos_g} · G {a.grasas_g}</p>
+                  </button>
+                  <label className="flex items-center gap-1 text-xs text-suave">
+                    <input type="number" inputMode="numeric" min={0} max={3000} value={a.cantidad_g} aria-label={`Gramos de ${a.nombre}`}
+                      onChange={(e) => setItems(items.map((x, j) => (j === i ? escalarAlimento(x, e.target.value) : x)))}
+                      className="w-16 rounded-lg border border-borde bg-capa px-2 py-1.5 text-right text-base text-texto outline-none focus:border-oro" />g
+                  </label>
+                  <button aria-label={`Quitar ${a.nombre}`} onClick={() => { setItems(items.filter((_, j) => j !== i)); setEditando(null) }} className="grid h-8 w-8 place-items-center text-suave active:text-baja"><Trash2 size={15} /></button>
                 </div>
-                <label className="flex items-center gap-1 text-xs text-suave">
-                  <input type="number" inputMode="numeric" min={0} max={3000} value={a.cantidad_g} aria-label={`Gramos de ${a.nombre}`}
-                    onChange={(e) => setItems(items.map((x, j) => (j === i ? escalarAlimento(x, e.target.value) : x)))}
-                    className="w-16 rounded-lg border border-borde bg-capa px-2 py-1.5 text-right text-base text-texto outline-none focus:border-oro" />g
-                </label>
-                <button aria-label={`Quitar ${a.nombre}`} onClick={() => setItems(items.filter((_, j) => j !== i))} className="grid h-8 w-8 place-items-center text-suave active:text-baja"><Trash2 size={15} /></button>
+                {editando === i && <Corregir a={a} onCambio={(c) => setItems(items.map((x, j) => (j === i ? corregirAlimento(x, c) : x)))} onListo={() => setEditando(null)} />}
               </li>
             ))}
           </ul>
+          <button onClick={() => { setItems([...items, alimentoManual()]); setEditando(items.length) }} className="flex items-center gap-1.5 text-xs text-oro">
+            <Plus size={14} /> Falta algo: añadir otro alimento</button>
           <div className="grid grid-cols-4 gap-2 text-center">
             {[['kcal', total.kcal, ''], ['Proteína', total.proteinas_g, 'g'], ['Carbos', total.carbohidratos_g, 'g'], ['Grasas', total.grasas_g, 'g']].map(([t, v, u]) => (
               <div key={t} className="rounded-xl bg-fondo py-2"><p className="font-titulo text-lg font-semibold">{v}<span className="text-xs text-suave">{u}</span></p><p className="text-[10px] text-suave">{t}</p></div>
@@ -134,10 +147,28 @@ export default function FotoComida({ momento: momentoInicial, onAnadir }) {
       )}
 
       {error && <p className="text-sm text-baja">{error}</p>}
-      <p className="text-[11px] leading-relaxed text-tenue">
+      {disponible && <p className="text-[11px] leading-relaxed text-tenue">
         {quedan !== null && <b className="text-suave">Te quedan {quedan} {quedan === 1 ? 'foto' : 'fotos'} hoy. </b>}
         Es una estimación: revisa los gramos antes de añadir. La foto se envía a nuestro proveedor de IA (Anthropic) solo para analizarla y no se guarda.
-      </p>
+      </p>}
+    </div>
+  )
+}
+
+// Corrección a mano de un alimento: nombre, kcal y macros
+function Corregir({ a, onCambio, onListo }) {
+  const num = (k, t, max) => (
+    <label className="text-[10px] text-suave">{t}
+      <input type="number" inputMode="decimal" min={0} max={max} value={a[k]} onChange={(e) => onCambio({ [k]: e.target.value })}
+        className="mt-0.5 h-10 w-full rounded-lg border border-borde bg-capa px-2 text-right text-base text-texto outline-none focus:border-oro" />
+    </label>
+  )
+  return (
+    <div className="mt-2 space-y-2 rounded-xl bg-fondo p-2.5">
+      <input value={a.nombre} maxLength={70} onChange={(e) => onCambio({ nombre: e.target.value })} aria-label="Nombre del alimento"
+        className="h-10 w-full rounded-lg border border-borde bg-capa px-3 text-base outline-none focus:border-oro" />
+      <div className="grid grid-cols-4 gap-1.5">{num('kcal', 'kcal', 4000)}{num('proteinas_g', 'Prot. g', 300)}{num('carbohidratos_g', 'Carb. g', 600)}{num('grasas_g', 'Grasa g', 300)}</div>
+      <button onClick={onListo} className="flex items-center gap-1 text-xs font-semibold text-oro"><Check size={14} /> Listo</button>
     </div>
   )
 }
