@@ -13,7 +13,7 @@ function Figura({ vista, valores, titulo, activo, setActivo }) {
   const id = useId().replace(/:/g, '')
   const { viewBox, partes } = VISTAS[vista]
   return (
-    <figure className="relative flex flex-col items-center">
+    <figure className={`relative flex flex-col items-center ${vista === 'frente' ? 'figura-entra' : 'figura-entra figura-entra-2'}`}>
       <svg viewBox={viewBox} className="h-72 w-auto overflow-visible" role="img" aria-label={`Mapa muscular, ${titulo}`}>
         <defs>
           <linearGradient id={`piel${id}`} x1="0" y1="0" x2="0" y2="1">
@@ -42,6 +42,7 @@ function Figura({ vista, valores, titulo, activo, setActivo }) {
               stroke="#0A0A0B" strokeWidth="0.18" strokeLinejoin="round"
               filter={grupo && (n >= 3 || foco) ? `url(#brillo${id})` : undefined}
               opacity={apagado ? 0.35 : 1}
+              className={grupo && n >= 3 && !activo ? 'musculo-vivo' : undefined}
               onClick={grupo ? () => setActivo(foco ? null : grupo) : undefined}
               style={{ transition: 'fill .6s cubic-bezier(.16,1,.3,1), opacity .35s', cursor: grupo ? 'pointer' : 'default' }}>
               {grupo && <title>{`${NOMBRES[grupo]}: ${fmt(v)} series`}</title>}

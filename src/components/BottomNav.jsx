@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { TrendingUp, Trophy, Building2, UserRound, Dumbbell } from 'lucide-react'
 import { FEATURES } from '../config/features.js'
@@ -20,8 +21,7 @@ function Item({ clave, ruta, texto, Icono }) {
       className={({ isActive }) => `group relative flex flex-1 flex-col items-center gap-1 py-2 text-[10.5px] font-semibold tracking-wide ${isActive ? 'text-oro' : 'text-tenue hover:text-suave'}`}>
       {({ isActive }) => (
         <>
-          <span className={`absolute -top-[9px] h-[3px] w-7 rounded-full bg-oro transition-all duration-300 ${isActive ? 'opacity-100 shadow-[0_0_12px_rgba(217,181,106,.9)]' : 'scale-x-0 opacity-0'}`} />
-          <Icono size={22} strokeWidth={isActive ? 2.1 : 1.7} />
+          <span key={String(isActive)} className={isActive ? 'nav-icono-activo' : ''}><Icono size={22} strokeWidth={isActive ? 2.1 : 1.7} /></span>
           {texto}
         </>
       )}
@@ -34,9 +34,18 @@ export default function BottomNav() {
   const enCurso = Boolean(leerActivo()?.id)
   const enEntreno = pathname === '/entreno'
   const ver = (s) => s.siempre || FEATURES[s.clave]
+  // Indicador que se desliza de una sección a otra (con un pequeño rebote)
+  const caja = useRef(null)
+  const [ind, setInd] = useState(null)
+  useLayoutEffect(() => {
+    const el = caja.current?.querySelector('a[aria-current="page"][data-tutorial]:not([data-tutorial="entrenar"])')
+    setInd(el ? { x: el.offsetLeft + el.offsetWidth / 2 } : null)
+  }, [pathname])
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))]" aria-label="Secciones">
-      <div className="relative mx-auto flex max-w-md items-stretch rounded-[26px] border border-white/[.07] bg-[#0F0F11]/85 px-1 pt-2 shadow-[0_20px_50px_-10px_rgba(0,0,0,.9),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur-xl">
+      <div className="relative mx-auto flex max-w-md items-stretch rounded-[26px] border border-white/[.07] bg-[#0F0F11]/85 px-1 pt-2 shadow-[0_20px_50px_-10px_rgba(0,0,0,.9),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur-xl" ref={caja}>
+        <span aria-hidden="true" className="nav-indicador" style={{ transform: `translateX(${(ind?.x ?? 0) - 14}px)`, opacity: ind ? 1 : 0 }} />
+        <span aria-hidden="true" className="nav-halo" style={{ transform: `translateX(${(ind?.x ?? 0) - 32}px)`, opacity: ind ? 1 : 0 }} />
         {IZQ.filter(ver).map((s) => <Item key={s.clave} {...s} />)}
         <div className="flex w-[76px] shrink-0 justify-center">
           <Link to="/entreno" data-tutorial="entrenar" aria-label={enCurso ? 'Continuar entreno' : 'Entrenar'}

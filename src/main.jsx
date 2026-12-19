@@ -29,6 +29,44 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.addEventListener('pointerdown', iluminar, { passive: true })
 }
 
+// Aparecer al desplazarte: solo las tarjetas que nacen fuera de la pantalla
+// Inclinación 3D al pulsar una tarjeta
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const SEL = '.card, .card-oro'
+  const io = new IntersectionObserver((entradas) => {
+    for (const e of entradas) if (e.isIntersecting) { e.target.classList.replace('rv-oculto', 'rv-visible'); io.unobserve(e.target) }
+  }, { rootMargin: '0px 0px -8% 0px' })
+  const preparar = (el) => {
+    if (el.dataset.rv) return
+    el.dataset.rv = '1'
+    if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('rv-oculto'); io.observe(el) }
+  }
+  new MutationObserver((cambios) => {
+    for (const c of cambios) for (const n of c.addedNodes) {
+      if (n.nodeType !== 1) continue
+      if (n.matches(SEL)) preparar(n)
+      n.querySelectorAll?.(SEL).forEach(preparar)
+    }
+  }).observe(document.getElementById('root'), { childList: true, subtree: true })
+
+  let pulsada = null
+  const soltar = () => {
+    if (!pulsada) return
+    const t = pulsada; pulsada = null
+    t.classList.replace('inclinada', 'soltada'); t.style.transform = ''
+    setTimeout(() => t.classList.remove('soltada'), 500)
+  }
+  document.addEventListener('pointerdown', (e) => {
+    const t = e.target.closest?.(SEL)
+    if (!t || t.offsetHeight > 420) return // las tarjetas muy altas no se inclinan
+    const r = t.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
+    pulsada = t; t.classList.remove('soltada'); t.classList.add('inclinada')
+    t.style.transform = `perspective(700px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) scale(.985)`
+  }, { passive: true })
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave', 'scroll']) document.addEventListener(ev, soltar, { passive: true, capture: ev === 'scroll' })
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ErrorPantalla>

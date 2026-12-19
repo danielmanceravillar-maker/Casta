@@ -18,7 +18,7 @@ export default function Pestanas({ opciones, valor, onCambio, color = 'oro', des
   return (
     <div ref={caja} role="tablist"
       className={`relative flex rounded-2xl border border-borde bg-capa p-1 shadow-[inset_0_1px_2px_rgba(0,0,0,.5)] ${desplazable ? 'sin-barra overflow-x-auto' : ''} ${className}`}>
-      {ind && <span aria-hidden="true" className={`absolute top-1 bottom-1 rounded-xl ${fondo} transition-all duration-300 [transition-timing-function:var(--ease-salida)]`} style={{ left: ind.left, width: ind.width }} />}
+      {ind && <span aria-hidden="true" className={`absolute top-1 bottom-1 rounded-xl ${fondo} transition-all duration-500 [transition-timing-function:cubic-bezier(.3,1.35,.4,1)]`} style={{ left: ind.left, width: ind.width }} />}
       {opciones.map(({ valor: v, texto, Icono }) => (
         <button key={v} data-valor={v} role="tab" aria-selected={v === valor} onClick={() => onCambio(v)}
           className={`relative z-[1] flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-[13px] font-semibold ${desplazable ? 'shrink-0' : 'flex-1'} ${v === valor ? activoTexto : 'text-suave hover:text-texto'}`}>
