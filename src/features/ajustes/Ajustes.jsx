@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
-  Bell, BellOff, Smartphone, UserRound, ShieldCheck, Download, Trash2, LogOut, ChevronRight, Sparkles, FileText, Send, Settings2,
+  Bell, BellOff, Smartphone, UserRound, ShieldCheck, Download, Trash2, LogOut, ChevronRight, Sparkles, FileText, Send, Settings2, Share2,
 } from 'lucide-react'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import Tarjeta from '../../components/Tarjeta.jsx'
@@ -20,6 +20,8 @@ import Personalizar from '../premium/Personalizar.jsx'
 import ConsentimientoAnuncios from '../anuncios/ConsentimientoAnuncios.jsx'
 import { pagos } from '../premium/api.js'
 import { ADSENSE } from '../../config/monetizacion.js'
+import AvisoLunes from '../compartir/AvisoLunes.jsx'
+import TarjetaSemanal from '../compartir/TarjetaSemanal.jsx'
 
 const DIAS = [['L', 1], ['M', 2], ['X', 3], ['J', 4], ['V', 5], ['S', 6], ['D', 7]]
 
@@ -28,6 +30,7 @@ export default function Ajustes() {
   const navegar = useNavigate()
   const plan = usePlan()
   const [consentir, setConsentir] = useState(false)
+  const [tarjeta, setTarjeta] = useState(false)
   return (
     <div className="space-y-4 pb-6">
       <div className="card-oro relative flex items-center gap-4 overflow-hidden p-5 animar-entrada">
@@ -40,6 +43,8 @@ export default function Ajustes() {
           <p className="truncate text-sm text-suave">{usuario.email}</p>
         </div>
       </div>
+
+      <AvisoLunes />
 
       <MiSuscripcion />
 
@@ -55,6 +60,7 @@ export default function Ajustes() {
       <Personalizar />
 
       <Tarjeta className="!p-0">
+        <Fila Icono={Share2} texto="Compartir mi semana (imagen para historias)" onClick={() => setTarjeta(true)} />
         {plan.esAdmin && <Fila Icono={Settings2} texto="Panel de administración (monetización)" a="/admin" />}
         {plan.ajustes.anuncios_activos && plan.ajustes.anuncios_red && ADSENSE.cliente && !plan.premium && (
           <Fila Icono={ShieldCheck} texto={`Anuncios de Google: ${plan.perfil?.anuncios_consentimiento === 'aceptado' ? 'aceptados' : 'rechazados'}`} onClick={() => setConsentir(true)} />
@@ -67,6 +73,7 @@ export default function Ajustes() {
 
       <SeccionDatos />
       {consentir && <ConsentimientoAnuncios onCerrar={() => setConsentir(false)} />}
+      {tarjeta && <TarjetaSemanal onCerrar={() => setTarjeta(false)} />}
 
       <Boton variante="borde" onClick={salir}><LogOut size={18} /> Cerrar sesión</Boton>
       <p className="text-center text-xs text-suave/70">CASTA · versión {__VERSION__}</p>

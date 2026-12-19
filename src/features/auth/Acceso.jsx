@@ -8,7 +8,7 @@ import { traducirError } from './textos.js'
 import { FEATURES } from '../../config/features.js'
 
 // Pantalla de registro e inicio de sesión (email y Google)
-export default function Acceso({ modoInicial = 'entrar' }) {
+export default function Acceso({ modoInicial = 'entrar', cabecera = null }) {
   const [modo, setModo] = useState(modoInicial) // entrar | registro | olvido
   const [email, setEmail] = useState('')
   const [clave, setClave] = useState('')
@@ -26,7 +26,8 @@ export default function Acceso({ modoInicial = 'entrar' }) {
       respuesta = await supabase.auth.signUp({
         email,
         password: clave,
-        options: { emailRedirectTo: window.location.origin },
+        // Si viene invitado, el enlace del email le devuelve a su invitación
+        options: { emailRedirectTo: window.location.origin + (localStorage.getItem('casta.unirseLiga') ? `/unirse/${localStorage.getItem('casta.unirseLiga')}` : '') },
       })
       if (!respuesta.error && !respuesta.data.session) {
         setAviso({ tipo: 'ok', texto: 'Te hemos enviado un email. Ábrelo y pulsa el enlace para activar tu cuenta.' })
@@ -58,6 +59,7 @@ export default function Acceso({ modoInicial = 'entrar' }) {
         <p className="texto-oro font-titulo text-[28px] font-extrabold tracking-[0.3em]">CASTA</p>
       </div>
       <p className="relative mt-3 text-sm text-suave">Aquí cualquiera puede ganar a sus amigos.</p>
+      {cabecera}
 
       <div className="card relative mt-8 p-5">
       <p className="eyebrow mb-1.5 text-oro/80">{modo === 'registro' ? 'Gratis · siempre' : modo === 'entrar' ? 'Bienvenido' : 'Sin problema'}</p>

@@ -106,7 +106,7 @@ export default function Liga() {
       <div className="mb-3 flex items-center justify-between">
         <Link to="/ligas" aria-label="Volver" className="icono-chip h-10 w-10 text-suave"><ChevronLeft size={20} /></Link>
         <div className="flex gap-2">
-          <button onClick={() => setHoja('invitar')} aria-label="Invitar" className="grid h-10 w-10 place-items-center rounded-[14px] bg-ligas/15 text-ligas"><Share2 size={17} /></button>
+          <button onClick={() => (navigator.share ? compartir() : setHoja('invitar'))} className="flex h-10 items-center gap-2 rounded-[14px] bg-ligas/15 px-3.5 text-sm font-semibold text-ligas active:scale-95"><Share2 size={16} /> Invitar amigos</button>
           <button onClick={() => setHoja('menu')} aria-label="Más opciones" className="icono-chip h-10 w-10 text-suave"><MoreVertical size={18} /></button>
         </div>
       </div>
@@ -123,6 +123,13 @@ export default function Liga() {
           {temporada && <div className="flex flex-1 justify-end gap-1">{[1, 2, 3, 4].map((n) => <span key={n} className={`h-1.5 w-5 rounded-full ${n <= semanaN ? 'bg-ligas' : 'bg-white/10'}`} />)}</div>}
         </div>
       </div>
+
+      {params.get('bienvenida') && (
+        <p className="mb-4 rounded-2xl border border-progreso/40 bg-progreso/5 p-4 text-sm animar-entrada">
+          <b className="text-progreso">¡Ya estás dentro de {liga.nombre}!</b>
+          <span className="block text-suave">Cada entreno de esta semana suma puntos. Gana quien más mejora, no quien más levanta.</span>
+        </p>
+      )}
 
       {miembros.length < 2 && (
         <button onClick={() => setHoja('invitar')} className="mb-4 w-full rounded-2xl border border-dashed border-ligas/50 bg-ligas/5 p-4 text-left text-sm animar-entrada">

@@ -10,7 +10,6 @@ import Hoja from '../../components/Hoja.jsx'
 import * as api from './api.js'
 
 export { PENDIENTE } from './pendiente.js'
-import { PENDIENTE } from './pendiente.js'
 
 // Lista de mis ligas, crear una nueva o unirse con código
 export default function Ligas() {
@@ -23,16 +22,11 @@ export default function Ligas() {
   const [enviando, setEnviando] = useState(false)
 
   useEffect(() => {
-    (async () => {
-      // Si vino con un enlace de invitación, se une automáticamente
-      const codigo = localStorage.getItem(PENDIENTE)
-      if (codigo) {
-        localStorage.removeItem(PENDIENTE)
-        try { const id = await api.unirse(codigo); return navegar(`/ligas/${id}`, { replace: true }) } catch (e) { setError(e.message) }
-      }
-      api.misLigas(usuario.id).then(setLigas).catch((e) => setError(e.message))
-    })()
-  }, [usuario.id, navegar])
+    // Los enlaces de invitación los resuelve useInvitacionPendiente (en el Layout)
+    const fallo = new URLSearchParams(window.location.search).get('error')
+    if (fallo) setError(fallo)
+    api.misLigas(usuario.id).then(setLigas).catch((e) => setError(e.message))
+  }, [usuario.id])
 
   async function enviar(e) {
     e.preventDefault()

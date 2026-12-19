@@ -12,6 +12,8 @@ import RetosResumen from '../retos/RetosResumen.jsx'
 import NutricionHoy from '../nutricion/NutricionHoy.jsx'
 import { FEATURES } from '../../config/features.js'
 import ResumenEntrenos from './ResumenEntrenos.jsx'
+import AvisoTestPendiente from '../registro/AvisoTestPendiente.jsx'
+import AvisoLunes from '../compartir/AvisoLunes.jsx'
 
 export default function PestanaResumen({ datos, irA }) {
   const { perfil, series, actividad, logros } = datos
@@ -51,6 +53,8 @@ export default function PestanaResumen({ datos, irA }) {
 
   return (
     <div className="escalonar space-y-4">
+      <AvisoTestPendiente />
+      {FEATURES.ligas && <AvisoLunes />}
       {FEATURES.ligas && <MisPuntos alias={perfil.alias} />}
       <RetosResumen />
       <Anuncio />

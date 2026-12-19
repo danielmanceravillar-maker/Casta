@@ -4,6 +4,7 @@ import BottomNav from '../components/BottomNav.jsx'
 import Marca from '../components/Marca.jsx'
 import Campana from '../features/notificaciones/Campana.jsx'
 import Tutorial from '../features/bienvenida/Tutorial.jsx'
+import useInvitacionPendiente from '../features/ligas/useInvitacionPendiente.js'
 
 // Esqueleto mientras se descarga una pantalla (solo la primera vez)
 function CargandoPantalla() {
@@ -19,6 +20,7 @@ function CargandoPantalla() {
 export default function Layout() {
   const { pathname } = useLocation()
   const [desplazado, setDesplazado] = useState(false)
+  useInvitacionPendiente()
   useEffect(() => {
     const f = () => setDesplazado(window.scrollY > 8)
     f(); window.addEventListener('scroll', f, { passive: true })

@@ -4,10 +4,11 @@ import { useAuth } from '../auth/AuthProvider.jsx'
 import { EJERCICIOS_TEST, REPS_MIN, REPS_MAX, rmDeSerie, validarSerie, fuerzaRelativa } from '../../lib/calculos/fuerza.js'
 import Opciones from '../../components/Opciones.jsx'
 import Pie from './Pie.jsx'
+import { PENDIENTE } from '../ligas/pendiente.js'
 
 // Paso 5 · Test de fuerza con la MEJOR SERIE RECIENTE (3 a 10 repeticiones).
 // Nunca pedimos probar un máximo de una repetición: el 1RM se estima con Epley.
-export default function PasoTest({ perfil, guardar, atras, setResultado }) {
+export default function PasoTest({ perfil, guardar, atras, setResultado, terminar, permitirAplazar }) {
   const { usuario } = useAuth()
   const pesoCorporal = Number(perfil.peso_kg)
   const [quinto, setQuinto] = useState('dominadas') // dominadas o remo
@@ -16,6 +17,16 @@ export default function PasoTest({ perfil, guardar, atras, setResultado }) {
   const [enviando, setEnviando] = useState(false)
 
   const lista = EJERCICIOS_TEST.filter((e) => ['sentadilla', 'banca', 'muerto', 'militar', quinto].includes(e.clave))
+  // Quien llega con un enlace de invitación puede entrar ya y hacer el test durante su primera semana
+  const puedeAplazar = (permitirAplazar ?? Boolean(localStorage.getItem(PENDIENTE))) && !perfil.test_completado_en && terminar
+  async function aplazar() {
+    setEnviando(true); setError(null)
+    const { data, error: e } = await supabase.from('perfiles')
+      .update({ test_aplazado_en: new Date().toISOString(), registro_completo: true }).eq('id', usuario.id).select().single()
+    setEnviando(false)
+    if (e) return setError(e.message)
+    terminar(data)
+  }
   const cambiar = (clave, campo, valor) => setSeries((s) => ({ ...s, [clave]: { ...s[clave], [campo]: valor } }))
 
   async function enviar(e) {
@@ -96,6 +107,11 @@ export default function PasoTest({ perfil, guardar, atras, setResultado }) {
         )
       })}
       <Pie atras={atras} enviando={enviando} error={error} texto="Calcular mi fuerza" />
+      {puedeAplazar && (
+        <button type="button" onClick={aplazar} disabled={enviando} className="w-full rounded-xl border border-borde py-3 text-sm text-suave active:text-texto">
+          Ahora no: entrar a la liga y hacerlo esta semana
+        </button>
+      )}
     </form>
   )
 }

@@ -56,6 +56,7 @@ const Ajustes = lazy(() => import('../features/ajustes/Ajustes.jsx'))
 const Premium = lazy(() => import('../features/premium/Premium.jsx'))
 const AdminMonetizacion = lazy(() => import('../features/admin/AdminMonetizacion.jsx'))
 const AdminRetos = lazy(() => import('../features/admin/AdminRetos.jsx'))
+const TestPendiente = lazy(() => import('../features/registro/TestPendiente.jsx'))
 const Retos = lazy(() => import('../features/retos/Retos.jsx'))
 const DetalleReto = lazy(() => import('../features/retos/DetalleReto.jsx'))
 
@@ -107,6 +108,7 @@ export default function App() {
             <Route path="/premium" element={<Premium />} />
             <Route path="/admin" element={<AdminMonetizacion />} />
             <Route path="/admin/retos" element={<AdminRetos />} />
+            <Route path="/test-fuerza" element={<TestPendiente />} />
             <Route path="/retos" element={<Retos />} />
             <Route path="/retos/:id" element={<DetalleReto />} />
             <Route path="*" element={<Navigate to="/progreso" replace />} />
