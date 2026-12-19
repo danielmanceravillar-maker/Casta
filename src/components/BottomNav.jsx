@@ -49,7 +49,7 @@ export default function BottomNav() {
         {IZQ.filter(ver).map((s) => <Item key={s.clave} {...s} />)}
         <div className="flex w-[76px] shrink-0 justify-center">
           <Link to="/entreno" data-tutorial="entrenar" aria-label={enCurso ? 'Continuar entreno' : 'Entrenar'}
-            className={`-mt-7 grid h-[62px] w-[62px] place-items-center rounded-full border-4 border-fondo bg-oro text-fondo ${enCurso && !enEntreno ? 'latido' : 'shadow-[0_12px_30px_-8px_rgba(217,181,106,.6)]'}`}>
+            className={`-mt-7 grid h-[62px] w-[62px] place-items-center rounded-full border-4 border-fondo bg-oro text-fondo ${enCurso && !enEntreno ? 'latido' : 'shadow-[0_12px_30px_-8px_rgba(var(--oro-rgb),.6)]'}`}>
             <Dumbbell size={26} strokeWidth={2.3} />
           </Link>
         </div>

@@ -28,17 +28,23 @@ export default function Personalizar() {
           <p className="mt-0.5 text-xs text-suave">{permitido ? 'Elige el acabado de tu app y tu insignia.' : 'Temas e insignias son de CASTA Premium.'}</p></div>
       </div>
       <p className="eyebrow mb-2">Tema</p>
-      <div className="grid grid-cols-5 gap-2">
+      <div className="grid grid-cols-2 gap-2.5">
         {TEMAS.map((t) => {
           const activo = tema === t.clave
           const bloqueado = !permitido && t.clave !== 'oro'
           return (
-            <button key={t.clave} onClick={() => !bloqueado && guardar({ tema: t.clave })} aria-label={`Tema ${t.nombre}`} aria-pressed={activo}
-              className={`flex flex-col items-center gap-1.5 rounded-2xl border p-2 text-[10px] transition ${activo ? 'border-oro bg-oro/10' : 'border-borde bg-capa'} ${bloqueado ? 'opacity-50' : ''}`}>
-              <span className="grid h-8 w-8 place-items-center rounded-full" style={{ background: `linear-gradient(160deg, #fff6, ${t.color} 45%, #0006)` }}>
-                {activo ? <Check size={15} strokeWidth={3} className="text-black/70" /> : bloqueado ? <Lock size={12} className="text-black/60" /> : null}
-              </span>
-              {t.nombre}
+            <button key={t.clave} data-tema={t.clave} onClick={() => !bloqueado && guardar({ tema: t.clave })} aria-label={`Tema ${t.nombre}`} aria-pressed={activo}
+              className={`tema-muestra relative overflow-hidden rounded-2xl border p-2.5 text-left ${activo ? 'border-oro shadow-[0_0_0_3px_rgba(var(--oro-rgb),.18)]' : 'border-white/[.06]'} ${t.clave === 'platino' ? 'col-span-2' : ''}`}>
+              <div className="card-oro px-3 py-2.5">
+                <p className="text-[8px] font-semibold uppercase tracking-[.18em] text-oro/80">Tu semana</p>
+                <p className="cifra texto-oro mt-1 text-[28px]">458</p>
+                <div className="barra mt-2 h-1"><span className="bg-oro" style={{ width: '62%' }} /></div>
+              </div>
+              <div className="mt-2 flex items-center justify-between">
+                <span><b className="block text-[13px] text-texto">{t.nombre}</b><span className="text-[10px] text-suave">{t.lema}</span></span>
+                <span className={`grid h-6 w-6 place-items-center rounded-full ${activo ? 'bg-oro text-fondo' : 'border border-white/10 text-suave'}`}>
+                  {activo ? <Check size={13} strokeWidth={3} /> : bloqueado ? <Lock size={11} /> : null}</span>
+              </div>
             </button>
           )
         })}

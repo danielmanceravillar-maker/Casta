@@ -71,7 +71,7 @@ export default function Feed({ items, alias, yo, ligaId, onCambio }) {
               <div className="mt-3 flex items-center gap-1.5 pl-[52px]">
                 {cuenta.map(([e, n]) => (
                   <button key={e} onClick={() => reaccionar(item, e)} aria-label={`Reaccionar ${e}`}
-                    className={`flex h-8 items-center gap-1 rounded-full border px-2.5 text-sm transition active:scale-90 ${mia === e ? 'border-oro/60 bg-oro/15 shadow-[0_0_14px_-4px_rgba(217,181,106,.6)]' : 'border-borde bg-capa'}`}>
+                    className={`flex h-8 items-center gap-1 rounded-full border px-2.5 text-sm transition active:scale-90 ${mia === e ? 'border-oro/60 bg-oro/15 shadow-[0_0_14px_-4px_rgba(var(--oro-rgb),.6)]' : 'border-borde bg-capa'}`}>
                     <span>{e}</span>{n > 0 && <span className="text-xs text-suave">{n}</span>}
                   </button>
                 ))}

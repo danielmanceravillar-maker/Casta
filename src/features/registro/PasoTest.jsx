@@ -76,7 +76,7 @@ export default function PasoTest({ perfil, guardar, atras, setResultado }) {
             <div className="flex items-center justify-between">
               <p className="font-semibold">{ej.nombre}</p>
               <label className="flex items-center gap-2 text-xs text-suave">
-                <input type="checkbox" className="accent-[#D9B56A]" checked={!!s.noLoHago}
+                <input type="checkbox" className="accent-[var(--color-oro)]" checked={!!s.noLoHago}
                   onChange={(e) => cambiar(ej.clave, 'noLoHago', e.target.checked)} /> No lo hago
               </label>
             </div>

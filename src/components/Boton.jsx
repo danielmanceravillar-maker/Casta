@@ -3,7 +3,7 @@
 // tam: "md" (48 px, por defecto) · "lg" (56 px, acciones grandes de entreno) · "sm" (40 px)
 export default function Boton({ variante = 'oro', tam = 'md', className = '', ...props }) {
   const estilos = {
-    oro: 'bg-oro text-fondo font-semibold shadow-[0_10px_30px_-12px_rgba(217,181,106,.6)] hover:brightness-105',
+    oro: 'bg-oro text-fondo font-semibold shadow-[0_10px_30px_-12px_rgba(var(--oro-rgb),.6)] hover:brightness-105',
     borde: 'card text-texto font-semibold hover:border-linea',
     fantasma: 'text-suave font-medium hover:text-texto',
     peligro: 'border border-baja/40 bg-baja/10 text-baja font-semibold',

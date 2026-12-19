@@ -72,7 +72,7 @@ export default function TarjetaEjercicio({ ejercicio, series, pesoCorporal, onAn
             </div>
           </div>
           <button onClick={confirmar} disabled={enviando} aria-label="Guardar serie"
-            className="mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-oro text-[15px] font-bold text-fondo shadow-[0_12px_30px_-14px_rgba(217,181,106,.7)] disabled:opacity-50">
+            className="mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-oro text-[15px] font-bold text-fondo shadow-[0_12px_30px_-14px_rgba(var(--oro-rgb),.7)] disabled:opacity-50">
             <Check size={21} strokeWidth={2.8} /> Guardar serie {series.length + 1}
           </button>
           {corporal && <p className="mt-2 text-center text-[11px] text-suave">Se suma tu peso corporal ({pesoCorporal} kg).</p>}

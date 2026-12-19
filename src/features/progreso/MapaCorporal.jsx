@@ -4,7 +4,7 @@ import { VISTAS } from './anatomia.js'
 // Mapa corporal anatómico: cada músculo se ilumina según las series de la semana.
 // 0 series = grafito; 15 o más = oro intenso con brillo. Toca un músculo para ver su grupo.
 const NIVELES = [0, 4, 8, 12, 15]
-const COLORES = ['#1E1E22', '#4A4232', '#7A6A45', '#AD9158', '#D9B56A']
+const COLORES = ['#1E1E22', 'color-mix(in srgb, var(--color-oro) 28%, #1E1E22)', 'color-mix(in srgb, var(--color-oro) 50%, #1E1E22)', 'color-mix(in srgb, var(--color-oro) 75%, #1E1E22)', 'var(--color-oro)']
 const nivel = (v) => NIVELES.reduce((acc, n, i) => (v >= n ? i : acc), 0)
 const NOMBRES = { pecho: 'Pecho', espalda: 'Espalda', hombros: 'Hombros', brazos: 'Brazos', core: 'Core', piernas: 'Piernas', gluteos: 'Glúteos' }
 const fmt = (v) => String(v).replace('.', ',')
@@ -38,13 +38,12 @@ function Figura({ vista, valores, titulo, activo, setActivo }) {
           const apagado = activo && grupo !== activo
           return (
             <path key={k} d={d}
-              fill={grupo ? COLORES[n] : '#17171A'}
               stroke="#0A0A0B" strokeWidth="0.18" strokeLinejoin="round"
               filter={grupo && (n >= 3 || foco) ? `url(#brillo${id})` : undefined}
               opacity={apagado ? 0.35 : 1}
               className={grupo && n >= 3 && !activo ? 'musculo-vivo' : undefined}
               onClick={grupo ? () => setActivo(foco ? null : grupo) : undefined}
-              style={{ transition: 'fill .6s cubic-bezier(.16,1,.3,1), opacity .35s', cursor: grupo ? 'pointer' : 'default' }}>
+              style={{ fill: grupo ? COLORES[n] : '#17171A', transition: 'fill .6s cubic-bezier(.16,1,.3,1), opacity .35s', cursor: grupo ? 'pointer' : 'default' }}>
               {grupo && <title>{`${NOMBRES[grupo]}: ${fmt(v)} series`}</title>}
             </path>
           )

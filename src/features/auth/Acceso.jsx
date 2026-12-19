@@ -54,7 +54,7 @@ export default function Acceso({ modoInicial = 'entrar' }) {
     <div className="relative mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center px-6 py-10 animar-entrada">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-10 h-64 w-64 -translate-x-1/2 rounded-full bg-oro/10 blur-3xl" />
       <div className="relative flex items-center gap-3">
-        <Marca tam={44} className="drop-shadow-[0_8px_24px_rgba(217,181,106,.35)]" />
+        <Marca tam={44} className="drop-shadow-[0_8px_24px_rgba(var(--oro-rgb),.35)]" />
         <p className="texto-oro font-titulo text-[28px] font-extrabold tracking-[0.3em]">CASTA</p>
       </div>
       <p className="relative mt-3 text-sm text-suave">Aquí cualquiera puede ganar a sus amigos.</p>

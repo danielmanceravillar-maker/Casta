@@ -60,7 +60,7 @@ export default function Tutorial() {
     <div className="fixed inset-0 z-50 fundido" role="dialog" aria-modal="true" aria-label="Tutorial">
       <div className={`absolute inset-0 ${rect ? '' : 'bg-black/80'}`} onClick={cerrar} />
       {rect && (
-        <div className="pointer-events-none absolute rounded-2xl ring-2 ring-oro shadow-[0_0_0_9999px_rgba(0,0,0,.8),0_0_30px_rgba(217,181,106,.55)] transition-all duration-500"
+        <div className="pointer-events-none absolute rounded-2xl ring-2 ring-oro shadow-[0_0_0_9999px_rgba(0,0,0,.8),0_0_30px_rgba(var(--oro-rgb),.55)] transition-all duration-500"
           style={{ top: rect.top - 6, left: rect.left - 6, width: rect.width + 12, height: rect.height + 12 }} />
       )}
       <div className="absolute inset-x-0 top-1/2 mx-auto w-[calc(100%-2.5rem)] max-w-sm -translate-y-1/2">

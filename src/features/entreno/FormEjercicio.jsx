@@ -42,7 +42,7 @@ export default function FormEjercicio({ ejercicio, userId, admin, nombreInicial 
       {tipo === 'peso_corporal' && <p className="-mt-3 text-xs text-suave">Se contará tu peso corporal + el lastre que añadas.</p>}
       {admin && !ejercicio && (
         <label className="flex items-center gap-3 rounded-xl border border-oro/40 p-3 text-sm">
-          <input type="checkbox" className="h-4 w-4 accent-[#D9B56A]" checked={oficial} onChange={(e) => setOficial(e.target.checked)} />
+          <input type="checkbox" className="h-4 w-4 accent-[var(--color-oro)]" checked={oficial} onChange={(e) => setOficial(e.target.checked)} />
           <span>Oficial: lo verán todos y cuenta para la competición</span>
         </label>
       )}

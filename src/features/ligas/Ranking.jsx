@@ -8,7 +8,7 @@ import Insignia from '../premium/Insignia.jsx'
 
 // Metal de cada puesto del podio
 const METAL = [
-  { anillo: 'from-[#F2DDA4] via-[#D9B56A] to-[#9C7634]', texto: 'text-oro', alto: 'h-24', peana: 'from-oro/25' },
+  { anillo: 'from-oro-claro via-oro to-oro-hondo', texto: 'text-oro', alto: 'h-24', peana: 'from-oro/25' },
   { anillo: 'from-[#EEF1F5] via-[#C9D1D9] to-[#7D858F]', texto: 'text-plata', alto: 'h-16', peana: 'from-plata/20' },
   { anillo: 'from-[#F0B98A] via-[#C98A55] to-[#7A4A25]', texto: 'text-bronce', alto: 'h-11', peana: 'from-bronce/20' },
 ]
@@ -50,8 +50,8 @@ export default function Ranking({ miembros, puntos, semana, semanaAnterior, temp
               const soyYo = f.user_id === yo
               return (
                 <button key={f.user_id} onClick={() => abrir(f)} className="flex min-w-0 flex-col items-center active:scale-[.97] transition">
-                  {puesto === 0 && <Crown size={20} className="mb-1 text-oro drop-shadow-[0_0_10px_rgba(217,181,106,.7)]" />}
-                  <span className={`rounded-full bg-gradient-to-br p-[2px] ${m.anillo} ${puesto === 0 ? 'shadow-[0_0_28px_-4px_rgba(217,181,106,.6)]' : ''}`}>
+                  {puesto === 0 && <Crown size={20} className="mb-1 text-oro drop-shadow-[0_0_10px_rgba(var(--oro-rgb),.7)]" />}
+                  <span className={`rounded-full bg-gradient-to-br p-[2px] ${m.anillo} ${puesto === 0 ? 'shadow-[0_0_28px_-4px_rgba(var(--oro-rgb),.6)]' : ''}`}>
                     <span className={`grid place-items-center rounded-full bg-elevada font-titulo font-bold ${puesto === 0 ? 'h-16 w-16 text-2xl' : 'h-12 w-12 text-lg'}`}>{f.alias[0]?.toUpperCase()}</span>
                   </span>
                   <span className={`mt-2 w-full truncate text-center text-[13px] font-semibold ${soyYo ? 'text-oro' : ''}`}>{soyYo ? 'Tú' : f.alias}<Insignia clave={f.insignia} /></span>

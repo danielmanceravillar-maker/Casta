@@ -63,7 +63,7 @@ export default function PasoConsentimiento({ perfil, guardar }) {
 function Casilla({ checked, onChange, children }) {
   return (
     <label className="flex gap-3 rounded-xl border border-borde bg-tarjeta p-4 text-sm">
-      <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[#D9B56A]" checked={checked}
+      <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-oro)]" checked={checked}
         onChange={(e) => onChange(e.target.checked)} />
       <span className="text-suave">{children}</span>
     </label>

@@ -58,11 +58,7 @@ body {
 }
 
 
-/* ===== Temas Premium (solo cambian el color de acento; nunca afectan a la competición) ===== */
-:root[data-tema="esmeralda"] { --color-oro: #3CCB8C; --color-oro-claro: #A6F0CC; --color-oro-hondo: #1F7F57; }
-:root[data-tema="acero"]     { --color-oro: #7EA6FF; --color-oro-claro: #C9D9FF; --color-oro-hondo: #3D5FB0; }
-:root[data-tema="rubi"]      { --color-oro: #F0647A; --color-oro-claro: #FFC0CA; --color-oro-hondo: #A3293D; }
-:root[data-tema="platino"]   { --color-oro: #D5D9E0; --color-oro-claro: #FFFFFF; --color-oro-hondo: #8A919C; }
+/* Temas Premium: ver el bloque «Temas con identidad propia» al final del archivo */
 
 /* Ambiente: un halo dorado muy suave arriba y grano fino (textura premium, casi invisible) */
 body::before {
@@ -330,3 +326,129 @@ body::before { inset: -15%; animation: deriva 22s ease-in-out infinite alternate
 .figura-entra { animation: figura .9s var(--ease-salida) both; }
 .figura-entra-2 { animation-delay: .12s; }
 @media (prefers-reduced-motion: reduce) { .rv-oculto { opacity: 1; transform: none; } }
+
+/* =====================================================================
+   Temas con identidad propia (v0.14)
+   Cada tema cambia mucho más que el color: fondo, luz ambiente, textura,
+   material de las tarjetas y filo de luz. Nunca afectan a la competición.
+   El atributo data-tema funciona en <html> (toda la app) y en cualquier caja (vistas previas).
+   ===================================================================== */
+:root, [data-tema="oro"] {
+  --oro-rgb: 217,181,106;
+  --amb-1: rgba(217,181,106,.13); --amb-2: rgba(255,176,92,.06); --amb-3: rgba(91,140,255,.04);
+  --card-a: #17161A; --card-b: #111012; --filo: rgba(255,240,205,.06);
+  --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32'%3E%3Cg fill='none' stroke='%23F2DDA4' stroke-opacity='.075'%3E%3Cpath d='M0 32a32 32 0 0 1 64 0M8 32a24 24 0 0 1 48 0M16 32a16 16 0 0 1 32 0M24 32a8 8 0 0 1 16 0'/%3E%3Cpath d='M-32 16a32 32 0 0 1 64 0M32 16a32 32 0 0 1 64 0' stroke-opacity='.04'/%3E%3C/g%3E%3C/svg%3E");
+  --patron-tam: 64px 32px; --patron-op: 1;
+}
+[data-tema="esmeralda"] {
+  --color-oro: #3CCB8C; --color-oro-claro: #A6F0CC; --color-oro-hondo: #1F7F57; --oro-rgb: 60,203,140;
+  --color-fondo: #050807;
+  --amb-1: rgba(60,203,140,.14); --amb-2: rgba(0,180,170,.08); --amb-3: rgba(166,240,204,.05);
+  --card-a: #111816; --card-b: #0C110F; --filo: rgba(166,240,204,.07);
+  --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cg fill='none' stroke='%23A6F0CC' stroke-opacity='.08'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64v33M0 48l-0 0M28 0v-0'/%3E%3Cpath d='M28 16 42 24v16l-14 8-14-8V24z' stroke-opacity='.05'/%3E%3Cpath d='M0 16 28 32 56 16M28 32v32' stroke-opacity='.035'/%3E%3C/g%3E%3C/svg%3E");
+  --patron-tam: 56px 97px; --patron-op: 1;
+}
+[data-tema="acero"] {
+  --color-oro: #7EA6FF; --color-oro-claro: #C9D9FF; --color-oro-hondo: #3D5FB0; --oro-rgb: 126,166,255;
+  --color-fondo: #06070A;
+  --amb-1: rgba(126,166,255,.13); --amb-2: rgba(180,200,230,.06); --amb-3: rgba(90,120,200,.06);
+  --card-a: #15171C; --card-b: #0F1115; --filo: rgba(201,217,255,.08);
+  --patron:
+    repeating-linear-gradient(0deg, rgba(201,217,255,.022) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), rgba(201,217,255,.05) calc(100% - 1px)),
+    linear-gradient(0deg, transparent 0 calc(100% - 1px), rgba(201,217,255,.05) calc(100% - 1px));
+  --patron-tam: 100% 3px, 120px 120px, 120px 120px; --patron-op: 1;
+}
+[data-tema="rubi"] {
+  --color-oro: #F0647A; --color-oro-claro: #FFC0CA; --color-oro-hondo: #A3293D; --oro-rgb: 240,100,122;
+  --color-fondo: #0A0507;
+  --amb-1: rgba(240,100,122,.15); --amb-2: rgba(160,20,60,.12); --amb-3: rgba(255,150,120,.05);
+  --card-a: #1A1215; --card-b: #120C0E; --filo: rgba(255,192,202,.07);
+  --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%23FFC0CA' stroke-opacity='.07'%3E%3Cpath d='M20 0 40 20 20 40 0 20z'/%3E%3Cpath d='M20 8 32 20 20 32 8 20z' stroke-opacity='.04'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='1' fill='%23FFC0CA' fill-opacity='.12'/%3E%3C/svg%3E");
+  --patron-tam: 40px 40px; --patron-op: 1;
+}
+[data-tema="platino"] {
+  --color-oro: #D5D9E0; --color-oro-claro: #FFFFFF; --color-oro-hondo: #8A919C; --oro-rgb: 213,217,224;
+  --color-fondo: #070708;
+  --amb-1: rgba(255,190,230,.08); --amb-2: rgba(150,210,255,.09); --amb-3: rgba(170,255,220,.06);
+  --card-a: #18181B; --card-b: #111113; --filo: rgba(255,255,255,.09);
+  --patron: radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 1.4px);
+  --patron-tam: 18px 18px; --patron-op: 1;
+}
+
+/* Fondo de la app: luz ambiente del tema + su textura, moviéndose muy despacio */
+body { background: var(--color-fondo); transition: background-color .6s; }
+body::before {
+  background:
+    radial-gradient(80% 40% at 50% -6%, var(--amb-1), transparent 70%),
+    radial-gradient(55% 35% at 105% 10%, var(--amb-2), transparent 70%),
+    radial-gradient(60% 40% at -10% 85%, var(--amb-3), transparent 70%),
+    var(--patron);
+  background-size: auto, auto, auto, var(--patron-tam);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.25) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.25) 100%);
+}
+/* Platino: brillo nacarado que cambia de tono, como una perla */
+@keyframes nacar { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(60deg); } }
+[data-tema="platino"] body::before, html[data-tema="platino"] body::before { animation: deriva 22s ease-in-out infinite alternate, nacar 14s ease-in-out infinite alternate; }
+
+/* Tarjetas con el material del tema */
+.card, .bg-tarjeta.border-borde, .bg-tarjeta.border {
+  background:
+    radial-gradient(260px circle at var(--lx, -400px) var(--ly, -400px), rgba(255,255,255,.055), transparent 60%),
+    linear-gradient(180deg, var(--card-a) 0%, var(--card-b) 100%);
+  box-shadow: inset 0 1px 0 var(--filo), 0 1px 2px rgba(0,0,0,.5), 0 18px 40px -24px rgba(0,0,0,.9);
+}
+/* Tarjetas destacadas: textura del tema, halo de color y filo de luz girando */
+.card-oro {
+  background:
+    radial-gradient(260px circle at var(--lx, -400px) var(--ly, -400px), color-mix(in srgb, var(--color-oro-claro) 10%, transparent), transparent 60%),
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--color-oro) 16%, transparent), transparent 55%),
+    radial-gradient(90% 70% at 110% 110%, color-mix(in srgb, var(--color-oro-hondo) 14%, transparent), transparent 60%),
+    var(--patron),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-oro) 7%, var(--card-b)) 0%, var(--card-b) 70%);
+  background-size: auto, auto, auto, var(--patron-tam), auto;
+}
+/* Acero: reflejo de metal pulido que cruza las tarjetas destacadas */
+[data-tema="acero"] .card-oro::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: linear-gradient(115deg, transparent 30%, rgba(201,217,255,.08) 45%, rgba(255,255,255,.12) 50%, rgba(201,217,255,.06) 55%, transparent 70%);
+  background-size: 250% 100%; animation: pulido 7s ease-in-out infinite;
+}
+@keyframes pulido { 0%,100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
+/* Rubí: brillo de terciopelo que late muy suave */
+[data-tema="rubi"] .card-oro { animation: terciopelo 5s ease-in-out infinite; }
+@keyframes terciopelo { 0%,100% { box-shadow: inset 0 1px 0 var(--filo), 0 24px 50px -28px rgba(240,100,122,.35), 0 18px 40px -24px rgba(0,0,0,.9); } 50% { box-shadow: inset 0 1px 0 var(--filo), 0 24px 60px -20px rgba(240,100,122,.55), 0 18px 40px -24px rgba(0,0,0,.9); } }
+/* Esmeralda: destellos de gema que aparecen y desaparecen */
+[data-tema="esmeralda"] .card-oro::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(2px 2px at 18% 22%, rgba(220,255,240,.9), transparent),
+    radial-gradient(1.5px 1.5px at 72% 30%, rgba(220,255,240,.8), transparent),
+    radial-gradient(2px 2px at 86% 78%, rgba(220,255,240,.85), transparent),
+    radial-gradient(1.5px 1.5px at 35% 82%, rgba(220,255,240,.7), transparent);
+  animation: destellos 3.8s ease-in-out infinite;
+}
+@keyframes destellos { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
+/* Oro: polvo de oro flotando en las tarjetas destacadas */
+[data-tema="oro"] .card-oro::after, :root:not([data-tema]) .card-oro::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: .55;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 70%, rgba(255,230,170,.9), transparent),
+    radial-gradient(1px 1px at 40% 20%, rgba(255,230,170,.8), transparent),
+    radial-gradient(1.5px 1.5px at 68% 60%, rgba(255,230,170,.9), transparent),
+    radial-gradient(1px 1px at 90% 25%, rgba(255,230,170,.8), transparent);
+  animation: polvo 9s linear infinite;
+}
+@keyframes polvo { from { transform: translateY(6px); opacity: 0; } 25% { opacity: .6; } 75% { opacity: .6; } to { transform: translateY(-10px); opacity: 0; } }
+/* Platino: borde iridiscente en las tarjetas destacadas */
+[data-tema="platino"] .card-oro::before {
+  background: conic-gradient(from var(--giro), #ffd1ec, #c9e6ff, #c8ffe9, #fff3c4, #ffd1ec);
+  opacity: .55;
+}
+.bg-fondo { background-color: color-mix(in srgb, var(--color-fondo) 88%, #fff 2%); }
+/* Vista previa de cada tema en Personalizar: su propio fondo y textura */
+.tema-muestra {
+  background: radial-gradient(90% 60% at 50% -10%, var(--amb-1), transparent 70%), radial-gradient(60% 50% at 110% 100%, var(--amb-2), transparent 70%), var(--patron), var(--color-fondo);
+  background-size: auto, auto, var(--patron-tam), auto;
+}

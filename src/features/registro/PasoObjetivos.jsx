@@ -58,7 +58,7 @@ function Deslizador({ titulo, unidad, valor, onCambio, min, max, paso, recomenda
         )}
       </div>
       <p className="mt-2 font-titulo text-4xl font-bold text-oro">{valor}<span className="ml-1 text-lg text-suave">{unidad}</span></p>
-      <input type="range" className="mt-4 w-full accent-[#D9B56A]" min={min} max={max} step={paso} value={valor}
+      <input type="range" className="mt-4 w-full accent-[var(--color-oro)]" min={min} max={max} step={paso} value={valor}
         onChange={(e) => onCambio(Number(e.target.value))} />
       <div className="flex justify-between text-[11px] text-suave"><span>{min}</span><span>{max}</span></div>
     </div>

@@ -31,7 +31,7 @@ export default function Ajustes() {
   return (
     <div className="space-y-4 pb-6">
       <div className="card-oro relative flex items-center gap-4 overflow-hidden p-5 animar-entrada">
-        <span className="rounded-full bg-gradient-to-br from-[#F2DDA4] via-[#D9B56A] to-[#9C7634] p-[2px] shadow-[0_0_28px_-6px_rgba(217,181,106,.6)]">
+        <span className="rounded-full bg-gradient-to-br from-oro-claro via-oro to-oro-hondo p-[2px] shadow-[0_0_28px_-6px_rgba(var(--oro-rgb),.6)]">
           <span className="grid h-14 w-14 place-items-center rounded-full bg-elevada font-titulo text-2xl font-bold">{usuario.email?.[0]?.toUpperCase()}</span>
         </span>
         <div className="min-w-0">

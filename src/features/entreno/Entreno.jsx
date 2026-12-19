@@ -143,7 +143,7 @@ export default function Entreno() {
           </p>
           <p className="cifra mt-2 text-[46px]">{reloj}</p>
         </div>
-        <button onClick={terminar} className={`flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold ${series.length ? 'bg-oro text-fondo shadow-[0_10px_30px_-12px_rgba(217,181,106,.6)]' : 'border border-borde text-suave'}`}>
+        <button onClick={terminar} className={`flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold ${series.length ? 'bg-oro text-fondo shadow-[0_10px_30px_-12px_rgba(var(--oro-rgb),.6)]' : 'border border-borde text-suave'}`}>
           <Flag size={16} /> {series.length ? 'Terminar' : 'Salir'}
         </button>
       </div>

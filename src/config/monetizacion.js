@@ -12,11 +12,11 @@ export const VENTAJAS_PREMIUM = [
 ]
 
 export const TEMAS = [
-  { clave: 'oro', nombre: 'Oro', color: '#D9B56A' },
-  { clave: 'esmeralda', nombre: 'Esmeralda', color: '#3CCB8C' },
-  { clave: 'acero', nombre: 'Acero', color: '#7EA6FF' },
-  { clave: 'rubi', nombre: 'Rubí', color: '#F0647A' },
-  { clave: 'platino', nombre: 'Platino', color: '#D5D9E0' },
+  { clave: 'oro', lema: 'Art déco y polvo de oro', nombre: 'Oro', color: '#D9B56A' },
+  { clave: 'esmeralda', lema: 'Facetas y destellos', nombre: 'Esmeralda', color: '#3CCB8C' },
+  { clave: 'acero', lema: 'Metal pulido', nombre: 'Acero', color: '#7EA6FF' },
+  { clave: 'rubi', lema: 'Terciopelo que late', nombre: 'Rubí', color: '#F0647A' },
+  { clave: 'platino', lema: 'Perla iridiscente y borde de nácar', nombre: 'Platino', color: '#D5D9E0' },
 ]
 
 export const INSIGNIAS = [

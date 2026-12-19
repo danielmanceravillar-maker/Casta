@@ -4,7 +4,7 @@ export default function Marca({ tam = 28, className = '' }) {
     <svg width={tam} height={tam} viewBox="0 0 512 512" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="marca-oro" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#F2DDA4" /><stop offset=".55" stopColor="#D9B56A" /><stop offset="1" stopColor="#9C7634" />
+          <stop offset="0" stopColor="var(--color-oro-claro)" /><stop offset=".55" stopColor="var(--color-oro)" /><stop offset="1" stopColor="var(--color-oro-hondo)" />
         </linearGradient>
       </defs>
       <rect width="512" height="512" rx="128" fill="#121214" />
