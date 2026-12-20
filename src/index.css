@@ -452,3 +452,10 @@ body::before {
   background: radial-gradient(90% 60% at 50% -10%, var(--amb-1), transparent 70%), radial-gradient(60% 50% at 110% 100%, var(--amb-2), transparent 70%), var(--patron), var(--color-fondo);
   background-size: auto, auto, var(--patron-tam), auto;
 }
+
+/* Teclado del móvil abierto (lib/teclado.js): la barra inferior y el temporizador
+   se apartan, la hoja ocupa todo el hueco visible y la página gana sitio para subir el campo. */
+html.teclado-abierto nav[aria-label="Secciones"],
+html.teclado-abierto .ocultar-con-teclado { display: none; }
+html.teclado-abierto .hoja-panel { max-height: calc(var(--vv-alto, 100dvh) - 12px); }
+html.teclado-abierto body { padding-bottom: var(--teclado, 0px); }

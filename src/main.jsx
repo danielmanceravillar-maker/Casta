@@ -6,6 +6,10 @@ import { AuthProvider } from './features/auth/AuthProvider.jsx'
 import { PlanProvider } from './lib/plan.jsx'
 import ErrorPantalla from './app/ErrorPantalla.jsx'
 import './index.css'
+import { instalarTeclado } from './lib/teclado.js'
+
+// Que el teclado del móvil nunca tape el campo que estás rellenando
+instalarTeclado()
 
 // Bloquea el zoom con dos dedos en iPhone (Safari ignora user-scalable=no)
 const bloquear = (e) => e.preventDefault()
